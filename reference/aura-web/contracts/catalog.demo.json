@@ -1,0 +1,6 @@
+{
+  "settings": {"name":"AURA","descriptor":"FITNESSPORTWEAR","instagram":"aura_fitnessportwear","locale":"es","currency":null,"whatsappPhone":null,"canonicalOrigin":null,"demo":true},
+  "categories": [{"slug":"ropa-deportiva","name":"Ropa deportiva"},{"slug":"accesorios","name":"Accesorios"}],
+  "collections": [{"slug":"esenciales","name":"Esenciales"}],
+  "products": [{"id":"demo-1","slug":"pullover-demo","name":"Pullover de ejemplo","description":"Producto ficticio para probar variantes; no disponible para venta real.","categorySlug":"ropa-deportiva","collectionSlugs":["esenciales"],"published":true,"featured":true,"images":[],"variants":[{"id":"demo-1-black-m","sku":"DEMO-01-N-M","attributes":[{"key":"color","label":"Color","value":"Negro","hex":"#222222"},{"key":"size","label":"Talla","value":"M"}],"price":{"minor":2999,"currency":"USD"},"stock":5,"images":[],"active":true},{"id":"demo-1-black-l","sku":"DEMO-01-N-L","attributes":[{"key":"color","label":"Color","value":"Negro","hex":"#222222"},{"key":"size","label":"Talla","value":"L"}],"price":{"minor":2999,"currency":"USD"},"stock":0,"images":[],"active":true}]}]
+}

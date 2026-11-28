@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Nuxt build output
+.nuxt/
+.output/
+dist/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# Tooling and OS files
+.DS_Store
+*.log
+coverage/
+playwright-report/
+test-results/
+

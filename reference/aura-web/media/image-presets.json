@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "codec": "webp",
+  "maxInputBytes": 20000000,
+  "maxInputPixels": 40000000,
+  "maxInputSide": 12000,
+  "managedStorageLimitBytes": 9000000000,
+  "alertPercentOfFreeQuota": [
+    70,
+    85,
+    95
+  ],
+  "profiles": {
+    "thumbnail": {
+      "maxLongEdgePx": 320,
+      "initialQuality": 80,
+      "targetKB": [
+        20,
+        50
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    },
+    "card": {
+      "maxLongEdgePx": 640,
+      "initialQuality": 85,
+      "targetKB": [
+        60,
+        120
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    },
+    "detail": {
+      "maxLongEdgePx": 1280,
+      "initialQuality": 90,
+      "targetKB": [
+        150,
+        300
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    },
+    "zoom": {
+      "maxLongEdgePx": 1920,
+      "initialQuality": 92,
+      "targetKB": [
+        250,
+        500
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    },
+    "cutout": {
+      "maxLongEdgePx": 1024,
+      "initialQuality": 90,
+      "targetKB": [
+        100,
+        250
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    },
+    "hero": {
+      "maxLongEdgePx": 1920,
+      "initialQuality": 88,
+      "targetKB": [
+        200,
+        400
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    },
+    "category": {
+      "maxLongEdgePx": 800,
+      "initialQuality": 85,
+      "targetKB": [
+        80,
+        150
+      ],
+      "preserveAlpha": true,
+      "allowUpscale": false
+    }
+  }
+}

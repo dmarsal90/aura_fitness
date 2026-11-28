@@ -1,0 +1,9 @@
+# Recursos AURA — fase web pública
+
+1. Descomprime el ZIP dentro de una carpeta de referencia del proyecto (por ejemplo `reference/aura-web/`).
+2. Abre Codex en el repositorio y entrega `PROMPT_CODEX.md` como instrucción, indicando que lea este paquete completo. El prompt ordena documentar antes de implementar.
+3. `design/DESIGN.md` y `tokens.css`: propuesta visual y tokens reutilizables. `contracts/`: tipos y datos ficticios para pruebas, no inventario comercial.
+4. `assets/references/`: dos mockups generados en el chat, solo para inspiración. El mockup de AURA contiene elementos no aprobados (Cuenta, moneda de ejemplo y brillos/aro residual); ignorarlos y seguir el prompt.
+5. `assets/brand/`: recorte circular del icono real visible en la captura de Instagram, sin el aro de historias. Original de solo 96×96 px; los tamaños grandes son reescalados, no una mejora real de resolución. Favicon y PNG provisionales. Solicitar original SVG/PNG autorizado antes del lanzamiento.
+
+No se incluyen archivos de fuentes. Arista Pro requiere verificar y aportar licencia web comercial; Cormorant Garamond e Inter pueden incorporarse desde distribuciones autorizadas. No hay fotografías reales de inventario ni recortes de producto, teléfono de WhatsApp, moneda comercial, dominio confirmado, textos legales definitivos ni credenciales. Usar datos demo etiquetados durante desarrollo. No publicar hasta obtener estos elementos. La fase 1 exige base de datos PostgreSQL real, migraciones, R2 Standard, importación local optimizada y registro de clics. No incluye CMS, login administrativo ni envío de correos. Leer también infrastructure/INFRASTRUCTURE.md y media/IMAGE-PIPELINE.md; image-presets.json contiene perfiles iniciales. No se incluyen credenciales ni se han creado recursos remotos. Los recursos generados son propuestas, no una aplicación implementada ni pruebas ejecutadas.
