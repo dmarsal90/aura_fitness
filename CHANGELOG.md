@@ -14,3 +14,4 @@
 - Logo aportado copiado intacto a `public/brand/aura-logo.png`; la diferencia de tagline queda registrada en OQ-015.
 - Sin UI de catálogo, migraciones remotas, servicios activados ni despliegue.
 - PR #1 abierto bajo `dmarsal90`: https://github.com/dmarsal90/aura_fitness/pull/1. Commits y PR quedan asociados a la cuenta del propietario, sin coautoría.
+- Auditoría de fuentes Cloudflare: se registró en OQ-016 la diferencia entre Workers Assets actual y la ruta de migración Nitro `cloudflare_module`; TASK-002 validará la ruta actual localmente.

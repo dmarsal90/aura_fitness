@@ -21,3 +21,4 @@
 
 Sin respuesta puede prepararse código no publicable solo después de autorizar Fase 1; no activar servicios.
 | OQ-015 | ¿El nuevo logo con transparencia y la línea “Fitness & sportswear” son la versión aprobada para publicación? | Aprobación final de identidad; el asset se usa provisionalmente en F1 | PNG aportado por el propietario; el descriptor textual del sistema sigue siendo FITNESSPORTWEAR |
+| OQ-016 | La guía actual Nuxt/Workers usa Workers Assets/autoconfiguración; la guía de migración Vercel usa Nitro v2 `cloudflare_module` y compatibility date mínima. ¿Qué integración queda como soporte a largo plazo? | Selección/configuración de runtime TASK-002 | Seguir la guía actual de Workers Assets en el scaffold; comparar con migración y registrar el resultado del build/preview local antes de cerrar TASK-002 |

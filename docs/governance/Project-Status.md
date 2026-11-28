@@ -10,6 +10,7 @@
 - Fuentes: prompt y ZIP leídos; copia `reference/aura-web/` creada.
 - Diseño: tokens/mockups analizados; logo PNG transparente del propietario disponible en `public/brand/aura-logo.png`; fotos/cutouts de catálogo siguen pendientes.
 - Stack: Nuxt 4.7.0, `@nuxt/eslint` 1.16.0, ESLint 10.16.0, TypeScript 5.9.3, Node 22.22.2 y pnpm 12.11.2 fijados. Install congelado completado; peers sin hallazgos. Build/typecheck/lint no ejecutados.
+- Decisión pendiente TASK-002: OQ-016 documenta dos rutas oficiales de Cloudflare para Nuxt; seguir la guía actual de Workers Assets y verificar build/preview local.
 - Seguridad: requisitos documentados; implementación no evaluada.
 - Pruebas de aplicación: no ejecutadas (aún no hay funcionalidad). `pnpm peers check` terminó sin peer issues.
 - Git: PR #1 abierto desde `codex/task-001-foundation` contra `main`, commit `4766ef76aec5891fccf4c64fbc92b9025747c7be`, creado bajo la cuenta GitHub del propietario. Enlace: https://github.com/dmarsal90/aura_fitness/pull/1. El checkout local aún está en el commit inicial `main`; git push local no está disponible por DNS/credencial, pero el contenido del PR sí está en GitHub.
