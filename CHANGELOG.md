@@ -13,3 +13,4 @@
 - `pnpm install --frozen-lockfile --store-dir=.pnpm-store` completó correctamente; `pnpm peers check` no encontró peer dependencies pendientes. No se ejecutaron lint, typecheck ni build.
 - Logo aportado copiado intacto a `public/brand/aura-logo.png`; la diferencia de tagline queda registrada en OQ-015.
 - Sin UI de catálogo, migraciones remotas, servicios activados ni despliegue.
+- PR #1 abierto bajo `dmarsal90`: https://github.com/dmarsal90/aura_fitness/pull/1. Commits y PR quedan asociados a la cuenta del propietario, sin coautoría.

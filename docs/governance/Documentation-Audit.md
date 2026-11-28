@@ -56,4 +56,4 @@ La documentación obligatoria, trazabilidad y auditoría Fase 0 están completas
 | Peer dependencies de foundation | PASS | `pnpm peers check`: “No peer dependency issues found”. |
 | Lint, typecheck y build Nuxt del repositorio | BLOCKED | No ejecutados; páginas y configuración de Workers están en tareas posteriores. No se declara build verificado. |
 | Logo PNG recibido | PASS | `public/brand/aura-logo.png`, 719×1483 RGBA; SHA-256 `185f4816a5580f6b589e19954d1fbce7599ef9cc9c137a9814d60055c72f21d9`. No se alteró el contenido. |
-| PR remoto | BLOCKED | `gh auth status` reporta credencial local inválida; el conector GitHub sí dispone de permiso de escritura. No hay PR hasta publicar el branch. |
+| PR remoto bajo la cuenta del propietario, sin coautoría | PASS | PR #1 abierto desde `codex/task-001-foundation`, commit `4766ef76aec5891fccf4c64fbc92b9025747c7be`: https://github.com/dmarsal90/aura_fitness/pull/1. Publicado mediante la conexión GitHub autenticada del propietario. `gh` local sigue con token inválido y git push local no resolvió DNS. |
