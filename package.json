@@ -10,15 +10,24 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "preview": "nuxt preview",
+    "preview": "nuxt build && wrangler dev",
+    "cf:typegen": "wrangler types",
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
+    "@lucide/vue": "1.82.0",
     "@nuxt/eslint": "1.16.0",
+    "@pinia/nuxt": "1.0.3",
+    "@tailwindcss/vite": "4.3.5",
+    "motion-v": "2.13.0",
+    "pinia": "4.1.0",
     "eslint": "10.16.0",
     "nuxt": "4.7.0",
-    "typescript": "5.9.3"
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "wrangler": "4.168.0",
+    "zod": "4.6.7"
   }
 }

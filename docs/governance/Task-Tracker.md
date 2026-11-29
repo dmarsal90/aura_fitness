@@ -1,16 +1,16 @@
 # Backlog de tareas
 
-**Versión:** 0.1.0 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 autorizada
+**Versión:** 0.1.1 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 autorizada — implementación inicial en curso
 
-Estados permitidos: Planned, Ready, In Progress, Blocked, Review, Done. TASK-001 está Done con evidencia; las demás tareas siguen Planned.
+Estados permitidos: Planned, Ready, In Progress, Blocked, Review, Done. TASK-001 está Done con evidencia. TASK-002 y TASK-005 están In Progress; no se marcan Done porque faltan build, preview y revisión visual/funcional.
 
 | ID / fase | Épica y resultado | Pri | Dep. | Requisitos | Criterios de aceptación | Evidencia / estado |
 |---|---|---|---|---|---|---|
 | TASK-001 F1 | Foundation: revisar convenciones y crear package/lockfile/versiones fijadas | P0 | — | INF-001,QA-001,NFR-001,NFR-003 | git usable; lock reproducible; versiones y compat fechadas | install frozen exit 0; peers check sin hallazgos / Done |
-| TASK-002 F1 | Runtime: Nuxt/Nitro Workers + UI deps + binding local | P0 | 001 | INF-002,NFR-001 | build y preview workerd con SSR y binding, sin Node incompat | build log / Planned |
+| TASK-002 F1 | Runtime: Nuxt/Nitro Workers + UI deps + binding local | P0 | 001 | INF-002,NFR-001 | build y preview workerd con SSR y binding, sin Node incompat | `vue-tsc` requerido pero no descargable por DNS; puerto local tampoco disponible / In Progress |
 | TASK-003 F1 | Data: migraciones SQL/relaciones/indexes/checks | P0 | 001 | DB-001..006 | migrate limpio reproducible con restricciones | salida / Planned |
 | TASK-004 F1 | Seguridad datos: RLS, grants, repos server-only y mapper DTO | P0 | 002,003 | DB-007,SEC-001,API-001 | anon sin internos/escritura; solo published | tests negativos / Planned |
-| TASK-005 F1 | Design shell: tokens, tema, fuente autorizada/fallback y shell accesible | P0 | 002 | UI-001..006,ACC-001 | tema persistente sin flash, teclado/reduced motion | captura/tests / Planned |
+| TASK-005 F1 | Design shell: tokens, tema, fuente autorizada/fallback y shell accesible | P0 | 002 | UI-001..006,ACC-001 | tema persistente sin flash, teclado/reduced motion | Primera home responsive y selector de tema persistente; falta revisar flash/teclado/reduced motion y capturas / In Progress |
 | TASK-006 F1 | Home: SSR de colecciones/categorías/featured y estados | P1 | 004,005 | FR-001..003 | datos reales, loading/error/empty | E2E / Planned |
 | TASK-007 F1 | Catálogo: búsqueda, filtros URL, variantes combinadas, orden/cursor | P0 | 004,006 | FR-002,DB-008 | filtros misma variante; paginación sin duplicados | INT/E2E / Planned |
 | TASK-008 F1 | Product UI: ficha, galería, card/cutout y fallback | P0 | 005,006 | FR-003,UI-007..014 | overflow/focus/hover/reduced-motion/fallback conformes DESIGN | capturas / Planned |
