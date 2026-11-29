@@ -12,7 +12,7 @@
 | OQ-006 | licencia comercial web Arista Pro y archivos | marca/legal | confirmar licencia; Inter/Cormorant fuente autorizada |
 | OQ-007 | jurisdicción, aviso legal/privacidad y contacto | lanzamiento | revisión correspondiente |
 | OQ-008 | presupuesto máximo y tolerancia a pausa Supabase Free | arquitectura operativa | decidir coste vs disponibilidad |
-| OQ-009 | Flujo de publicación Git | No bloquea F1 | Parcialmente resuelto 2026-11-29: PR #1 y #2 están mergeados. El propietario pidió PRs incrementales bajo su usuario y autorizó mergear los pendientes que existían entonces; esa autorización no se interpreta como merge automático de PRs futuros. PR #3 está abierto. |
+| OQ-009 | Flujo de publicación Git | No bloquea F1 | Parcialmente resuelto 2026-11-29: PR #1, #2 y #3 están mergeados. El propietario pidió PRs incrementales bajo su usuario y autorizó mergear los pendientes que existían entonces; esa autorización no se interpreta como merge automático de PRs futuros. |
 | OQ-010 | retención eventos, originales y huérfanos | privacidad/coste | aprobar periodo |
 | OQ-011 | regla “pocas unidades” y descuentos | copy | criterio comercial verificable |
 | OQ-012 | permitir consulta reposición para agotados | UX | decisión comercial |

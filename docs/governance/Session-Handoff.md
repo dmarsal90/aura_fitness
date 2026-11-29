@@ -7,8 +7,8 @@
 
 ## Contexto relevante
 - El propietario pide avanzar en incrementos y abrir PRs bajo su cuenta sin coautoría.
-- PR #1 y #2 están mergeados; PR #3 está abierto bajo `dmarsal90`: https://github.com/dmarsal90/aura_fitness/pull/3.
-- La rama local `codex/task-002-workers-runtime` contiene los commits visuales del propietario y corresponde al PR #3.
+- PR #1, #2 y #3 están mergeados. PR #3 quedó en `0e92e05b92178ea419d22703f9e8362b846d029e`.
+- El commit `8c35be4` con la ruta de catálogo se subió a `codex/task-002-workers-runtime` después de que PR #3 se integrara. Comparación con `main`: un commit nuevo; crear un PR separado para este cambio y los documentos de gobernanza.
 - El propietario informa que el servidor local está abierto en Chrome y que el build corre después de instalar `vue-tsc` aparte. No sobrescribir sus cambios.
 - No ejecutar migraciones remotas, activar servicios, desplegar ni implementar el CMS.
 
@@ -40,7 +40,7 @@
 - Categorías de la barra son ilustraciones y slugs provisionales; OQ-018 registra la correspondencia pendiente.
 - TASK-003 no está verificada con `supabase db reset`; TASK-004 RLS/repositorios aún no está implementada.
 - Workers preview, auditoría de accesibilidad completa, derechos de foto de hero y pruebas en dispositivo real siguen pendientes.
-- No marcar TASK-007 ni requisitos FR-002 como completos. PR #3 permanece abierto; no se aplica automáticamente a este PR la autorización previa de merge.
+- No marcar TASK-007 ni requisitos FR-002 como completos. El PR nuevo del catálogo debe permanecer pendiente de revisión; la autorización previa de merge no se aplica automáticamente a PRs futuros.
 
 ## Próxima tarea
 Continuar el catálogo UI revisando con el propietario la ruta en Chrome si aporta observaciones. Luego preparar TASK-003/004 localmente para poder conectar el catálogo a datos sin publicar fixtures. No desplegar ni tocar una base remota.
