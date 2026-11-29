@@ -1,6 +1,12 @@
 # Registro de cambios
 
-**Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-003/TASK-005 en curso
+**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
+
+## 2026-11-29 — Inicio de la ruta de catálogo
+- `/catalogo` incorpora una vista de desarrollo conectada al fixture contractual marcado demo, con búsqueda, orden por precio, filtros reflejados en URL y estado sin resultados.
+- La demo avisa que producto, precio y stock son ficticios, no habilita consultas comerciales y no se muestra en build de producción. La ruta permanece `noindex`.
+- `pnpm typecheck` pasó tras corregir el tipo de las imágenes vacías del fixture. No se ejecutaron suites de pruebas.
+- PR #2 se integró en `main`; PR #3 permanece abierto bajo `dmarsal90`. TASK-003 sigue sin ejecutarse y catálogo real/API aún pendiente.
 
 ## 2026-11-29 — Cabecera, hero y categorías
 - Zoom en la foto del hero: al pasar el cursor y, en pantallas táctiles, al tocar. Sin animación con movimiento reducido.

@@ -1,24 +1,20 @@
 # Estado del proyecto
 
-**Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 autorizada — TASK-002/TASK-003/TASK-005 en curso
+**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 autorizada — catálogo en curso
 
-## Estado al 2026-11-28
-- Fase actual: Fase 1 iniciada por autorización expresa del propietario el 2026-11-28. Versión docs 0.1.0; versión package 0.1.0.
-- Objetivo actual: validar el arranque local, avanzar la home y preparar el modelo de datos local para el catálogo.
-- Foundation creada: manifest, lockfile, configuración Nuxt/TypeScript strict/ESLint, `.nvmrc`, `.gitignore` y permiso de build limitado a `esbuild`.
-- TASK-002: configuración inicial Nuxt/Nitro `cloudflare_module`, Wrangler con binding local `MEDIA_BUCKET` y dependencias visuales preparadas. El build sigue bloqueado por falta de `vue-tsc` en el entorno y fallo DNS al resolver `registry.npmjs.org`; preview Workers no validado.
-- TASK-005: primera home editorial responsive con el logo aportado, tokens aprobados y selector de tema persistente. Sin revisión visual en navegador ni auditoría a11y; es trabajo en curso, no aceptado como completo.
-- No existen todavía páginas de catálogo con datos ni integración Supabase/R2 operativa. TASK-003 ya tiene config local, migración y seed demo en borrador; no se han ejecutado.
-- Fuentes: prompt y ZIP leídos; copia `reference/aura-web/` creada.
-- Diseño: tokens/mockups analizados; logo PNG transparente del propietario disponible en `public/brand/aura-logo.png`; fotos/cutouts de catálogo siguen pendientes.
-- Stack: Nuxt 4.7.0, Vue 3.5.46, Nitro 2.14.0, `@nuxt/eslint` 1.16.0, ESLint 10.16.0, TypeScript 5.9.3, Node 22.22.2 y pnpm 12.11.2. `vue-tsc` 3.3.14 está identificado como dependencia necesaria, pero no se pudo instalar por DNS. Build y preview no completados; el servidor dev tampoco pudo abrir puerto en el entorno restringido.
-- Decisión pendiente TASK-002: OQ-016 documenta dos rutas oficiales de Cloudflare para Nuxt; seguir la guía actual de Workers Assets y verificar build/preview local.
-- Seguridad: requisitos documentados; implementación no evaluada.
-- Evidencia: `git diff --check` sin errores. Se intentó `pnpm build` (bloqueado por `vue-tsc` ausente), `pnpm dev --host 127.0.0.1` y `--host 0.0.0.0 --port 3000` (ambos bloqueados al reservar puerto aleatorio). `pnpm peers check` de TASK-001 terminó sin peer issues. Sin suite de pruebas ejecutada.
-- Git: PR #1 se mergeó en `main` mediante squash como `926336aed001c210ae30fedcd65d5c25deca930b`. PR #2 sigue abierto en borrador bajo `dmarsal90`, sin coautoría: https://github.com/dmarsal90/aura_fitness/pull/2 (head actual `8010a4d81d463cb5566883749bdd1e02c215d68d`, base `main`). Se rebasó sobre `main`; espera prueba local del propietario y validación del build antes del merge. La rama local activa es `codex/task-002-workers-runtime`.
-- Entorno local: la terminal del propietario apunta a `~/Proyectos/aura_fitness` (carpeta exterior con paquete temporal sin script `dev`); el checkout de GitHub con Nuxt está en `~/Proyectos/aura_fitness/aura_fitness`. Ejecutar `pnpm run dev` desde el directorio interior. No modificar el paquete exterior sin autorización.
-- Servicios remotos: no creados/activados.
+## Estado al 2026-11-29
+- Objetivo actual: desarrollar paso a paso la web pública local, empezando por la experiencia de catálogo, y conservar los cambios visuales del propietario.
+- El propietario informa que Nuxt inició localmente, el build funciona tras instalar `vue-tsc` aparte y la web está abierta en Chrome. El agente no observó esa sesión de navegador.
+- PR #1 y PR #2 están mergeados. PR #3, creado bajo `dmarsal90`, sigue abierto: https://github.com/dmarsal90/aura_fitness/pull/3. No se le agregó coautoría.
+- La rama de trabajo es `codex/task-002-workers-runtime`. El propietario añadió cambios visuales en commits previos: home orientada a outfits, Tailwind, layout compartido, tema claro/oscuro, emblema, hero con foto, carrusel de categorías e inicio de `/catalogo`.
+- En este cambio, `/catalogo` usa el contrato/fixture local marcado demo, solo en desarrollo. Ofrece búsqueda y orden por precio reflejados en la URL, categorías según query, estado vacío y avisos visibles de que el producto, precio y existencias son ficticios. En builds de producción muestra el estado de catálogo en preparación.
+- `pnpm typecheck` terminó sin errores después de alinear el fixture con `Product`. El primer intento encontró inferencia `never[]` para las imágenes vacías; quedó resuelto. No se ejecutaron suites de pruebas.
+- TASK-002: build y servidor local informados funcionando por el propietario; `pnpm typecheck` exitoso en el cambio actual. `pnpm preview` en Workers sigue pendiente.
+- TASK-003: configuración, migración y seed locales escritos; ninguna migración se ha ejecutado. No hay base remota vinculada.
+- TASK-005: home revisada por el propietario; faltan revisión a11y completa, flash inicial y comprobaciones táctiles/teclado.
+- TASK-007: interfaz de catálogo iniciada con fixture local. Consulta real, paginación y filtros combinados dependen de TASK-003/004/006 y siguen pendientes.
+- No hay fotos comerciales de producto. La foto de hero existe en `public/hero/model.webp`; autorización de publicación pendiente. No se han activado servicios ni desplegado.
+- Sin porcentaje de avance: no existe fórmula acordada.
 
-No se publica porcentaje: no hay denominador ponderado acordado. TASK-001: Done y PR #1 mergeado. TASK-002, TASK-003 y TASK-005: In Progress; sin aceptación final. Siguiente paso: propietario inicia `pnpm run dev` desde la carpeta interior; después instalar/validar `vue-tsc`, probar build/preview y ejecutar únicamente el reset local Supabase al disponer del CLI/Docker. No tocar base remota.
-
-Auditoría final: 148 requisitos, 23 tareas planificadas y 9 ADR documentados. Consulte Documentation-Audit para resultados y bloqueos.
+## Próximo paso
+Continuar el catálogo por partes. Acordar con datos locales los slugs reales de categorías y después conectar el listado únicamente cuando el esquema y las políticas públicas de lectura estén preparados. Mantener cualquier fixture demo fuera de producción y sin indexación. No migrar una base remota ni desplegar.
