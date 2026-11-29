@@ -109,7 +109,7 @@ function availableSizes(product: Product) {
         <svg class="size-5 shrink-0 fill-none stroke-current text-muted transition-colors group-focus-within:text-action" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
         <label class="sr-only" for="catalog-search">Buscar productos</label>
         <input id="catalog-search" v-model="searchInput" class="min-h-11 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted" type="search" enterkeyhint="search" placeholder="Buscar prendas y accesorios" @keydown.enter="handleSearchEnter">
-        <button class="min-h-11 min-w-20 rounded-full bg-action px-4 text-sm font-semibold text-on-action transition-transform duration-150 hover:opacity-90 active:scale-95" type="submit">Buscar</button>
+        <button class="h-11 min-h-11 min-w-20 self-center rounded-full bg-action px-4 text-sm font-semibold text-on-action transition-transform duration-150 hover:opacity-90 active:scale-95" type="submit">Buscar</button>
       </form>
 
       <label class="flex min-h-12 items-center justify-between gap-4 rounded-control border border-line bg-card px-4 text-sm sm:justify-start">
