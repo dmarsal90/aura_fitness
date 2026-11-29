@@ -1,6 +1,13 @@
 # Registro de cambios
 
-**Versión:** 0.1.0 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — foundation
+**Versión:** 0.1.1 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-005 en curso
+
+## 2026-11-28 — Inicio de la web pública
+- Preparada la configuración Nuxt/Nitro para Workers y binding local de medios, aún sin validar mediante build/preview.
+- Creada primera home Editorial Depth responsive usando el logo entregado y los tokens existentes; incluye navegación a secciones, estado vacío de catálogo y selector persistente de tema.
+- Se marca la preview `noindex,nofollow`; no se agregan artículos, precios ni fotografías de muestra.
+- Validación bloqueada: no se pudo descargar `vue-tsc` por fallo DNS y el entorno tampoco permite reservar el puerto para el servidor local. No se declara la entrega funcional/terminada.
+- Publicado PR #2 en borrador bajo `dmarsal90`, sin coautoría: https://github.com/dmarsal90/aura_fitness/pull/2. Sigue abierto y no mergeado.
 
 ## 2026-11-28 — Documentación Fase 0
 - Leídos prompt v2 y paquete; preservados recursos extraídos.
