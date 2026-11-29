@@ -13,7 +13,7 @@ Tokens aprobados en `reference/aura-web/design/tokens.css`; no duplicar HEX por 
 | WhatsApp | #11783F (token); medir contraste con texto | propuesta requiere medición en dark |
 | success/error | #17683D / #A12626 | #8AD5A6 / #FFB5B5 |
 
-Tema claro/oscuro/sistema. 60/30/10 orientativo. Estados semánticos fuera de regla decorativa. AA debe medirse.
+Selector claro/oscuro de un clic; sin elección guardada manda la preferencia del dispositivo (decisión del propietario, 2026-11-29; sustituye al selector claro/oscuro/sistema). 60/30/10 orientativo. Estados semánticos fuera de regla decorativa. AA debe medirse.
 
 ## Tipografía/escalas
 El PNG transparente `public/brand/aura-logo.png` se usa provisionalmente como asset de marca, sin retoques. Su tagline embebido es inglés y no sustituye el descriptor textual aprobado `FITNESSPORTWEAR`. Arista Pro Bold/Regular condicional; Nunito/system-ui fallback. Cormorant Garamond editorial, Inter UI. Base 16px; metadata 13–14; headings clamp 24–40 móvil /40–64 desktop. Escala propuesta 12/14/16/20/24/32/40/48/64. Body line-height 1.5, labels 1.3, editorial 1.05–1.2; pesos 400/500/600/700 solo si family licencia disponible. No distribuir fuentes propietarias.
