@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --aura-bg: #F7F1E8;
+  --aura-card: #FFFFFF;
+  --aura-surface: #E1D5C7;
+  --aura-ink: #39221E;
+  --aura-muted: #6B5B53;
+  --aura-border: #D2C4B6;
+  --aura-action: #6B443D;
+  --aura-on-action: #FFFFFF;
+  --aura-focus: #6B443D;
+  --aura-whatsapp: #11783F;
+  --aura-on-whatsapp: #FFFFFF;
+  --aura-success: #17683D;
+  --aura-error: #A12626;
+  --aura-radius-card: 24px;
+  --aura-radius-control: 12px;
+  --aura-radius-pill: 999px;
+  --aura-motion-fast: 150ms;
+  --aura-motion-card: 300ms;
+  --aura-ease: cubic-bezier(.2,.7,.2,1);
+  --aura-font-brand: 'Arista Pro', Nunito, system-ui, sans-serif;
+  --aura-font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --aura-font-ui: Inter, system-ui, sans-serif;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --aura-bg: #141312;
+  --aura-card: #22201E;
+  --aura-surface: #302B27;
+  --aura-ink: #F7F1E8;
+  --aura-muted: #C4B7AA;
+  --aura-border: #51463E;
+  --aura-action: #D8BFA7;
+  --aura-on-action: #241B16;
+  --aura-focus: #D8BFA7;
+  --aura-success: #8AD5A6;
+  --aura-error: #FFB5B5;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --aura-motion-fast: 0ms; --aura-motion-card: 0ms; }
+}

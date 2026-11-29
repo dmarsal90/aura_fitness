@@ -1,0 +1,17 @@
+# Guía de despliegue — pendiente, no ejecutada
+
+**Versión:** 0.1.0 · **Fecha:** 2026-11-28 · **Estado:** Documentación Fase 0
+
+## Requisitos previos
+Autorización expresa, versiones/build Workers verificados, staging tests, proyecto Supabase y R2 autorizados, teléfono/moneda/dominio/fotos/licencias/privacidad reales, límites de coste y responsables aprobados. No realizar deployment ni cambios DNS en Fase 0.
+
+## Secuencia propuesta
+1. Confirmar producción config sin fixture fallback y noindex retirado solo al aprobar launch.
+2. Aplicar migraciones mediante proceso revisado y backup/restore plan; nunca desde request de app.
+3. Configurar bindings/secrets desde entorno protegido, revisar bundle.
+4. Cargar derivados con import autorizado, conciliar DB/R2.
+5. Build + smoke checks preview, HTTPS/CSP/SEO/cache; revisión de accesibilidad/performance.
+6. Desplegar con rollback documentado, monitorizar cuotas/errores y comprobar rutas.
+7. Asociar dominio IONOS/Cloudflare preservando MX/TXT, TLS y canonical tras aprobación.
+
+Todo comando deploy y contacto DNS requiere autorización expresa separada.
