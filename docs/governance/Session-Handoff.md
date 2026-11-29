@@ -8,7 +8,7 @@
 ## Contexto relevante
 - El propietario pide avanzar en incrementos y abrir PRs bajo su cuenta sin coautoría.
 - PR #1, #2 y #3 están mergeados. PR #3 quedó en `0e92e05b92178ea419d22703f9e8362b846d029e`.
-- El commit `8c35be4` con la ruta de catálogo se subió a `codex/task-002-workers-runtime` después de que PR #3 se integrara. Comparación con `main`: un commit nuevo; crear un PR separado para este cambio y los documentos de gobernanza.
+- El commit `8c35be4` con la ruta de catálogo se subió a `codex/task-002-workers-runtime` después de que PR #3 se integrara. PR #4 quedó abierto en borrador: https://github.com/dmarsal90/aura_fitness/pull/4. Su comparación contiene el cambio de catálogo y documentación posteriores al merge de PR #3.
 - El propietario informa que el servidor local está abierto en Chrome y que el build corre después de instalar `vue-tsc` aparte. No sobrescribir sus cambios.
 - No ejecutar migraciones remotas, activar servicios, desplegar ni implementar el CMS.
 

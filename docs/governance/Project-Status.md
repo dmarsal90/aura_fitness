@@ -5,7 +5,7 @@
 ## Estado al 2026-11-29
 - Objetivo actual: desarrollar paso a paso la web pública local, empezando por la experiencia de catálogo, y conservar los cambios visuales del propietario.
 - El propietario informa que Nuxt inició localmente, el build funciona tras instalar `vue-tsc` aparte y la web está abierta en Chrome. El agente no observó esa sesión de navegador.
-- PR #1, #2 y #3 están mergeados. PR #3 se integró en `main` como `0e92e05b92178ea419d22703f9e8362b846d029e`. El commit `8c35be4` del catálogo se subió después del merge y se está separando en un PR incremental. No se agregó coautoría.
+- PR #1, #2 y #3 están mergeados. PR #3 se integró en `main` como `0e92e05b92178ea419d22703f9e8362b846d029e`. El commit `8c35be4` del catálogo se subió después del merge y se publicó como PR #4, actualmente en borrador: https://github.com/dmarsal90/aura_fitness/pull/4. No se agregó coautoría.
 - La rama de trabajo es `codex/task-002-workers-runtime`. El propietario añadió cambios visuales en commits previos: home orientada a outfits, Tailwind, layout compartido, tema claro/oscuro, emblema, hero con foto, carrusel de categorías e inicio de `/catalogo`.
 - En este cambio, `/catalogo` usa el contrato/fixture local marcado demo, solo en desarrollo. Ofrece búsqueda y orden por precio reflejados en la URL, categorías según query, estado vacío y avisos visibles de que el producto, precio y existencias son ficticios. En builds de producción muestra el estado de catálogo en preparación.
 - `pnpm typecheck` terminó sin errores después de alinear el fixture con `Product`. El primer intento encontró inferencia `never[]` para las imágenes vacías; quedó resuelto. No se ejecutaron suites de pruebas.
