@@ -1,6 +1,23 @@
 # Registro de cambios
 
-**Versión:** 0.1.1 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-005 en curso
+**Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-003/TASK-005 en curso
+
+## 2026-11-29 — Cabecera, hero y categorías
+- Zoom en la foto del hero: al pasar el cursor y, en pantallas táctiles, al tocar. Sin animación con movimiento reducido.
+- Selector de tema de un clic (claro/oscuro), sin opción «Sistema». Sombra de los iconos reforzada en modo oscuro.
+- Emblema del logo junto a «AURA» en la cabecera (recorte por CSS, asset sin modificar).
+- Hero con modelo recortada que sobresale del fondo y carrusel de 12 categorías con iconos en volumen redibujados a partir del tablero de `AURA_MODELOS_E_ICONOS_FINAL.zip`. La foto del hero es la aportada por el propietario (WebP 960 px con transparencia).
+
+## 2026-11-29 — Textos de la home
+- Por indicación del propietario (público principalmente femenino), los textos pasan de un enfoque de movimiento a outfits deportivos. Eliminada la leyenda del hero que se solapaba con el logo.
+- Público principal femenino, preparado para ambos sexos: textos y títulos sin restringir a mujer (la separación puede hacerse con la jerarquía de categorías existente).
+- Hero sin óvalos ni etiquetas decorativas. UI migrada a utilidades Tailwind con layout compartido, sin cambios en `tokens.css`; tamaños ajustados a la escala de DESIGN.
+- Cormorant Garamond, Inter y Nunito autoalojadas (`@fontsource`, sin peticiones a terceros). Añadida `/catalogo` con estado vacío.
+
+## 2026-11-28 — TASK-003, esquema PostgreSQL local
+- Añadidos config local Supabase, migración inicial para catálogo/variantes/media/stock/config/banners/intenciones y seed sintético exclusivamente draft.
+- La migración deja RLS activado y privilegios anon/authenticated revocados hasta la tarea de políticas públicas. No se ha ejecutado localmente ni contra una base remota.
+- PR #1 se mergeó en `main`: `926336aed001c210ae30fedcd65d5c25deca930b`.
 
 ## 2026-11-28 — Inicio de la web pública
 - Preparada la configuración Nuxt/Nitro para Workers y binding local de medios, aún sin validar mediante build/preview.

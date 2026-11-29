@@ -1,6 +1,11 @@
-# Backend Schema — propuesta, no migración ejecutable
+# Backend Schema — diseño relacional y primera migración local
 
-**Versión:** 0.1.0 · **Fecha:** 2026-11-28 · **Estado:** Fase 0 — documentación
+**Versión:** 0.1.1 · **Fecha:** 2026-11-28 · **Estado:** TASK-003 en curso; migración escrita, aún no ejecutada
+
+## Estado de implementación
+El esquema inicial se materializó en [`supabase/migrations/20261129000000_aura_catalog_schema.sql`](../supabase/migrations/20261129000000_aura_catalog_schema.sql), con configuración local en [`supabase/config.toml`](../supabase/config.toml) y datos de desarrollo explícitamente ficticios y en borrador en [`supabase/seed.sql`](../supabase/seed.sql). Ninguna migración se ha aplicado a una base local o remota todavía. La versión PostgreSQL local se fija en 15, el valor predeterminado documentado por Supabase CLI; antes de enlazar una base alojada deberá igualarse a su versión real. Fuente: [configuración oficial de Supabase CLI](https://supabase.com/docs/guides/local-development/cli/config), consultada el 2026-11-28.
+
+La migración habilita RLS y revoca privilegios públicos/anon/authenticated en las tablas nuevas. No añade políticas de lectura/escritura; el acceso queda cerrado hasta TASK-004.
 
 ## Principios/modelos
 UUID, timestamps UTC, precios bigint minor + ISO currency, stock integer >=0, slug/SKU unique. Binarios fuera PostgreSQL. DTO público excluye coste/notas/auditoría. RLS/grants mínimos; schema propuesta, no SQL aplicado.

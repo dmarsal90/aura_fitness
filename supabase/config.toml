@@ -1,0 +1,5 @@
+project_id = "aura-fitnessportwear"
+
+[db]
+# Local development baseline. Align this with the hosted project before linking it.
+major_version = 15
