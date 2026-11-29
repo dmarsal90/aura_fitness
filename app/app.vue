@@ -1,4 +1,11 @@
+<script setup lang="ts">
+useSeoMeta({ robots: 'noindex, nofollow' })
+useHead({ htmlAttrs: { lang: 'es' } })
+</script>
+
 <template>
   <NuxtRouteAnnouncer />
-  <NuxtPage />
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

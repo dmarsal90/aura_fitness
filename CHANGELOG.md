@@ -2,6 +2,12 @@
 
 **Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-003/TASK-005 en curso
 
+## 2026-11-29 — Textos de la home
+- Por indicación del propietario (público principalmente femenino), los textos pasan de un enfoque de movimiento a outfits deportivos. Eliminada la leyenda del hero que se solapaba con el logo.
+- Público principal femenino, preparado para ambos sexos: textos y títulos sin restringir a mujer (la separación puede hacerse con la jerarquía de categorías existente).
+- Hero sin óvalos ni etiquetas decorativas. UI migrada a utilidades Tailwind con layout compartido, sin cambios en `tokens.css`; tamaños ajustados a la escala de DESIGN.
+- Cormorant Garamond, Inter y Nunito autoalojadas (`@fontsource`, sin peticiones a terceros). Añadida `/catalogo` con estado vacío.
+
 ## 2026-11-28 — TASK-003, esquema PostgreSQL local
 - Añadidos config local Supabase, migración inicial para catálogo/variantes/media/stock/config/banners/intenciones y seed sintético exclusivamente draft.
 - La migración deja RLS activado y privilegios anon/authenticated revocados hasta la tarea de políticas públicas. No se ha ejecutado localmente ni contra una base remota.

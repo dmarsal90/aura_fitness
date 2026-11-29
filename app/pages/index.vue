@@ -1,149 +1,51 @@
 <script setup lang="ts">
-type ThemePreference = 'system' | 'light' | 'dark'
-
-const preference = ref<ThemePreference>('system')
-const resolvedTheme = ref<'light' | 'dark'>('light')
-const menuOpen = ref(false)
-const themeMenuOpen = ref(false)
-
 useSeoMeta({
-  title: 'AURA Fitnessportwear — Muévete con intención',
-  description: 'Ropa deportiva y esenciales para acompañarte en cada movimiento. Descubre próximamente la nueva selección de AURA.',
-  robots: 'noindex, nofollow',
+  title: 'AURA Fitnessportwear — Outfits deportivos',
+  description: 'Outfits deportivos para combinar a tu manera, dentro y fuera del gym. Muy pronto, la nueva selección de AURA.',
 })
 
-function applyTheme(theme: ThemePreference) {
-  preference.value = theme
-  if (import.meta.client) {
-    localStorage.setItem('aura-theme', theme)
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    resolvedTheme.value = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme
-    document.documentElement.dataset.theme = resolvedTheme.value
-  }
-  themeMenuOpen.value = false
-}
-
-onMounted(() => {
-  const saved = localStorage.getItem('aura-theme')
-  const validPreference: ThemePreference = saved === 'light' || saved === 'dark' ? saved : 'system'
-  preference.value = validPreference
-  applyTheme(validPreference)
-
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-  systemTheme.addEventListener('change', () => {
-    if (preference.value === 'system') applyTheme('system')
-  })
-})
-
-const themeLabel = computed(() => ({ system: 'Sistema', light: 'Claro', dark: 'Oscuro' })[preference.value])
+const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estilo']
 </script>
 
 <template>
-  <main class="site-shell">
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-    <header class="site-header">
-      <a class="wordmark" href="#inicio" aria-label="AURA Fitnessportwear, inicio">
-        <span class="wordmark-name">AURA</span>
-        <span class="wordmark-caption">FITNESSPORTWEAR</span>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Navegación principal">
-        <a class="nav-link nav-link-active" href="#inicio" aria-current="page">Inicio</a>
-        <a class="nav-link" href="#catalogo">Catálogo</a>
-        <a class="nav-link" href="#colecciones">Colecciones</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="icon-action search-action" href="#catalogo" aria-label="Ir al catálogo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-        </a>
-        <div class="theme-control">
-          <button class="theme-button" type="button" :aria-expanded="themeMenuOpen" aria-haspopup="true" @click="themeMenuOpen = !themeMenuOpen">
-            <svg v-if="resolvedTheme === 'light'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z"/></svg>
-            <span class="theme-label">{{ themeLabel }}</span>
-          </button>
-          <div v-if="themeMenuOpen" class="theme-menu" role="menu" aria-label="Elegir apariencia">
-            <button v-for="theme in (['system', 'light', 'dark'] as const)" :key="theme" type="button" role="menuitemradio" :aria-checked="preference === theme" @click="applyTheme(theme)">
-              {{ { system: 'Sistema', light: 'Claro', dark: 'Oscuro' }[theme] }}
-              <span v-if="preference === theme" aria-hidden="true">✓</span>
-            </button>
-          </div>
+  <div>
+    <section class="grid items-center gap-8 py-12 md:grid-cols-[1fr_.86fr] md:gap-16 md:px-12 md:py-16" aria-labelledby="hero-title">
+      <div>
+        <p class="mb-6 text-[13px] font-semibold tracking-widest text-muted">OUTFITS DEPORTIVOS · AURA</p>
+        <h1 id="hero-title" class="text-[clamp(2.5rem,12vw,4rem)]">Tu outfit,<br>tu <em class="text-action">aura.</em></h1>
+        <p class="mt-6 max-w-sm text-muted">Ropa deportiva para combinar a tu manera, dentro y fuera del gym. Muy pronto, la nueva selección de AURA.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <NuxtLink class="btn-primary" to="/catalogo">Explorar catálogo <span aria-hidden="true">↗</span></NuxtLink>
+          <a class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold" href="#nosotros">Conoce AURA <span aria-hidden="true">→</span></a>
         </div>
-        <button class="mobile-menu-button" type="button" :aria-expanded="menuOpen" aria-label="Abrir menú" @click="menuOpen = !menuOpen">
-          <span></span><span></span>
-        </button>
+        <p class="mt-12 hidden text-sm text-muted md:block">Looks para entrenar<br>y para el resto de tu día.</p>
       </div>
-    </header>
 
-    <nav v-if="menuOpen" class="mobile-nav" aria-label="Navegación móvil">
-      <a href="#inicio" @click="menuOpen = false">Inicio</a>
-      <a href="#catalogo" @click="menuOpen = false">Catálogo</a>
-      <a href="#colecciones" @click="menuOpen = false">Colecciones</a>
-      <button type="button" @click="applyTheme(preference === 'dark' ? 'light' : 'dark')">Cambiar tema · {{ themeLabel }}</button>
-    </nav>
+      <div class="grid place-items-center rounded-[18px] bg-surface py-12 md:rounded-card md:py-16">
+        <img class="h-64 w-auto mix-blend-multiply md:h-96 dark:mix-blend-screen dark:invert" src="/brand/aura-logo.png" alt="AURA Fitnessportwear" width="719" height="1483" fetchpriority="high">
+      </div>
+    </section>
 
-    <div id="contenido">
-      <section id="inicio" class="hero-section" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> ROPA DEPORTIVA · AURA</p>
-          <h1 id="hero-title">Muévete<br>con <em>intención.</em></h1>
-          <p class="hero-description">Prendas para acompañarte en cada movimiento. Descubre próximamente la nueva selección de AURA.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#nosotros">Conoce AURA <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-note"><span class="note-mark" aria-hidden="true">✳</span><span>Diseñada para acompañar<br>tu ritmo, todos los días.</span></div>
-        </div>
+    <section id="colecciones" class="border-y border-line py-6" aria-label="Principios de AURA">
+      <ul class="flex flex-col gap-3 text-sm text-muted md:flex-row md:justify-around">
+        <li v-for="principle in principles" :key="principle">{{ principle }}</li>
+      </ul>
+    </section>
 
-        <div class="hero-art" aria-label="Identidad visual de AURA Fitnessportwear">
-          <div class="art-orbit art-orbit-one"></div>
-          <div class="art-orbit art-orbit-two"></div>
-          <span class="art-index">EST. AURA</span>
-          <img src="/brand/aura-logo.png" alt="AURA Fitnessportwear" width="719" height="1483" fetchpriority="high">
-          <span class="art-caption">PRESENCIA EN MOVIMIENTO</span>
-          <span class="art-number">01 <i>/</i> 03</span>
-        </div>
-      </section>
+    <section class="py-16 md:px-12" aria-labelledby="next-title">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <h2 id="next-title" class="text-[clamp(2.5rem,6vw,4rem)]">Tus próximos<br><em class="text-action">outfits.</em></h2>
+        <p class="max-w-xs text-muted">Estamos preparando prendas, colores y tallas para que armes el look que va contigo.</p>
+      </div>
+      <div class="mt-8 rounded-[18px] border border-line bg-card p-6 md:rounded-card md:p-8">
+        <p class="font-editorial text-2xl">Muy pronto, aquí.</p>
+        <p class="mt-2 text-muted">Las nuevas colecciones de AURA se están preparando.</p>
+      </div>
+    </section>
 
-      <section id="colecciones" class="intro-strip" aria-label="Principios de AURA">
-        <p><span>01</span> Movimiento consciente</p>
-        <span class="strip-divider" aria-hidden="true"></span>
-        <p><span>02</span> Esenciales versátiles</p>
-        <span class="strip-divider" aria-hidden="true"></span>
-        <p><span>03</span> Hecho para tu ritmo</p>
-      </section>
-
-      <section id="catalogo" class="catalog-section" aria-labelledby="catalog-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> PRÓXIMAMENTE</p>
-            <h2 id="catalog-title">El catálogo está<br><em>tomando forma.</em></h2>
-          </div>
-          <p class="section-description">Estamos preparando las piezas y detalles para que encuentres lo que va contigo.</p>
-        </div>
-        <div class="catalog-empty" role="status">
-          <div class="empty-symbol" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div>
-            <p class="empty-title">Muy pronto, aquí.</p>
-            <p class="empty-copy">Las nuevas colecciones de AURA se están preparando.</p>
-          </div>
-          <a class="text-link" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
-        </div>
-      </section>
-
-      <section id="nosotros" class="closing-note">
-        <div class="closing-star" aria-hidden="true">✳</div>
-        <p>Tu espacio.<br><em>Tu movimiento.</em></p>
-        <span>AURA FITNESSPORTWEAR</span>
-      </section>
-    </div>
-
-    <footer class="site-footer">
-      <a class="footer-brand" href="#inicio">AURA<span>FITNESSPORTWEAR</span></a>
-      <p>Una marca en movimiento.</p>
-      <span>© {{ new Date().getFullYear() }} AURA</span>
-    </footer>
-  </main>
+    <section id="nosotros" class="grid min-h-64 place-content-center rounded-[18px] bg-surface p-8 text-center md:rounded-card">
+      <h2 class="text-[clamp(2.5rem,6vw,4rem)]">Vístete<br><em class="text-action">a tu manera.</em></h2>
+      <p class="mt-4 text-[13px] tracking-[.25em] text-muted">AURA FITNESSPORTWEAR</p>
+    </section>
+  </div>
 </template>

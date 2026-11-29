@@ -9,7 +9,7 @@ Identidad comercial: AURA Fitnessportwear, usuario de Instagram exacto `aura_fit
 La tienda necesita presentar catálogo y detalles de variantes de forma editorial y confiable sin obligar a crear cuenta o checkout. Objetivos: que el catálogo real sea fácil de descubrir, compartir y consultar; evitar mensajes sin contexto; mantener precio/inventario correctos. Métricas: visitas a ficha, consultas de búsqueda sin resultados, selecciones/clics de intención, errores y CWV medidos. No inferir conversación o venta de clic; no trackers por defecto.
 
 ## Personas
-Visitante social sin cuenta; persona que compara color/talla; operador que responde en WhatsApp; futuro operador de catálogo vía CMS (fuera F1). No asumir país, género, escalas universales o beneficios de salud.
+Visitante social sin cuenta; persona que compara color/talla; operador que responde en WhatsApp; futuro operador de catálogo vía CMS (fuera F1). Público principal femenino, con el catálogo preparado para ambos sexos (decisión del propietario, 2026-11-29; ropa de hombre sin confirmar). No asumir país, escalas universales o beneficios de salud.
 
 ## Alcance
 Inicio, colecciones, categorías/subcategorías, catálogo, buscador, filtros y orden; ficha y galería; atributos, color, talla, cantidades, precio/descuento, disponibilidad/inventario por variante; favoritos y cesta local; consulta individual/múltiple WhatsApp; evento anónimo de interés; SEO/OG; responsive, accesibilidad, temas, estados de carga/vacío/error/agotado; PostgreSQL y R2 reales F1; contratos de CMS futuro.
