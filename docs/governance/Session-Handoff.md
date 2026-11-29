@@ -18,6 +18,7 @@
 - `/catalogo` reemplazó el placeholder por una vista de desarrollo basada en `reference/aura-web/contracts/catalog.demo.json` y el contrato `Product`.
 - Búsqueda y orden por precio actualizan query params. Categoría se lee desde la URL; la taxonomía final aún no coincide con el producto demo y requiere definición basada en datos reales.
 - El fixture se identifica de forma visible como ficticio y solo se muestra en dev; producción mantiene el estado de preparación. No hay CTA de compra/WhatsApp ni se representa stock como inventario comercial.
+- El buscador tiene forma pill, estado de foco y botón con objetivo táctil de 44 px. Enter envía desde teclado físico; `enterkeyhint="search"` indica Buscar en móviles, además del envío normal del formulario. Se respeta `KeyboardEvent.isComposing`.
 - Project-Status, Task-Tracker, matriz, Open-Questions, este handoff y CHANGELOG registran el avance y las limitaciones.
 
 ## Archivos modificados en este incremento

@@ -1,6 +1,6 @@
 # Backlog de tareas
 
-**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 autorizada — catálogo público en curso
+**Versión:** 0.1.4 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 autorizada — catálogo público en curso
 
 Estados permitidos: Planned, Ready, In Progress, Blocked, Review, Done. TASK-001 está Done. TASK-002/003/005/007 siguen In Progress; las filas anotan la evidencia y los pendientes. La migración local no se ha ejecutado y el catálogo conectado a datos reales no existe aún.
 
@@ -12,7 +12,7 @@ Estados permitidos: Planned, Ready, In Progress, Blocked, Review, Done. TASK-001
 | TASK-004 F1 | Seguridad datos: RLS, grants, repos server-only y mapper DTO | P0 | 002,003 | DB-007,SEC-001,API-001 | anon sin internos/escritura; solo published | tests negativos / Planned |
 | TASK-005 F1 | Design shell: tokens, tema, fuente autorizada/fallback y shell accesible | P0 | 002 | UI-001..006,ACC-001 | tema persistente sin flash, teclado/reduced motion | Home revisada por propietario y mejorada; falta auditoría completa de accesibilidad/tema / In Progress |
 | TASK-006 F1 | Home: SSR de colecciones/categorías/featured y estados | P1 | 004,005 | FR-001..003 | datos reales, loading/error/empty | E2E / Planned |
-| TASK-007 F1 | Catálogo: búsqueda, filtros URL, variantes combinadas, orden/cursor | P0 | 004,006 | FR-002,DB-008 | filtros misma variante; paginación sin duplicados | Ruta `/catalogo` iniciada con fixture explícitamente demo en dev, búsqueda/orden por URL y estados vacíos; datos reales/API/filtros combinados/cursor y pruebas pendientes / In Progress; backend bloqueado por 004/006 |
+| TASK-007 F1 | Catálogo: búsqueda, filtros URL, variantes combinadas, orden/cursor | P0 | 004,006 | FR-002,DB-008 | filtros misma variante; paginación sin duplicados | Ruta `/catalogo` con fixture demo solo en dev; búsqueda enviable por Enter/teclado móvil, orden por URL y estados vacíos. Datos reales/API/filtros combinados/cursor y pruebas pendientes / In Progress; backend bloqueado por 004/006 |
 | TASK-008 F1 | Product UI: ficha, galería, card/cutout y fallback | P0 | 005,006 | FR-003,UI-007..014 | overflow/focus/hover/reduced-motion/fallback conformes DESIGN | capturas / Planned |
 | TASK-009 F1 | Dominio variante: atributos, talla/color/cantidad/stock/agotado | P0 | 004,008 | FR-004..005,BR-001..004 | no seleccionar agotada; qty limitada; estado desconocido no disponible | unit/E2E / Planned |
 | TASK-010 F1 | Favoritos local + vista | P1 | 005,008 | FR-006,SEC-004 | almacenamiento versionado validado, sin PII/SSR mismatch | E2E / Planned |

@@ -6,7 +6,7 @@
 | ID | Requisito | Fuente original | Documento | Fase | Tarea | Prueba / criterio | Estado / evidencia |
 |---|---|---|---|---|---|---|---|
 | FR-001 | Inicio editorial mobile-first, categorías y colecciones destacadas | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-001 | Planned; sin evidencia de implementación |
-| FR-002 | Catálogo público con búsqueda, filtros, orden y paginación | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-007 | Parcial: ruta /catalogo con búsqueda/orden sobre fixture demo solo en dev; API, filtros reales, paginación y pruebas pendientes |
+| FR-002 | Catálogo público con búsqueda, filtros, orden y paginación | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-007 | Parcial: ruta /catalogo con búsqueda por Enter/tecla móvil y orden sobre fixture demo solo en dev; API, filtros reales, paginación y pruebas pendientes |
 | FR-003 | Ficha con galería y enlaces de producto compartibles | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-003 | Planned; sin evidencia de implementación |
 | FR-004 | Variantes dinámicas por atributo, color y talla | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-004 | Planned; sin evidencia de implementación |
 | FR-005 | Precio, descuento configurado, disponibilidad e inventario por variante | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-005 | Planned; sin evidencia de implementación |

@@ -1,6 +1,11 @@
 # Registro de cambios
 
-**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
+**Versión:** 0.1.4 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
+
+## 2026-11-29 — Buscador responsive
+- Buscador con forma pill, foco visible, botón táctil de 44 px y acción de teclado móvil `Buscar`.
+- Enter envía la consulta tanto en teclado físico como desde el teclado móvil; se respeta la composición de texto.
+- Actualizada la trazabilidad y la memoria operativa. No se añadió ni ejecutó suite de pruebas.
 
 ## 2026-11-29 — Inicio de la ruta de catálogo
 - `/catalogo` incorpora una vista de desarrollo conectada al fixture contractual marcado demo, con búsqueda, orden por precio, filtros reflejados en URL y estado sin resultados.

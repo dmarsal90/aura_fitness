@@ -63,6 +63,12 @@ function submitSearch() {
   return updateQuery({ q: searchInput.value.trim() })
 }
 
+function handleSearchEnter(event: KeyboardEvent) {
+  if (event.isComposing) return
+  event.preventDefault()
+  void submitSearch()
+}
+
 function updateSort(value: string) {
   if (!isSortOrder(value)) return
   sortOrder.value = value
@@ -99,11 +105,11 @@ function availableSizes(product: Product) {
     <CategoryRail v-if="isLocalDemo" class="mt-8" />
 
     <div v-if="isLocalDemo" class="mt-8 flex flex-col gap-3 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
-      <form class="flex min-h-12 flex-1 items-center gap-3 rounded-control border border-line bg-card px-4 sm:max-w-md" role="search" @submit.prevent="submitSearch">
-        <svg class="size-5 shrink-0 fill-none stroke-current text-muted" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+      <form class="group flex min-h-14 flex-1 items-center gap-3 rounded-full border border-line bg-card px-4 shadow-sm transition-colors duration-200 focus-within:border-action sm:max-w-lg sm:px-5" role="search" @submit.prevent="submitSearch">
+        <svg class="size-5 shrink-0 fill-none stroke-current text-muted transition-colors group-focus-within:text-action" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
         <label class="sr-only" for="catalog-search">Buscar productos</label>
-        <input id="catalog-search" v-model="searchInput" class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted" type="search" placeholder="Buscar prendas y accesorios">
-        <button class="text-sm font-semibold text-action" type="submit">Buscar</button>
+        <input id="catalog-search" v-model="searchInput" class="min-h-11 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted" type="search" enterkeyhint="search" placeholder="Buscar prendas y accesorios" @keydown.enter="handleSearchEnter">
+        <button class="min-h-11 min-w-20 rounded-full bg-action px-4 text-sm font-semibold text-on-action transition-transform duration-150 hover:opacity-90 active:scale-95" type="submit">Buscar</button>
       </form>
 
       <label class="flex min-h-12 items-center justify-between gap-4 rounded-control border border-line bg-card px-4 text-sm sm:justify-start">
