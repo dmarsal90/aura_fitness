@@ -1,6 +1,11 @@
 # Registro de cambios
 
-**Versión:** 0.1.1 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-005 en curso
+**Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-003/TASK-005 en curso
+
+## 2026-11-28 — TASK-003, esquema PostgreSQL local
+- Añadidos config local Supabase, migración inicial para catálogo/variantes/media/stock/config/banners/intenciones y seed sintético exclusivamente draft.
+- La migración deja RLS activado y privilegios anon/authenticated revocados hasta la tarea de políticas públicas. No se ha ejecutado localmente ni contra una base remota.
+- PR #1 se mergeó en `main`: `926336aed001c210ae30fedcd65d5c25deca930b`.
 
 ## 2026-11-28 — Inicio de la web pública
 - Preparada la configuración Nuxt/Nitro para Workers y binding local de medios, aún sin validar mediante build/preview.
