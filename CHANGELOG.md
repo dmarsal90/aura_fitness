@@ -2,6 +2,12 @@
 
 **Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-003/TASK-005 en curso
 
+## 2026-11-29 — Cabecera, hero y categorías
+- Zoom en la foto del hero: al pasar el cursor y, en pantallas táctiles, al tocar. Sin animación con movimiento reducido.
+- Selector de tema de un clic (claro/oscuro), sin opción «Sistema». Sombra de los iconos reforzada en modo oscuro.
+- Emblema del logo junto a «AURA» en la cabecera (recorte por CSS, asset sin modificar).
+- Hero con modelo recortada que sobresale del fondo y carrusel de 12 categorías con iconos en volumen redibujados a partir del tablero de `AURA_MODELOS_E_ICONOS_FINAL.zip`. La foto del hero es la aportada por el propietario (WebP 960 px con transparencia).
+
 ## 2026-11-29 — Textos de la home
 - Por indicación del propietario (público principalmente femenino), los textos pasan de un enfoque de movimiento a outfits deportivos. Eliminada la leyenda del hero que se solapaba con el logo.
 - Público principal femenino, preparado para ambos sexos: textos y títulos sin restringir a mujer (la separación puede hacerse con la jerarquía de categorías existente).

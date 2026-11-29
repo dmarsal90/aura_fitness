@@ -4,6 +4,9 @@ useSeoMeta({
   description: 'Outfits deportivos para combinar a tu manera, dentro y fuera del gym. Muy pronto, la nueva selección de AURA.',
 })
 
+// Hover zooms with a mouse; touch screens have no hover, so a tap toggles it.
+const zoomed = ref(false)
+
 const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estilo']
 </script>
 
@@ -21,10 +24,17 @@ const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estil
         <p class="mt-12 hidden text-sm text-muted md:block">Looks para entrenar<br>y para el resto de tu día.</p>
       </div>
 
-      <div class="grid place-items-center rounded-[18px] bg-surface py-12 md:rounded-card md:py-16">
-        <img class="h-64 w-auto mix-blend-multiply md:h-96 dark:mix-blend-screen dark:invert" src="/brand/aura-logo.png" alt="AURA Fitnessportwear" width="719" height="1483" fetchpriority="high">
+      <!-- The card starts below the top of the photo, so the model overflows it. -->
+      <div class="group relative isolate">
+        <div class="absolute inset-x-0 top-16 bottom-0 -z-10 rounded-[18px] bg-surface md:top-24 md:rounded-card" />
+        <div class="flex justify-start [clip-path:inset(-20%_0_0_0_round_0_0_18px_18px)] md:[clip-path:inset(-20%_0_0_0_round_0_0_24px_24px)]">
+          <img :class="['-ml-4 h-auto w-[min(92%,28rem)] origin-bottom transition-[scale] duration-300 ease-aura motion-safe:group-hover:scale-[1.06]', zoomed && 'motion-safe:scale-[1.06]']" src="/hero/model.webp" alt="Modelo con top y mallas deportivas negras" width="960" height="987" fetchpriority="high">
+        </div>
+        <button class="absolute inset-0 cursor-zoom-in rounded-card aria-pressed:cursor-zoom-out" type="button" aria-label="Ampliar foto de la modelo" :aria-pressed="zoomed" @click="zoomed = !zoomed" />
       </div>
     </section>
+
+    <CategoryRail class="pb-8" />
 
     <section id="colecciones" class="border-y border-line py-6" aria-label="Principios de AURA">
       <ul class="flex flex-col gap-3 text-sm text-muted md:flex-row md:justify-around">
