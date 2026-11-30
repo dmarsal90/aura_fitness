@@ -64,6 +64,18 @@ const inquiry = computed(() => {
   }], soldOut.value))
 })
 
+const { selection, ready, addToSelection } = useSaved()
+const added = ref('')
+watch([selectedVariant, amount], () => { added.value = '' })
+const inSelection = computed(() => selection.value.some(line => line.variantId === selectedVariant.value?.id))
+
+function add() {
+  if (!selectedVariant.value || !product.value) return
+  added.value = addToSelection({ slug: product.value.slug, variantId: selectedVariant.value.id, quantity: amount.value })
+    ? 'Añadida a tu selección.'
+    : 'Tu selección está llena (20 líneas).'
+}
+
 function record() {
   if (selectedVariant.value) recordInterest('product', soldOut.value ? 'restock' : 'interest', [{ variant_id: selectedVariant.value.id, quantity: soldOut.value ? 1 : amount.value }])
 }
@@ -103,6 +115,7 @@ useSeoMeta({
 
       <div class="md:sticky md:top-6 md:self-start">
         <p class="text-xs font-semibold tracking-[.18em] text-muted">{{ product.categoryName.toLocaleUpperCase('es') }}</p>
+        <FavoriteButton class="float-right ml-3" :slug="product.slug" :name="product.name" />
         <h1 id="product-title" class="mt-3 font-editorial text-[clamp(2.5rem,7vw,4.5rem)] leading-[.95]">{{ product.name }}</h1>
         <p class="mt-5 leading-relaxed text-muted">{{ product.description }}</p>
 
@@ -136,6 +149,8 @@ useSeoMeta({
           </label>
           <a v-if="inquiry" class="inline-flex min-h-13 items-center justify-center rounded-full bg-[#0b6b3a] px-6 font-semibold text-white hover:brightness-110" :href="inquiry" target="_blank" rel="noopener noreferrer" @click="record">{{ soldOut ? 'Consultar reposición' : 'Me interesa' }} · WhatsApp</a>
           <p v-else class="text-sm text-muted">La consulta por WhatsApp estará disponible pronto.</p>
+          <button v-if="!soldOut" class="min-h-13 rounded-full border border-line px-6 font-semibold hover:bg-surface disabled:opacity-60" type="button" :disabled="!ready" @click="add">{{ inSelection ? 'Actualizar en mi selección' : 'Añadir a mi selección' }}</button>
+          <p v-if="added" class="text-sm text-success" role="status">{{ added }} <NuxtLink class="underline" to="/seleccion">Ver selección</NuxtLink></p>
           <p v-if="inquiry" class="text-xs text-muted">Se abre WhatsApp con el mensaje preparado; tú decides si lo envías. No reserva la prenda.</p>
         </div>
 

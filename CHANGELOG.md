@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Favoritos y selección
+- `/favoritos` y `/seleccion`, guardados solo en el navegador; la selección consulta varias prendas en un mensaje y vuelve a leer precio y stock.
+- Barra inferior en móvil.
+
 ## 2026-11-30 — Consulta por WhatsApp
 - La ficha tiene «Me interesa · WhatsApp» (o «Consultar reposición») con cantidad y mensaje preparado; el clic se registra de forma anónima.
 - `pnpm store:whatsapp <número>` guarda el número en la base local.

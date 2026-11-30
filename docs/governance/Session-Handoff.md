@@ -92,3 +92,6 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 Menú del panel (2026-11-30): por decisión del propietario se quitan las secciones no construidas y las notificaciones pasan a una campana (solo stock). Colecciones, atributos, apariencia, actividad, configuración y seguridad siguen en `reference/cms/SPEC-CMS.md` sin construir.
 
 Portada (2026-11-30): recién llegados, destacados, colecciones y categorías desde la base; `ProductCard.vue` compartido. Colecciones sin pantalla de administración. Faltan WhatsApp, favoritos, selección, contacto/redes y privacidad.
+
+## Sesión 2026-11-30 — recorrido del cliente
+Quitadas las marcas «demo» (los datos siguen siendo inventados), precio al crear producto, WhatsApp (`pnpm store:whatsapp`, número solo en la base local), registro anónimo de clics (migración `20261130000600`), favoritos y selección. Pendiente: contacto/redes y privacidad, «precio anterior» en tienda, límite de peticiones antes de desplegar, almacenamiento de fotos.

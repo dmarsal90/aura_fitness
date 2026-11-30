@@ -19,6 +19,7 @@ const sizes = computed(() => [...new Set(props.product.variants
         <span class="grid size-24 place-items-center rounded-full border border-line bg-card/70 font-editorial text-4xl text-action" aria-hidden="true">A</span>
         <span class="text-xs tracking-wide text-muted">Fotografía pendiente</span>
       </div>
+      <FavoriteButton class="absolute top-3 right-3" :slug="product.slug" :name="product.name" />
     </div>
     <div class="flex items-start justify-between gap-4 pt-4">
       <div class="min-w-0">
