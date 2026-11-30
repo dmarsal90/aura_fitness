@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { likePattern, productInput, slugify, toListItem } from '../server/utils/catalog.ts'
-import { dailyCounts, stockSummary } from '../server/utils/dashboard.ts'
+import { dailyCounts, stockState, stockSummary } from '../server/utils/dashboard.ts'
 
 test('slugs drop accents, symbols and edge dashes', () => {
   assert.equal(slugify('  Légging Niña — Alto 2.0! '), 'legging-nina-alto-2-0')
@@ -32,4 +32,8 @@ test('stock and daily counts', () => {
   assert.deepEqual(stockSummary([{ stock: 0 }, { stock: 3 }, { stock: 4 }]), { units: 7, low: 1, out: 1 })
   const counts = dailyCounts(['2026-11-30T01:00:00Z', '2026-11-30T23:00:00Z', '2026-11-28T12:00:00Z', '2026-11-01T00:00:00Z'], new Date('2026-11-30T12:00:00Z'), 3)
   assert.deepEqual(counts, [{ day: '2026-11-28', count: 1 }, { day: '2026-11-29', count: 0 }, { day: '2026-11-30', count: 2 }])
+})
+
+test('stock state follows the low stock threshold', () => {
+  assert.deepEqual([0, 1, 3, 4].map(stockState), ['out', 'low', 'low', 'ok'])
 })

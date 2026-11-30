@@ -36,3 +36,5 @@ Todas exigen admin con segundo factor (401 si no). Bajo `/api/catalogo/admin/`: 
 
 ## CMS: variantes, stock y tienda (2026-11-30)
 Admin con segundo factor: `productos/:id/variantes` (GET, POST), `variantes/:id` (PATCH), `variantes/:id/stock` (POST `delta`, `reason`, `note`, `key`; repetir la clave no mueve stock dos veces). Público y anónimo: `/api/tienda/productos` y `/api/tienda/productos/:slug`; solo publicados, el resto responde 404. El listado devuelve como máximo 500, sin paginar.
+
+`GET /api/catalogo/admin/inventario` (2026-11-30): admin con segundo factor; hasta 1000 variantes y los últimos 50 movimientos.

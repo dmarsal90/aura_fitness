@@ -1,6 +1,8 @@
 export const statusLabels: Record<string, string> = { draft: 'Borrador', published: 'Publicado', archived: 'Archivado' }
 export const audienceLabels: Record<string, string> = { women: 'Mujer', men: 'Hombre', unisex: 'Unisex' }
 
+export const movementReasons = { restock: 'Entrada de mercancía', sale: 'Venta confirmada', return: 'Devolución', damage: 'Daño o pérdida', correction: 'Corrección de conteo', other: 'Otro' }
+
 /** What went wrong and what to do about it, for a failed panel request. */
 export function adminError(failure: unknown): string {
   const { statusCode, data } = failure as { statusCode?: number, data?: { data?: { reason?: string } } }

@@ -3,8 +3,9 @@ const links = [
   { to: '/catalogo/panel', label: 'Dashboard' },
   { to: '/catalogo/panel/productos', label: 'Productos' },
   { to: '/catalogo/panel/categorias', label: 'Categorías' },
+  { to: '/catalogo/panel/inventario', label: 'Inventario' },
 ]
-const upcoming = ['Colecciones', 'Atributos', 'Inventario', 'Multimedia', 'Apariencia', 'Actividad', 'Notificaciones', 'Configuración', 'Seguridad']
+const upcoming = ['Colecciones', 'Atributos', 'Multimedia', 'Apariencia', 'Actividad', 'Notificaciones', 'Configuración', 'Seguridad']
 const route = useRoute()
 const isActive = (to: string) => to === '/catalogo/panel' ? route.path === to : route.path.startsWith(to)
 </script>

@@ -1,6 +1,8 @@
 // shortcut: one threshold for every variant, until settings can store it.
 export const LOW_STOCK = 3
 
+export const stockState = (stock: number) => stock === 0 ? 'out' : stock <= LOW_STOCK ? 'low' : 'ok'
+
 export function stockSummary(variants: { stock: number }[]) {
   return {
     units: variants.reduce((sum, variant) => sum + variant.stock, 0),
