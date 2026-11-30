@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Menú del panel y campana
+- El menú solo muestra las secciones que existen.
+- Campana en la cabecera con las variantes activas agotadas o con stock bajo.
+
 ## 2026-11-30 — Fotos de producto
 - Las fotos se añaden en la propia ficha, también al crear el producto: principal, descripción y quitar; máximo 10.
 - El navegador las reduce a 1280 px (WebP, o JPEG si no puede) y el servidor las valida; se guardan en R2 local.
