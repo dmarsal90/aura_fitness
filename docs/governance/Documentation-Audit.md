@@ -58,3 +58,14 @@ La documentación obligatoria, trazabilidad y auditoría Fase 0 están completas
 | Logo PNG recibido | PASS | `public/brand/aura-logo.png`, 719×1483 RGBA; SHA-256 `185f4816a5580f6b589e19954d1fbce7599ef9cc9c137a9814d60055c72f21d9`. No se alteró el contenido. |
 | Ruta Nuxt/Cloudflare única confirmada | BLOCKED | Guía actual Nuxt usa Workers Assets/autoconfiguración; guía de migración usa Nitro v2 `cloudflare_module`. OQ-016; TASK-002 validará ruta actual mediante build y preview local. |
 | PR remoto bajo la cuenta del propietario, sin coautoría | PASS | PR #1 abierto desde `codex/task-001-foundation`, commit `4766ef76aec5891fccf4c64fbc92b9025747c7be`: https://github.com/dmarsal90/aura_fitness/pull/1. Publicado mediante la conexión GitHub autenticada del propietario. `gh` local sigue con token inválido y git push local no resolvió DNS. |
+
+## Fase 2 — CMS (2026-11-30)
+| Área | Resultado | Evidencia |
+|---|---|---|
+| Estilos y temas reutilizables | PASS | tokens y `main.css` |
+| Esquema de catálogo | PASS parcial | `pnpm test:db` |
+| Lectura pública y negación de escritura | PASS en PostgreSQL 15; pendiente en Supabase | `tests/db/rls.sql` |
+| Auth, roles, auditoría, API | FAIL | no existen |
+| Imágenes/R2, WhatsApp, eventos | FAIL | solo documentación y tabla |
+| Pruebas E2E y visuales automatizadas | FAIL | no instaladas |
+| Paquete de diseño del CMS | Sustituido | CMS-DESIGN.md |

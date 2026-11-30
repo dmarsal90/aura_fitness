@@ -24,3 +24,12 @@ Sin respuesta puede prepararse código no publicable solo después de autorizar 
 | OQ-016 | La guía actual Nuxt/Workers usa Workers Assets/autoconfiguración; la guía de migración Vercel usa Nitro v2 `cloudflare_module` y compatibility date mínima. ¿Qué integración queda como soporte a largo plazo? | Selección/configuración de runtime TASK-002 | Se escogió provisionalmente `cloudflare_module` porque Nuxt 4.7.0 resuelve Nitro 2.14.0 en el lockfile local y esta ruta ofrece emulación de bindings; falta build/preview local para aceptar la decisión. Revisar si Cloudflare recomienda otra ruta al validar la combinación. |
 | OQ-017 | Versión PostgreSQL de la instancia alojada y compatibilidad con el baseline local | TASK-003/TASK-019 | `supabase/config.toml` fija 15, valor predeterminado documentado por Supabase CLI; consultar `SHOW server_version` y alinear el entorno local antes de enlazar la instancia. No se ha creado ni enlazado una base remota. |
 | OQ-018 | Taxonomía final de categorías y relación entre las categorías ilustradas y slugs del catálogo | TASK-007 | Las ilustraciones son una propuesta visual de la home. La relación final debe venir de categorías publicadas en PostgreSQL; no se debe fingir correspondencia usando el fixture demo. |
+
+## Fase 2 — CMS (2026-11-30)
+| ID | Pregunta | Bloquea | Resolución |
+|---|---|---|---|
+| OQ-019 | Quién es el primer administrador y cómo recupera el acceso si pierde el segundo factor | Fase 2 | pendiente |
+| OQ-020 | Plazo de retención de auditoría y actividad | Fases 2 y 7 | pendiente |
+| OQ-021 | Dominio remitente y destinatario de los avisos | Envíos reales (fase 8) | pendiente |
+| OQ-022 | ¿Existe el paquete `design/CMS-DESIGN.md` y el prototipo citados? | No bloquea | Resuelta: se diseña desde la web y el boceto |
+| OQ-023 | Descarga de las imágenes de Supabase local para Auth | Fase 2 | avisar tamaño antes |

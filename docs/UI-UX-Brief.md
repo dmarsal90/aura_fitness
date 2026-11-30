@@ -20,3 +20,6 @@ Arista Pro bajo licencia; fallback Nunito/system-ui; Cormorant Garamond editoria
 Superficie, cutout y pie en capas. Radio 20–24px desktop /16–20 móvil; salida 8–16px reposo; hover añade 18–32px, scale 1.04–1.07, 250–350ms. Wrapper visible con espacio reservado, sin mover vecinos ni scroll horizontal. Solo superficie/pie puede recortar. Z local. Hover con pointer fino; touch tiene salida base/feedback; focus-visible equivalente sin tapar control. Reduced motion quita escala/traslación. Foto opaca queda dentro sin fingir alfa. Preservar colores/proporción. Sin clipping padre.
 
 Pendientes: licencias/fuentes, fotos/cutouts de catálogo y texto comercial. Ver OQ.
+
+## Fase 2 — CMS (2026-11-30)
+El CMS toma la composición del boceto aprobado y la identidad de la web. La referencia Shopify/Linear es de claridad y densidad, no de colores ni marcas. Detalle en [CMS-DESIGN.md](CMS-DESIGN.md).

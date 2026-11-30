@@ -34,3 +34,8 @@ IDs/slug/SKU estables; precio en unidad menor entera, moneda ISO configurada; st
 
 ## Restricciones, dependencias y futuras capacidades
 Dependencias: número autorizado, moneda/locale, dominio, fotos/derechos, logo master, licencias de fuentes, datos reales, política legal/privacidad y decisión de coste. CMS futuro gestiona catálogo/stock/media/config/publicación/eventos/admin. Catálogo de requisitos individualizados en RTM (148 IDs al corte de esta versión).
+
+## Fase 2 — CMS (2026-11-30)
+El propietario autoriza por fases un CMS privado «Commerce Studio» para una sola tienda, utilizable por una persona no técnica, integrado en esta aplicación. Reemplaza la exclusión de CMS de la fase 1; el resto de exclusiones (cuentas de visitante, checkout, pagos, multi-tenant) se mantiene.
+
+Módulos: dashboard, productos y variantes, categorías, colecciones, atributos, inventario, multimedia, apariencia, actividad, notificaciones, configuración y seguridad (CMS-005..015). Público principal femenino y también ropa de hombre (confirmado el 2026-11-30): cada producto indica mujer, hombre o unisex (CMS-016). Las ventas manuales son movimientos de stock, no pagos. No se muestran métricas inventadas.

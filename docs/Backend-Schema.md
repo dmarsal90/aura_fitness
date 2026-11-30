@@ -50,3 +50,12 @@ Catálogo solo published/active y assets published. Anon no lee evento/borrador/
 SQL numerado/reproducible local; remote solo autorización, rollback/compensación. Seeds demo no comerciales. Backup/restore definido antes de producción. Contrato TS fuente `reference/aura-web/contracts/catalog-contract.ts`; Zod adapta DTO, fixture USD ficticia. Nunca exponer campos internos.
 
 Fase futura: Auth/admin/auditoría/notificaciones; banners, movimientos stock y administración no implican UI ahora.
+
+## Fase 2 — CMS (2026-11-30)
+Estado: la migración inicial y la de políticas de lectura pública (`20261130000000`) se aplican sin errores sobre PostgreSQL 17 desechable y Supabase local, el seed es repetible y las restricciones de stock, SKU, combinación y borrado se comprueban (`pnpm test:db`). No verificado en remoto.
+
+Lectura pública: solo categorías, colecciones y productos publicados; variantes activas de productos visibles; opciones y atributos usados por variantes visibles; medios `published` y `public`; banners vigentes; `store_settings`. Stock es visible porque el catálogo muestra disponibilidad. Movimientos y eventos quedan cerrados.
+
+`products.audience` (`20261130000100`): `women`, `men` o `unisex`, obligatorio y sin valor por defecto. El contrato TypeScript público se ampliará en la fase 3.
+
+Migraciones aditivas previstas: administradores y roles, auditoría (DB-012); actor e idempotencia del ledger (DB-013); revisiones de contenido (DB-014); preferencias y outbox (DB-015); versión, SEO, referencia, moneda, orden y «nuevo» en productos; umbral de stock; reservas de bytes de medios.

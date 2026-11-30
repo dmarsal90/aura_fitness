@@ -9,3 +9,6 @@ Todo cambio vincula IDs, impacto de arquitectura/UX/seguridad/coste, criterios/p
 **Excluido:** cuenta visitante, login/perfil, checkout/pagos/suscripción, reserva o descuento stock por contacto, CMS/Auth/MFA/CRUD, Resend, WhatsApp Business API, subida pública, multi-tenant/microservicios.
 
 Solicitud -> rastrear requisitos -> analizar impactos -> resolver autorización -> actualizar documentos/matriz/tarea/acceptance -> ADR nuevo si sustituye una decisión. No borrar ADR.
+
+## Fase 2 — CMS (2026-11-30)
+El propietario incorpora el CMS al alcance (2026-11-30), por fases con aprobación. Deja de estar excluido: CMS, Auth/MFA de administradores, CRUD y Resend (sin activar envíos). Sigue excluido: cuentas de visitante, checkout, pagos, suscripciones, multi-tenant y WhatsApp Business API.

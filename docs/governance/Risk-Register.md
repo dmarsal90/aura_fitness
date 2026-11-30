@@ -16,3 +16,10 @@
 | RSK-010 | Diferencia entre contenedor de inputs y raíz del repo | trazabilidad / mitigado | raíz efectiva `aura_fitness/`, main con commit inicial; los documentos se instalaron ahí | mitigado; verificar `git status` desde raíz repo |
 | RSK-011 | mockups muestran ejemplos no aprobados | alcance / confirmado | prompt/tokens prevalecen | mitigado |
 | RSK-012 | jurisdicción/legal desconocidos | privacidad / sin evaluar | definir mercado y aviso antes launch | pregunta |
+
+## Fase 2 — CMS (2026-11-30)
+| ID | Riesgo | Impacto | Mitigación | Estado |
+|---|---|---|---|---|
+| RSK-013 | Alcance del CMS muy grande | entregas sin cerrar | fases pequeñas con verificación | abierto |
+| RSK-014 | Políticas probadas en PostgreSQL simple, no en Supabase | permisos distintos en el entorno real | repetir `rls.sql` al conectar el proyecto remoto | verificado en local (2026-11-30); falta remoto |
+| RSK-015 | Repositorio público con boceto y especificación del panel | expone el diseño interno, no secretos | confirmar con el propietario antes de publicar | abierto |

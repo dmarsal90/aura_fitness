@@ -19,3 +19,14 @@
 
 ## Próximo paso
 Continuar el catálogo por partes. Acordar con datos locales los slugs reales de categorías y después conectar el listado únicamente cuando el esquema y las políticas públicas de lectura estén preparados. Mantener cualquier fixture demo fuera de producción y sin indexación. No migrar una base remota ni desplegar.
+
+## Estado al 2026-11-30
+- CMS autorizado por fases; aprobadas la 0 (documentación) y la 1 (base local), en la rama `feat/cms`.
+- PR #4 mergeado en `main` (`1d8833f`).
+- Hecho: documentación del CMS, migración de lectura pública y `pnpm test:db`.
+- No hay panel, autenticación ni conexión de la tienda con la base. Sin recursos remotos.
+- Próximo paso: aprobar la fase 2 (Auth, MFA, roles y estructura del panel).
+
+**2026-11-30:** fase 2 del CMS funcionando en local (acceso con segundo factor y panel base). Nada remoto ni desplegado.
+
+**2026-11-30 (más tarde):** en local, el panel edita categorías, productos, variantes y stock, y la tienda muestra lo publicado. Faltan fotos. Nada remoto ni desplegado.

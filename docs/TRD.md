@@ -26,3 +26,6 @@ Preprocesar fuera request Worker, R2 y pipelines según infra. Metas móviles LC
 
 ## Observabilidad, CI, deploy, coste/escalabilidad
 Errores categorizados sin PII; métricas agregadas. CI lint/typecheck/unit/build/e2e local. Wrangler/workerd preview previo a cualquier autorización de despliegue. Workers Free, Supabase Free y R2 tienen cuotas/pausa/cargos potenciales; vigilar uso. Cost-Control cita fuentes/fecha. Escala del monolito y Postgres depende de medidas reales, no de supuestos.
+
+## Fase 2 — CMS (2026-11-30)
+Misma aplicación Nuxt y mismo despliegue; layout `admin` separado y rutas bajo `/admin`. Datos por Nitro hacia Supabase PostgreSQL con la identidad del usuario. Previstas, cada una en su fase y verificando versión y licencia antes: cliente y CLI de Supabase, shadcn-vue, ECharts modular y lazy (solo cliente si falla en SSR, con tabla alternativa), Vitest y Playwright. Fase 1 no añade dependencias.

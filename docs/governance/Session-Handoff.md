@@ -57,3 +57,24 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 
 ## Documentos que deben revisarse
 `AGENTS.md`, `docs/README.md`, `Project-Status.md`, este handoff, `Task-Tracker.md`, matriz de trazabilidad, `Open-Questions.md`, `docs/architecture/API-Contract.md`, `docs/DESIGN.md`, `docs/Backend-Schema.md` y ADR-0003/0006/0007/0008.
+
+## Sesión 2026-11-30 — CMS fases 0 y 1
+- Rama `feat/cms`. Archivos: `docs/CMS-DESIGN.md`, `reference/cms/`, ADR 0010–0015, migración `20261130000000_aura_public_read_policies.sql`, `tests/db/`, script `test:db`. Después: rol único admin y migración `20261130000100_aura_product_audience.sql`.
+- Verificado: `pnpm test:db` pasa y falla ante dos políticas rotas a propósito.
+- Pendiente: Supabase local (descarga por confirmar), fase 2, OQ-019..023.
+- Después: fase 2 aprobada. Supabase local instalado (`pnpm db:start` / `db:stop`), PostgreSQL 17, registro público desactivado, TOTP activo, `rls.sql` pasa. Siguiente: login, MFA, rol admin, auditoría y layout del panel. El propietario ofrece crear un proyecto Supabase real; no conectado.
+
+## Sesión 2026-11-30 — acceso y panel (TASK-020)
+- Hecho: migración `20261130000200_aura_admin_access.sql`, `server/`, `app/pages/admin/`, `app/layouts/admin.vue`, `scripts/create-admin.mjs`, `tests/guard.test.ts`.
+- Verificado: lint, typecheck, 5 tests, `pnpm test:db`, flujo completo en Chromium y respuesta en `wrangler dev`.
+- Falta: recuperación de contraseña y MFA, gestión de administradores, vista de actividad, límite de intentos en Cloudflare, proyecto remoto. Siguiente: fase 3 (catálogo), requiere aprobación.
+
+## Sesión 2026-11-30 — catálogo en el panel (TASK-021, parcial)
+- Migración `20261130000300_aura_admin_catalog.sql`, `server/api/catalogo/admin/`, páginas de categorías y productos, `supabase/seed-demo.sql`, `tests/catalog.test.ts`; dependencia `zod`.
+- Verificado: lint, typecheck, tests, `pnpm test:db`, build y recorrido en Chromium.
+- Siguiente: variantes con precio y stock, publicación, y la tienda leyendo de la base.
+
+## Sesión 2026-11-30 — variantes, publicación y tienda (TASK-021, parcial)
+- Migración `20261130000400_aura_variants_stock.sql`, rutas de variantes y stock, `/api/tienda/`, `VariantManager.vue`, `tests/money.test.ts`.
+- Verificado: lint, typecheck, 13 tests, `pnpm test:db`, build y recorrido en Chrome (crear, publicar, ver en tienda, vender, archivar; anchos 320/390/768).
+- Siguiente: fotos de producto. Todo sin commit.

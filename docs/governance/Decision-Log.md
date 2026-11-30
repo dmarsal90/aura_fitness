@@ -15,3 +15,12 @@
 | DEC-009 | CMS adapter boundary | Accepted future integration direction | Prompt v2 | 0009 |
 
 Accepted means specified by owner, not implemented/verified. Pending operational choices remain Open Questions.
+
+## Fase 2 — CMS (2026-11-30)
+| ID | Decisión | Estado | Autoridad | ADR |
+|---|---|---|---|---|
+| DEC-010 | CMS por fases; aprobadas 0 y 1 | Accepted | Propietario 2026-11-30 | 0009 |
+| DEC-011 | Diseño desde la web actual y el boceto, con la paleta de la web | Accepted | Propietario 2026-11-30 | 0008 |
+| DEC-012 | Tema solo claro/oscuro; rol único admin | Accepted | Propietario 2026-11-30 | 0011 |
+| DEC-014 | Catálogo para mujer (principal) y hombre; público por producto | Accepted | Propietario 2026-11-30 | — |
+| DEC-013 | TASK-020 no espera a TASK-019 | Accepted al autorizar el CMS | Propietario 2026-11-30 | — |

@@ -19,3 +19,17 @@ TASK-003 añadió `supabase/config.toml` y una migración/seed local. Con Supaba
 7. Verificar logs y eliminar datos demo de contexto comercial.
 
 Los comandos exactos deben actualizarse luego de probar; no fingir que están disponibles actualmente.
+
+## Fase 2 — CMS (2026-11-30)
+`pnpm test:db` aplica migraciones y seed sobre un contenedor `postgres:17.11-alpine` desechable y sin red, y ejecuta `tests/db/rls.sql`. Requiere Docker. `tests/db/bootstrap.sql` crea los roles que Supabase trae de serie.
+
+Con Docker instalado por snap, AppArmor puede impedir `docker stop`/`rm`; el script detiene PostgreSQL desde dentro del contenedor.
+
+`pnpm db:start` levanta Supabase local (CLI 3.4.0, PostgreSQL 17, Auth, API, Mailpit) en la red `aura-local`, publicado solo en `127.0.0.1` (API 54321, base 54322, correo 54324). No usar `supabase start` a secas: abre los puertos a toda la red. `pnpm db:stop` lo detiene sin borrar datos. La primera descarga son unos 830 MB (el CLI baja también realtime y storage aunque se excluyan).
+
+## Entrar al panel en local
+1. `pnpm db:start` y, la primera vez, `DO_NOT_TRACK=1 pnpm exec supabase migration up`.
+2. `pnpm admin:create [correo]`: crea la cuenta, muestra la contraseña una sola vez y completa `.env`.
+3. `pnpm dev` y abrir `http://127.0.0.1:3000/catalogo/login`; la primera vez hay que registrar el código QR en una app de autenticación.
+
+`pnpm db:demo` carga categorías, productos, variantes y clics inventados (`supabase/seed-demo.sql`) en la base local. Se puede repetir; no borra ni cambia lo que ya existe. No ejecutarlo contra un proyecto remoto.

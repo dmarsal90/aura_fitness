@@ -48,3 +48,15 @@ sequenceDiagram
  UI->>W: wa.me con texto codificado
  W-->>V: mensaje editable; visitante confirma envío
 ```
+
+## Fase 2 — CMS (2026-11-30)
+```mermaid
+flowchart TD
+ Login[/admin/login] --> MFA[/admin/mfa]
+ MFA --> Dash[/admin]
+ Dash --> Productos --> Editor[Editor de producto] --> Preview[Vista previa] --> Publicar --> Tienda[Catálogo público]
+ Dash --> Inventario --> Ajuste[Movimiento con motivo]
+ Dash --> Multimedia --> Staging[Staging privado] --> Validar --> Publicar
+ Dash --> Apariencia --> Borrador --> Preview
+```
+Sin sesión o sin AAL2 se vuelve a login/MFA. Guardados concurrentes devuelven conflicto y no sobrescriben. Salir con cambios sin guardar pide confirmación. El tema es claro/oscuro; la mención anterior a «system» como opción queda sustituida.
