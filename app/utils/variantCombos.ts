@@ -1,4 +1,6 @@
-const list = (text: string) => [...new Map(text.split(',').map(item => item.trim()).filter(Boolean).map(item => [item.toLocaleLowerCase('es'), item])).values()]
+// Repeats differing only in case count once; the first way of writing it wins.
+const list = (text: string) => text.split(',').map(item => item.trim()).filter(Boolean)
+  .filter((item, index, all) => all.findIndex(other => other.toLocaleLowerCase('es') === item.toLocaleLowerCase('es')) === index)
 
 /** Every size with every colour, each with its own code. An empty list counts as "no such attribute". */
 export function variantCombos(slug: string, sizes: string, colors: string) {
