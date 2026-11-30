@@ -1,6 +1,29 @@
 # Registro de cambios
 
-**Versión:** 0.1.4 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
+**Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
+
+## 2026-11-29 — Revisión responsive
+- Catálogo: el texto del buscador ya no se corta en móvil y «Ordenar por» no se parte ni se sale en tablet.
+- Inicio: modelo más grande y enlaces del hero en una línea entre 768 y 1023 px.
+- 404: en pantallas bajas (móvil en horizontal) el botón al catálogo se ve sin desplazar.
+
+## 2026-11-29 — Página 404
+- Vista de error propia (`app/error.vue`) con la escena «Outfit no encontrado» y acceso al catálogo; sin accesos rápidos ni favoritas.
+- Ficha: «Agotado» más legible y sin repetirse en lector de pantalla. Catálogo: precio de tarjeta y orden cuentan las mismas variantes.
+
+## 2026-11-29 — Correcciones de ficha y catálogo
+- Ficha: no anuncia disponibilidad sin stock, toda variante con existencias es alcanzable, productos no publicados dan 404 y el aviso de disponible usa el color de éxito.
+- Catálogo: corregido el error de lint al limpiar parámetros de la URL.
+- Añadido `pnpm test` (runner de Node) para la selección de variantes.
+
+## 2026-11-29 — Ficha demo de producto
+- Añadida ruta compartible `/producto/[slug]` para el fixture de desarrollo y enlazada desde la tarjeta del catálogo.
+- Selector de atributos dinámicos por variante; combinaciones agotadas no seleccionables. Sin foto sustituta ni CTA comercial para datos demo.
+- `pnpm typecheck` pasó; suites de prueba no ejecutadas. Datos PostgreSQL y galería real siguen pendientes.
+
+## 2026-11-29 — Filtros de catálogo
+- Añadidos filtros demo de talla, color y disponibilidad, con estado en la URL y coincidencia sobre una misma variante.
+- Actualizada la trazabilidad, el backlog y el handoff. API/paginación y datos reales siguen pendientes.
 
 ## 2026-11-29 — Buscador responsive
 - Buscador con forma pill, foco visible, botón táctil de 44 px y acción de teclado móvil `Buscar`.

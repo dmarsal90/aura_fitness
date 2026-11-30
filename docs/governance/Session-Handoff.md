@@ -19,6 +19,8 @@
 - Búsqueda y orden por precio actualizan query params. Categoría se lee desde la URL; la taxonomía final aún no coincide con el producto demo y requiere definición basada en datos reales.
 - El fixture se identifica de forma visible como ficticio y solo se muestra en dev; producción mantiene el estado de preparación. No hay CTA de compra/WhatsApp ni se representa stock como inventario comercial.
 - El buscador tiene forma pill, estado de foco y botón con objetivo táctil de 44 px. Enter envía desde teclado físico; `enterkeyhint="search"` indica Buscar en móviles, además del envío normal del formulario. Se respeta `KeyboardEvent.isComposing`.
+- Filtros demo de talla, color y disponibilidad sincronizados con query params. La coincidencia exige que los valores seleccionados estén en una misma variante; así no se combinan atributos de variantes distintas.
+- Ficha local `/producto/[slug]` conectada desde el título y enlace de detalle de tarjeta. Solo resuelve el fixture durante desarrollo; producto inexistente o build de producción responde 404. Variantes disponibles seleccionables; agotadas deshabilitadas. No incorpora imagen de otra prenda, contacto comercial, cesta ni compra.
 - Project-Status, Task-Tracker, matriz, Open-Questions, este handoff y CHANGELOG registran el avance y las limitaciones.
 
 ## Archivos modificados en este incremento
@@ -38,6 +40,7 @@
 
 ## Trabajo incompleto y restricciones
 - `/catalogo` todavía no consulta PostgreSQL ni implementa API, cursor, filtros combinados o datos de producción.
+- La ficha sigue siendo demostrativa; galería real, metadatos indexables, cantidad, WhatsApp y conexión de datos pertenecen a tareas posteriores.
 - Categorías de la barra son ilustraciones y slugs provisionales; OQ-018 registra la correspondencia pendiente.
 - TASK-003 no está verificada con `supabase db reset`; TASK-004 RLS/repositorios aún no está implementada.
 - Workers preview, auditoría de accesibilidad completa, derechos de foto de hero y pruebas en dispositivo real siguen pendientes.
