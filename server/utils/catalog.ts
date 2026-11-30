@@ -64,14 +64,17 @@ type ProductRow = {
   updated_at: string
   categories: unknown
   product_variants: { stock: number, price_minor: number, currency: string, active: boolean }[]
+  product_images?: { id: string, sort_order: number, media_assets: { object_key: string } | null }[]
 }
 
 /** One row of the product table. No variants means no stock and no price, not zero. */
-export function toListItem({ categories, product_variants, ...product }: ProductRow) {
+export function toListItem({ categories, product_variants, product_images, ...product }: ProductRow) {
+  const main = [...product_images ?? []].sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))[0]?.media_assets
   const active = product_variants.filter(variant => variant.active)
   const cheapest = [...active].sort((a, b) => a.price_minor - b.price_minor)[0]
   return {
     ...product,
+    image: main ? `/media/${main.object_key}` : demoImages(product.slug, product.name)[0]?.url ?? null,
     category: (categories as { name: string } | null)?.name ?? '',
     stock: active.length ? active.reduce((sum, variant) => sum + variant.stock, 0) : null,
     price: cheapest ? { minor: cheapest.price_minor, currency: cheapest.currency } : null,
@@ -106,12 +109,13 @@ export function toVariant({ variant_attribute_values, ...variant }: VariantRow) 
   return { ...variant, attributes }
 }
 
-export const PUBLIC_PRODUCT_COLUMNS = `id, slug, name, description, featured, audience, published_at, categories(slug, name), product_variants(${VARIANT_COLUMNS})`
+export const PUBLIC_PRODUCT_COLUMNS = `id, slug, name, description, featured, audience, published_at, categories(slug, name), product_variants(${VARIANT_COLUMNS}), product_images(id, alt_text, sort_order, media_assets(object_key, width, height))`
 
 export type PublicProductRow = {
   id: string, slug: string, name: string, description: string, featured: boolean, audience: 'women' | 'men' | 'unisex', published_at: string
   categories: { slug: string, name: string } | null
   product_variants: VariantRow[]
+  product_images?: { id: string, alt_text: string, sort_order: number, media_assets: { object_key: string, width: number, height: number } | null }[]
 }
 
 // shortcut: sample photos for the demo products only, until the media library can upload real ones.
@@ -132,6 +136,9 @@ function demoImages(slug: string, name: string) {
 
 /** The storefront contract: no draft data, no versions, only what a shopper may see. */
 export function toStoreProduct(row: PublicProductRow) {
+  const uploaded = [...row.product_images ?? []]
+    .sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))
+    .flatMap(({ id, alt_text, media_assets: file }) => file ? [{ id, url: `/media/${file.object_key}`, alt: alt_text, width: file.width, height: file.height }] : [])
   return {
     id: row.id,
     slug: row.slug,
@@ -143,7 +150,7 @@ export function toStoreProduct(row: PublicProductRow) {
     collectionSlugs: [] as string[],
     published: true,
     featured: row.featured,
-    images: demoImages(row.slug, row.name),
+    images: uploaded.length ? uploaded : demoImages(row.slug, row.name),
     variants: row.product_variants.filter(variant => variant.active).map(toVariant).map(variant => ({
       id: variant.id,
       sku: variant.sku,

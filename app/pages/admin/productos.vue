@@ -56,7 +56,14 @@ const money = (price: { minor: number, currency: string }) => new Intl.NumberFor
         </thead>
         <tbody class="divide-y divide-line">
           <tr v-for="product in data.items" :key="product.id">
-            <td class="p-4"><NuxtLink class="inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline" :to="`/catalogo/panel/productos/${product.id}`">{{ product.name }}</NuxtLink></td>
+            <td class="p-4">
+              <NuxtLink class="group flex min-h-11 items-center gap-3 font-semibold text-action" :to="`/catalogo/panel/productos/${product.id}`">
+                <!-- The name beside it already says what this is. -->
+                <img v-if="product.image" class="h-15 w-12 shrink-0 rounded-control object-cover" :src="product.image" alt="" width="48" height="60" loading="lazy">
+                <span v-else class="grid h-15 w-12 shrink-0 place-items-center rounded-control bg-surface text-[10px] font-normal text-muted">Sin foto</span>
+                <span class="underline-offset-4 group-hover:underline">{{ product.name }}</span>
+              </NuxtLink>
+            </td>
             <td class="p-4">{{ product.category }}</td>
             <td class="p-4">{{ audienceLabels[product.audience] }}</td>
             <td class="p-4 whitespace-nowrap">{{ product.price ? money(product.price) : 'Sin precio' }}</td>

@@ -14,6 +14,8 @@ export function adminError(failure: unknown): string {
   if (reason === 'last-variant') return 'Un producto publicado necesita una variante activa con precio. Pásalo a borrador primero.'
   if (reason === 'in-use') return 'No se puede eliminar: tiene productos. Muévelos primero o archívala.'
   if (reason === 'changed') return 'Alguien lo cambió mientras editabas. Recarga la página y repite tu cambio.'
+  if (reason === 'too-many-photos') return 'Máximo 10 fotos por producto.'
+  if (reason === 'storage-full') return 'No queda espacio para más fotos.'
   if (reason === 'needs-variants') return 'Para publicar hace falta al menos una variante activa con precio.'
   if (statusCode === 400) return 'Revisa los campos: hay un valor que no es válido.'
   return 'No pudimos completar la operación. Inténtalo de nuevo.'

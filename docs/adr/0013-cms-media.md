@@ -10,3 +10,6 @@ Un solo pipeline según media/IMAGE-PIPELINE.md e image-presets.json: proceso en
 
 ## Riesgos y revisión
 Compatibilidad de códecs y límites de CPU sin comprobar.
+
+## Implementación (2026-11-30)
+Decidido por el propietario: las fotos se gestionan dentro del producto. Un solo tamaño (`detail`, 1280 px); el servidor valida contenedor, dimensiones y metadatos, sin decodificar ni recodificar. `/media/products/<sha256>` sirve las de productos publicados a cualquiera y el resto solo a administradores. Pendiente: tamaños `card`/`thumbnail`, imágenes por variante, anclaje, alertas de cuota y limpieza de objetos huérfanos. Revisar la validación antes de publicar en remoto o permitir subidas a otros roles.

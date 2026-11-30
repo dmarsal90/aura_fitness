@@ -14,7 +14,8 @@ const error = ref('')
 const notice = ref('')
 const busy = ref(false)
 const missing = ref(false)
-const dirty = computed(() => JSON.stringify(form) !== saved.value)
+const photos = useTemplateRef<{ upload: (productId: string) => Promise<void>, pending: number }>('photos')
+const dirty = computed(() => JSON.stringify(form) !== saved.value || Boolean(photos.value?.pending))
 const selectedCategory = computed(() => categories.value?.find(item => item.id === form.category_id))
 
 async function load(productId: string) {
@@ -39,7 +40,9 @@ async function save() {
   try {
     if (isNew) {
       const created = await $fetch('/api/catalogo/admin/productos', { method: 'POST', body: fields })
+      await photos.value?.upload(created.id)
       saved.value = JSON.stringify(form)
+      leaving = true
       await navigateTo(`/catalogo/panel/productos/${created.id}`)
     }
     else {
@@ -54,8 +57,9 @@ async function save() {
   busy.value = false
 }
 
-// Leaving with unsaved changes asks first.
-onBeforeRouteLeave(() => !dirty.value || window.confirm('Hay cambios sin guardar. ¿Salir de todos modos?'))
+// Leaving with unsaved changes asks first. After creating, the queued photos are already sent.
+let leaving = false
+onBeforeRouteLeave(() => leaving || !dirty.value || window.confirm('Hay cambios sin guardar. ¿Salir de todos modos?'))
 const warn = (event: BeforeUnloadEvent) => { if (dirty.value) event.preventDefault() }
 onMounted(() => window.addEventListener('beforeunload', warn))
 onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
@@ -77,6 +81,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
       <label class="grid gap-2 text-sm font-semibold">Descripción
         <textarea v-model="form.description" class="field" rows="4" maxlength="4000" />
       </label>
+      <ProductPhotos ref="photos" :product-id="isNew ? undefined : id" />
       <div class="grid gap-5 sm:grid-cols-2">
         <label class="grid gap-2 text-sm font-semibold">Categoría
           <select v-model="form.category_id" class="field" required>
@@ -97,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
           <option v-if="!isNew" value="published">Publicado</option>
           <option value="archived">Archivado</option>
         </select>
-        <span class="font-normal text-muted">{{ isNew ? 'Guarda primero; después añade variantes y podrás publicar.' : 'Para publicar hace falta una variante activa con precio. Las fotos llegarán más adelante.' }}</span>
+        <span class="font-normal text-muted">{{ isNew ? 'Guarda primero; después añade variantes y podrás publicar.' : 'Para publicar hace falta una variante activa con precio.' }}</span>
         <span v-if="form.status === 'published' && selectedCategory && selectedCategory.status !== 'published'" class="font-normal text-[var(--aura-error)]">Su categoría no está publicada: el producto no se verá en la tienda.</span>
       </label>
       <label class="flex min-h-11 items-center gap-3 text-sm font-semibold">

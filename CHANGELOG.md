@@ -3,6 +3,11 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Fotos de producto
+- Las fotos se añaden en la propia ficha, también al crear el producto: principal, descripción y quitar; máximo 10.
+- El navegador las reduce a 1280 px (WebP, o JPEG si no puede) y el servidor las valida; se guardan en R2 local.
+- La lista de productos del panel muestra la miniatura. «Multimedia» sale del menú.
+
 ## 2026-11-30 — Inventario y fotos de muestra
 - Panel: `/catalogo/panel/inventario` con stock por variante, filtros, ajuste con motivo y últimos 50 movimientos.
 - Los productos demo de mujer y unisex muestran fotos de muestra del paquete de la marca.

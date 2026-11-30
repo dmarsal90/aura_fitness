@@ -38,3 +38,6 @@ Todas exigen admin con segundo factor (401 si no). Bajo `/api/catalogo/admin/`: 
 Admin con segundo factor: `productos/:id/variantes` (GET, POST), `variantes/:id` (PATCH), `variantes/:id/stock` (POST `delta`, `reason`, `note`, `key`; repetir la clave no mueve stock dos veces). Público y anónimo: `/api/tienda/productos` y `/api/tienda/productos/:slug`; solo publicados, el resto responde 404. El listado devuelve como máximo 500, sin paginar.
 
 `GET /api/catalogo/admin/inventario` (2026-11-30): admin con segundo factor; hasta 1000 variantes y los últimos 50 movimientos.
+
+## CMS: fotos (2026-11-30)
+Admin con segundo factor: `productos/:id/fotos` (GET; POST con el binario `image/webp` o `image/jpeg`, máx. 2 MB y 1280 px; PUT con la galería completa en orden), `fotos/:id` (DELETE). 409 con `reason`: `too-many-photos`, `storage-full`, `changed`.

@@ -84,3 +84,7 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 - Inventario sin exportación CSV, filtro de historial, umbral configurable ni prueba de concurrencia.
 - Fotos de muestra: 7 recortes en `public/demo/`, solo para productos demo; autorización de publicación sin confirmar.
 - Siguiente: subida de fotos (ADR 0013), colecciones, atributos y subcategorías.
+
+## Sesión 2026-11-30 — fotos de producto
+- Migración `20261130000500`, `ProductPhotos.vue`, `server/utils/image.ts`, `server/routes/media/`, `tests/image.test.ts`.
+- Verificado: lint, typecheck, 17 tests, `pnpm test:db`, build y recorrido en Chrome con `nuxt dev`. Sin probar en Safari/iPhone ni sobre `wrangler dev`.
