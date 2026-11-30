@@ -82,7 +82,7 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 ## Sesión 2026-11-30 — PR del CMS, inventario y fotos de muestra
 - PR #5, #6 y #7 abiertos (encadenados). Rama `feat/cms-muestras-inventario` local, sin push.
 - Inventario sin exportación CSV, filtro de historial, umbral configurable ni prueba de concurrencia.
-- Fotos de muestra: 7 recortes en `public/demo/`, solo para productos demo; autorización de publicación sin confirmar.
+- Fotos de muestra: 7 recortes en `public/demo/`, solo en el equipo del propietario; ignorados por git por decisión suya. En otro clon los productos demo salen con la imagen rota.
 - Siguiente: subida de fotos (ADR 0013), colecciones, atributos y subcategorías.
 
 ## Sesión 2026-11-30 — fotos de producto

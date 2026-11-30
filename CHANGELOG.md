@@ -14,7 +14,7 @@
 
 ## 2026-11-30 — Inventario y fotos de muestra
 - Panel: `/catalogo/panel/inventario` con stock por variante, filtros, ajuste con motivo y últimos 50 movimientos.
-- Los productos demo de mujer y unisex muestran fotos de muestra del paquete de la marca.
+- Los productos demo de mujer y unisex muestran fotos de muestra si existen en `public/demo/` (local, fuera del repositorio).
 
 ## 2026-11-30 — Variantes, stock, publicación y tienda
 - Panel: variantes (talla, color, SKU, precio, stock inicial, activa) y ajustes de stock con motivo.

@@ -23,3 +23,6 @@ test-results/
 
 
 .playwright-mcp/
+
+# Local sample photos for the demo products; never committed.
+public/demo/
