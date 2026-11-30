@@ -82,11 +82,11 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 ## Sesión 2026-11-30 — PR del CMS, inventario y fotos de muestra
 - PR #5, #6 y #7 abiertos (encadenados). Rama `feat/cms-muestras-inventario` local, sin push.
 - Inventario sin exportación CSV, filtro de historial, umbral configurable ni prueba de concurrencia.
-- Fotos de muestra: 7 recortes en `public/demo/`, solo en el equipo del propietario; ignorados por git por decisión suya. En otro clon los productos demo salen con la imagen rota.
+- Fotos de muestra: 7 recortes en `public/images/demo/`, solo en el equipo del propietario; ignorados por git por decisión suya. En otro clon los productos demo salen con la imagen rota.
 - Siguiente: subida de fotos (ADR 0013), colecciones, atributos y subcategorías.
 
 ## Sesión 2026-11-30 — fotos de producto
-- Migración `20261130000500`, `ProductPhotos.vue`, `server/utils/image.ts`, `server/routes/media/`, `tests/image.test.ts`.
+- Migración `20261130000500`, `ProductPhotos.vue`, `server/utils/image.ts`, `server/utils/media.ts`, `tests/image.test.ts`.
 - Verificado: lint, typecheck, 17 tests, `pnpm test:db`, build y recorrido en Chrome con `nuxt dev`. Sin probar en Safari/iPhone ni sobre `wrangler dev`.
 
 Menú del panel (2026-11-30): por decisión del propietario se quitan las secciones no construidas y las notificaciones pasan a una campana (solo stock). Colecciones, atributos, apariencia, actividad, configuración y seguridad siguen en `reference/cms/SPEC-CMS.md` sin construir.

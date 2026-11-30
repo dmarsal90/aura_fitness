@@ -28,6 +28,6 @@ test('the shop gets active variants only, colour before size', () => {
 
 test('only the listed demo products get a sample photo', () => {
   const row = { id: '1', name: 'Biker', description: '', featured: false, audience: 'women' as const, published_at: '', categories: null, product_variants: [] }
-  assert.equal(toStoreProduct({ ...row, slug: 'biker-demo' }).images[0]?.url, '/demo/biker-black.webp')
+  assert.equal(toStoreProduct({ ...row, slug: 'biker-demo' }).images[0]?.url, '/images/demo/biker-black.webp')
   assert.deepEqual(toStoreProduct({ ...row, slug: 'biker' }).images, [])
 })

@@ -9,12 +9,12 @@
 
 ## 2026-11-30 — Fotos de producto
 - Las fotos se añaden en la propia ficha, también al crear el producto: principal, descripción y quitar; máximo 10.
-- El navegador las reduce a 1280 px (WebP, o JPEG si no puede) y el servidor las valida; se guardan en R2 local.
+- El navegador las reduce a 1280 px (WebP, o JPEG si no puede) y el servidor las valida; se guardan en `public/images/products/` (fuera del repositorio) hasta decidir el almacenamiento.
 - La lista de productos del panel muestra la miniatura. «Multimedia» sale del menú.
 
 ## 2026-11-30 — Inventario y fotos de muestra
 - Panel: `/catalogo/panel/inventario` con stock por variante, filtros, ajuste con motivo y últimos 50 movimientos.
-- Los productos demo de mujer y unisex muestran fotos de muestra si existen en `public/demo/` (local, fuera del repositorio).
+- Los productos demo de mujer y unisex muestran fotos de muestra si existen en `public/images/demo/` (local, fuera del repositorio).
 
 ## 2026-11-30 — Variantes, stock, publicación y tienda
 - Panel: variantes (talla, color, SKU, precio, stock inicial, activa) y ajustes de stock con motivo.

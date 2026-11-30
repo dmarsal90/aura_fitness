@@ -74,7 +74,7 @@ export function toListItem({ categories, product_variants, product_images, ...pr
   const cheapest = [...active].sort((a, b) => a.price_minor - b.price_minor)[0]
   return {
     ...product,
-    image: main ? `/media/${main.object_key}` : demoImages(product.slug, product.name)[0]?.url ?? null,
+    image: main ? mediaUrl(main.object_key) : demoImages(product.slug, product.name)[0]?.url ?? null,
     category: (categories as { name: string } | null)?.name ?? '',
     stock: active.length ? active.reduce((sum, variant) => sum + variant.stock, 0) : null,
     price: cheapest ? { minor: cheapest.price_minor, currency: cheapest.currency } : null,
@@ -129,16 +129,18 @@ const DEMO_PHOTOS: Record<string, [file: string, width: number, height: number]>
   'sudadera-corta-demo': ['hoodie-ivory', 287, 362],
 }
 
+export const mediaUrl = (key: string) => `/images/${key}`
+
 export function demoImages(slug: string, name: string) {
   const photo = DEMO_PHOTOS[slug]
-  return photo ? [{ id: slug, url: `/demo/${photo[0]}.webp`, alt: `${name}: foto de muestra`, width: photo[1], height: photo[2] }] : []
+  return photo ? [{ id: slug, url: `/images/demo/${photo[0]}.webp`, alt: `${name}: foto de muestra`, width: photo[1], height: photo[2] }] : []
 }
 
 /** The storefront contract: no draft data, no versions, only what a shopper may see. */
 export function toStoreProduct(row: PublicProductRow) {
   const uploaded = [...row.product_images ?? []]
     .sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))
-    .flatMap(({ id, alt_text, media_assets: file }) => file ? [{ id, url: `/media/${file.object_key}`, alt: alt_text, width: file.width, height: file.height }] : [])
+    .flatMap(({ id, alt_text, media_assets: file }) => file ? [{ id, url: mediaUrl(file.object_key), alt: alt_text, width: file.width, height: file.height }] : [])
   return {
     id: row.id,
     slug: row.slug,
