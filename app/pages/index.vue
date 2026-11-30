@@ -12,12 +12,12 @@ const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estil
 
 <template>
   <div>
-    <section class="grid items-center gap-8 py-12 md:grid-cols-[1fr_.86fr] md:gap-16 md:px-12 md:py-16" aria-labelledby="hero-title">
+    <section class="grid items-center gap-8 py-12 md:grid-cols-2 md:gap-8 md:py-16 md:pl-12 lg:grid-cols-[1fr_.86fr] lg:gap-16 lg:pr-12" aria-labelledby="hero-title">
       <div>
         <p class="mb-6 text-[13px] font-semibold tracking-widest text-muted">OUTFITS DEPORTIVOS · AURA</p>
         <h1 id="hero-title" class="text-[clamp(2.5rem,12vw,4rem)]">Tu outfit,<br>tu <em class="text-action">aura.</em></h1>
         <p class="mt-6 max-w-sm text-muted">Ropa deportiva para combinar a tu manera, dentro y fuera del gym. Muy pronto, la nueva selección de AURA.</p>
-        <div class="mt-8 flex flex-wrap items-center gap-6">
+        <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-6 lg:gap-x-6">
           <NuxtLink class="btn-primary" to="/catalogo">Explorar catálogo <span aria-hidden="true">↗</span></NuxtLink>
           <a class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold" href="#nosotros">Conoce AURA <span aria-hidden="true">→</span></a>
         </div>
