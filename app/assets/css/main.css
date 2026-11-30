@@ -18,6 +18,7 @@
   --color-action: var(--aura-action);
   --color-on-action: var(--aura-on-action);
   --color-focus: var(--aura-focus);
+  --color-success: var(--aura-success);
   --font-sans: var(--aura-font-ui);
   --font-editorial: var(--aura-font-editorial);
   --font-brand: var(--aura-font-brand);

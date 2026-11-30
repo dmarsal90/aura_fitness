@@ -34,29 +34,66 @@ const visibleProducts = computed(() => {
 
   const search = searchInput.value.trim().toLocaleLowerCase('es')
   const category = typeof route.query.categoria === 'string' ? route.query.categoria : ''
+  const sizes = queryValues('talla').map(value => value.toLocaleLowerCase('es'))
+  const colors = queryValues('color').map(value => value.toLocaleLowerCase('es'))
+  const onlyAvailable = route.query.disponible === '1'
   const filtered = demoProducts.filter((product) => {
     const matchesSearch = !search || `${product.name} ${product.description}`.toLocaleLowerCase('es').includes(search)
     const matchesCategory = !category || product.categorySlug === category
-    return product.published && matchesSearch && matchesCategory
+    const matchesVariant = product.variants.some((variant) => {
+      if (!variant.active || (onlyAvailable && variant.stock <= 0)) return false
+      const matchesSize = !sizes.length || sizes.some(size => variant.attributes.some(attribute => attribute.key === 'size' && attribute.value.toLocaleLowerCase('es') === size))
+      const matchesColor = !colors.length || colors.some(color => variant.attributes.some(attribute => attribute.key === 'color' && attribute.value.toLocaleLowerCase('es') === color))
+      return matchesSize && matchesColor
+    })
+    return product.published && matchesSearch && matchesCategory && matchesVariant
   })
 
   return [...filtered].sort((a, b) => {
     if (sortOrder.value === 'price-asc' || sortOrder.value === 'price-desc') {
-      const aPrice = Math.min(...a.variants.map(variant => variant.price.minor))
-      const bPrice = Math.min(...b.variants.map(variant => variant.price.minor))
-      return sortOrder.value === 'price-asc' ? aPrice - bPrice : bPrice - aPrice
+      return sortOrder.value === 'price-asc' ? minPrice(a) - minPrice(b) : minPrice(b) - minPrice(a)
     }
     return 0
   })
 })
 
-function updateQuery(values: Record<string, string>) {
-  const query = { ...route.query }
-  for (const [key, value] of Object.entries(values)) {
-    if (value) query[key] = value
-    else delete query[key]
-  }
+// Listed products always have an active variant (see matchesVariant).
+function minPrice(product: Product) {
+  return Math.min(...product.variants.filter(variant => variant.active).map(variant => variant.price.minor))
+}
+
+function queryValues(key: string) {
+  const value = route.query[key]
+  if (typeof value === 'string') return [value]
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : []
+}
+
+function updateQuery(values: Record<string, string | string[]>) {
+  // Empty strings and arrays remove their parameter.
+  const query = Object.fromEntries(Object.entries({ ...route.query, ...values }).filter(([, value]) => value?.length))
   return router.replace({ query })
+}
+
+const demoSizes = [...new Set(demoProducts.flatMap(product => product.variants.flatMap(variant => variant.attributes.filter(attribute => attribute.key === 'size').map(attribute => attribute.value))))]
+const demoColors = [...new Set(demoProducts.flatMap(product => product.variants.flatMap(variant => variant.attributes.filter(attribute => attribute.key === 'color').map(attribute => attribute.value))))]
+const selectedSizes = computed(() => queryValues('talla'))
+const selectedColors = computed(() => queryValues('color'))
+const onlyAvailable = computed(() => route.query.disponible === '1')
+const activeFilterCount = computed(() => selectedSizes.value.length + selectedColors.value.length + Number(onlyAvailable.value))
+
+function toggleFilter(key: 'talla' | 'color', value: string) {
+  const current = queryValues(key)
+  const next = current.includes(value) ? current.filter(entry => entry !== value) : [...current, value]
+  return updateQuery({ [key]: next })
+}
+
+function updateAvailability(event: Event) {
+  const checked = (event.target as HTMLInputElement).checked
+  return updateQuery({ disponible: checked ? '1' : '' })
+}
+
+function clearFilters() {
+  return updateQuery({ categoria: '', talla: [], color: [], disponible: '' })
 }
 
 function submitSearch() {
@@ -105,22 +142,55 @@ function availableSizes(product: Product) {
     <CategoryRail v-if="isLocalDemo" class="mt-8" />
 
     <div v-if="isLocalDemo" class="mt-8 flex flex-col gap-3 border-y border-line py-4 sm:flex-row sm:items-center sm:justify-between">
-      <form class="group flex min-h-14 flex-1 items-center gap-3 rounded-full border border-line bg-card px-4 shadow-sm transition-colors duration-200 focus-within:border-action sm:max-w-lg sm:px-5" role="search" @submit.prevent="submitSearch">
+      <form class="group flex h-15 min-w-0 items-center gap-3 rounded-full border border-line bg-card pr-2 pl-5 shadow-sm transition-[border-color,box-shadow] duration-150 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/25 sm:max-w-lg sm:flex-1" role="search" @submit.prevent="submitSearch">
         <svg class="size-5 shrink-0 fill-none stroke-current text-muted transition-colors group-focus-within:text-action" viewBox="0 0 24 24" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
         <label class="sr-only" for="catalog-search">Buscar productos</label>
-        <input id="catalog-search" v-model="searchInput" class="min-h-11 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted" type="search" enterkeyhint="search" placeholder="Buscar prendas y accesorios" @keydown.enter="handleSearchEnter">
-        <button class="h-11 min-h-11 min-w-20 self-center rounded-full bg-action px-4 text-sm font-semibold text-on-action transition-transform duration-150 hover:opacity-90 active:scale-95" type="submit">Buscar</button>
+        <input id="catalog-search" v-model="searchInput" class="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:cursor-pointer [&::-webkit-search-cancel-button]:grayscale" type="search" enterkeyhint="search" placeholder="¿Qué buscas?" @keydown.enter="handleSearchEnter">
+        <button class="h-11 shrink-0 rounded-full bg-action px-5 text-sm font-semibold text-on-action transition-[opacity,scale] duration-150 hover:opacity-90 motion-safe:active:scale-95" type="submit">Buscar</button>
       </form>
 
-      <label class="flex min-h-12 items-center justify-between gap-4 rounded-control border border-line bg-card px-4 text-sm sm:justify-start">
+      <label class="flex h-15 shrink-0 items-center justify-between gap-4 whitespace-nowrap rounded-full border border-line bg-card px-5 text-sm shadow-sm transition-[border-color,box-shadow] duration-150 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/25 sm:justify-start">
         <span class="text-muted">Ordenar por</span>
-        <select class="max-w-40 bg-transparent font-semibold outline-none" :value="sortOrder" @change="updateSort(($event.target as HTMLSelectElement).value)">
+        <select class="h-11 max-w-40 cursor-pointer bg-transparent font-semibold outline-none" :value="sortOrder" @change="updateSort(($event.target as HTMLSelectElement).value)">
           <option value="newest">Relevancia</option>
           <option value="price-asc">Menor precio</option>
           <option value="price-desc">Mayor precio</option>
         </select>
       </label>
     </div>
+
+    <details v-if="isLocalDemo" class="group mt-4 rounded-2xl border border-line bg-card shadow-sm">
+      <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-3 font-semibold marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">
+        <span>Filtrar productos</span>
+        <span class="flex items-center gap-3 text-sm text-muted">
+          <span v-if="activeFilterCount" class="grid size-6 place-items-center rounded-full bg-action text-xs font-semibold text-on-action">{{ activeFilterCount }}</span>
+          <svg class="size-4 fill-none stroke-current transition-transform group-open:rotate-180" viewBox="0 0 24 24" stroke-width="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
+      </summary>
+      <div class="grid gap-6 border-t border-line px-5 py-5 sm:grid-cols-2 lg:grid-cols-3">
+        <fieldset v-if="demoSizes.length" class="min-w-0">
+          <legend class="mb-3 text-sm font-semibold">Talla</legend>
+          <div class="flex flex-wrap gap-2">
+            <button v-for="size in demoSizes" :key="size" class="min-h-11 min-w-11 rounded-full border px-4 text-sm transition-colors" :class="selectedSizes.includes(size) ? 'border-action bg-action text-on-action' : 'border-line hover:border-action'" type="button" :aria-pressed="selectedSizes.includes(size)" @click="toggleFilter('talla', size)">{{ size }}</button>
+          </div>
+        </fieldset>
+
+        <fieldset v-if="demoColors.length" class="min-w-0">
+          <legend class="mb-3 text-sm font-semibold">Color</legend>
+          <div class="flex flex-wrap gap-2">
+            <button v-for="color in demoColors" :key="color" class="min-h-11 rounded-full border px-4 text-sm transition-colors" :class="selectedColors.includes(color) ? 'border-action bg-action text-on-action' : 'border-line hover:border-action'" type="button" :aria-pressed="selectedColors.includes(color)" @click="toggleFilter('color', color)">{{ color }}</button>
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col items-start justify-between gap-4 sm:col-span-2 lg:col-span-1">
+          <label class="flex min-h-11 items-center gap-3 text-sm">
+            <input class="size-5 accent-action" type="checkbox" :checked="onlyAvailable" @change="updateAvailability">
+            <span>Solo disponibles</span>
+          </label>
+          <button v-if="activeFilterCount || route.query.categoria" class="min-h-11 font-semibold text-action underline-offset-4 hover:underline" type="button" @click="clearFilters">Limpiar filtros</button>
+        </div>
+      </div>
+    </details>
 
     <div v-if="!isLocalDemo" class="mt-8 rounded-[18px] border border-line bg-card p-6 md:rounded-card md:p-8" role="status">
       <p class="font-editorial text-2xl">Estamos preparando el catálogo.</p>
@@ -139,12 +209,13 @@ function availableSizes(product: Product) {
         </div>
         <div class="flex items-start justify-between gap-4 pt-4">
           <div>
-            <h2 class="font-semibold">{{ product.name }}</h2>
+            <h2 class="font-semibold"><NuxtLink class="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus" :to="`/producto/${product.slug}`">{{ product.name }}</NuxtLink></h2>
             <p class="mt-1 text-sm text-muted">{{ availableSizes(product).length ? `Tallas ${availableSizes(product).join(', ')}` : 'Sin tallas disponibles' }}</p>
           </div>
-          <p class="shrink-0 text-sm font-semibold">{{ formatPrice(Math.min(...product.variants.filter(variant => variant.active).map(variant => variant.price.minor)), product.variants[0]?.price.currency ?? 'USD') }}</p>
+          <p class="shrink-0 text-sm font-semibold">{{ formatPrice(minPrice(product), product.variants[0]?.price.currency ?? 'USD') }}</p>
         </div>
         <p class="mt-2 text-xs text-muted">Muestra local; no disponible para consulta comercial.</p>
+        <NuxtLink class="mt-2 inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline" :to="`/producto/${product.slug}`">Ver detalles <span class="ml-2" aria-hidden="true">↗</span></NuxtLink>
       </article>
     </div>
 
