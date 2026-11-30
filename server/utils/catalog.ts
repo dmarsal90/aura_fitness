@@ -129,7 +129,7 @@ const DEMO_PHOTOS: Record<string, [file: string, width: number, height: number]>
   'sudadera-corta-demo': ['hoodie-ivory', 287, 362],
 }
 
-function demoImages(slug: string, name: string) {
+export function demoImages(slug: string, name: string) {
   const photo = DEMO_PHOTOS[slug]
   return photo ? [{ id: slug, url: `/demo/${photo[0]}.webp`, alt: `${name}: foto de muestra`, width: photo[1], height: photo[2] }] : []
 }

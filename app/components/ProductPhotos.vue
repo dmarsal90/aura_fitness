@@ -2,9 +2,10 @@
 /** With a product, every change is saved at once. Without one, photos wait until upload(id). */
 const props = defineProps<{ productId?: string }>()
 
-type Photo = { id: string, alt: string, url: string, blob?: Blob }
+type Photo = { id: string, alt: string, url: string, blob?: Blob, sample?: boolean }
 
 const photos = ref<Photo[]>([])
+const sample = ref<Photo>()
 // Survives the move from "new product" to its edit page.
 const error = useState('photo-error', () => '')
 const busy = ref(false)
@@ -15,7 +16,9 @@ const arrange = (productId: string, list: Photo[]) => $fetch(`/api/catalogo/admi
 const message = (failure: unknown) => (failure as { statusCode?: number }).statusCode ? adminError(failure) : (failure as Error).message
 
 async function reload() {
-  photos.value = await $fetch<Photo[]>(`/api/catalogo/admin/productos/${props.productId}/fotos`)
+  const list = await $fetch<Photo[]>(`/api/catalogo/admin/productos/${props.productId}/fotos`)
+  photos.value = list.filter(photo => !photo.sample)
+  sample.value = list.find(photo => photo.sample)
 }
 
 async function run(action: () => Promise<unknown>) {
@@ -95,6 +98,10 @@ onBeforeUnmount(() => photos.value.forEach(photo => { if (photo.blob) URL.revoke
   <fieldset class="grid min-w-0 gap-3" :disabled="busy">
     <legend class="mb-2 text-sm font-semibold">Fotos</legend>
     <p class="text-sm text-muted">La primera es la principal. {{ productId ? 'Los cambios en las fotos se guardan al momento.' : 'Se suben al pulsar Guardar.' }}</p>
+    <figure v-if="sample" class="grid w-40 gap-2">
+      <img class="aspect-[4/5] w-full rounded-control object-cover" :src="sample.url" :alt="sample.alt">
+      <figcaption class="text-sm text-muted">Foto de muestra. Al subir una tuya, la reemplaza.</figcaption>
+    </figure>
     <ul v-if="photos.length" class="grid grid-cols-2 gap-3 sm:grid-cols-3">
       <li v-for="(photo, index) in photos" :key="photo.id" class="grid min-w-0 content-start gap-2 rounded-control border border-line p-2">
         <img class="aspect-[4/5] w-full rounded-control object-cover" :src="photo.url" :alt="photo.alt || `Foto ${index + 1}`">
