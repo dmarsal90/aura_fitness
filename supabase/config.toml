@@ -2,4 +2,14 @@ project_id = "aura-fitnessportwear"
 
 [db]
 # Local development baseline. Align this with the hosted project before linking it.
-major_version = 15
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000"
+# Admin accounts are created by hand; nobody can register.
+enable_signup = false
+minimum_password_length = 12
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

@@ -24,9 +24,9 @@ from (values
 join public.attributes as a on a.key = values_to_add.attribute_key
 on conflict (attribute_id, normalized_value) do nothing;
 
-insert into public.products (category_id, slug, name, description, status, featured)
+insert into public.products (category_id, slug, name, description, status, featured, audience)
 select c.id, 'pullover-demo', 'Pullover de ejemplo (demo)',
-  'Producto ficticio para desarrollo; no disponible para venta.', 'draft', false
+  'Producto ficticio para desarrollo; no disponible para venta.', 'draft', false, 'unisex'
 from public.categories as c
 where c.slug = 'ropa-deportiva-demo'
 on conflict (slug) do nothing;
