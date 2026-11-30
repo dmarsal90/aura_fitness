@@ -75,7 +75,7 @@ useSeoMeta({
 
     <div class="grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,.9fr)] md:gap-14">
       <div class="min-w-0">
-        <div v-if="product.images.length" class="grid gap-3 sm:grid-cols-2">
+        <div v-if="product.images.length" class="grid gap-3" :class="{ 'sm:grid-cols-2': product.images.length > 1 }">
           <figure v-for="image in product.images" :key="image.id" class="overflow-hidden rounded-[18px] bg-surface md:rounded-card">
             <img class="aspect-[4/5] size-full object-cover" :src="image.url" :alt="image.alt || product.name" width="640" height="800">
           </figure>

@@ -114,6 +114,22 @@ export type PublicProductRow = {
   product_variants: VariantRow[]
 }
 
+// shortcut: sample photos for the demo products only, until the media library can upload real ones.
+const DEMO_PHOTOS: Record<string, [file: string, width: number, height: number]> = {
+  'legging-alto-demo': ['leggings-black-seated', 268, 372],
+  'legging-bolsillos-demo': ['set-mauve', 258, 372],
+  'top-cruzado-demo': ['top-lilac-closeup', 258, 372],
+  'top-seamless-demo': ['hero-black', 287, 372],
+  'biker-demo': ['biker-black', 268, 362],
+  'sudadera-capucha-demo': ['hoodie-black', 258, 362],
+  'sudadera-corta-demo': ['hoodie-ivory', 287, 362],
+}
+
+function demoImages(slug: string, name: string) {
+  const photo = DEMO_PHOTOS[slug]
+  return photo ? [{ id: slug, url: `/demo/${photo[0]}.webp`, alt: `${name}: foto de muestra`, width: photo[1], height: photo[2] }] : []
+}
+
 /** The storefront contract: no draft data, no versions, only what a shopper may see. */
 export function toStoreProduct(row: PublicProductRow) {
   return {
@@ -127,8 +143,7 @@ export function toStoreProduct(row: PublicProductRow) {
     collectionSlugs: [] as string[],
     published: true,
     featured: row.featured,
-    // Photos arrive with the media library.
-    images: [] as { id: string, url: string, alt: string, width: number, height: number }[],
+    images: demoImages(row.slug, row.name),
     variants: row.product_variants.filter(variant => variant.active).map(toVariant).map(variant => ({
       id: variant.id,
       sku: variant.sku,
