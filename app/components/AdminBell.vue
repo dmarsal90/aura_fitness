@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The only notifications for now are stock alerts; mail and history are still to be built.
 const { data, error, refresh } = useFetch('/api/catalogo/admin/inventario', { key: 'stock-alerts', server: false, lazy: true })
-const alerts = computed(() => (data.value?.variants ?? []).filter(variant => variant.active && variant.state !== 'ok'))
+const alerts = computed(() => (data.value?.variants ?? []).filter(variant => variant.active && !variant.archived && variant.state !== 'ok'))
 const label = computed(() => error.value ? 'Notificaciones: no se pudieron cargar' : `Notificaciones: ${alerts.value.length}`)
 
 const panel = useTemplateRef<HTMLDetailsElement>('panel')
