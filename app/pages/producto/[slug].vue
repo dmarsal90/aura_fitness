@@ -46,8 +46,26 @@ function selectAttribute(key: string, value: string) {
   if (variant) selectedAttributes.value = attributeRecord(variant)
 }
 
-function formatPrice(minor: number, currency: string) {
-  return new Intl.NumberFormat('es', { style: 'currency', currency }).format(minor / 100)
+const { data: settings } = await useFetch('/api/tienda/ajustes')
+const origin = useRequestURL().origin
+const quantity = ref(1)
+const soldOut = computed(() => Boolean(selectedVariant.value) && selectedVariant.value!.stock <= 0)
+const maximum = computed(() => Math.min(99, Math.max(1, selectedVariant.value?.stock ?? 1)))
+watch(selectedVariant, () => { quantity.value = 1 })
+const amount = computed(() => Math.min(maximum.value, Math.max(1, Math.trunc(quantity.value) || 1)))
+
+const inquiry = computed(() => {
+  const variant = selectedVariant.value
+  const phone = settings.value?.whatsapp
+  if (!variant || !phone || !product.value) return ''
+  return whatsappLink(phone, inquiryMessage([{
+    name: product.value.name, sku: variant.sku, attributes: variant.attributes.map(item => item.value).join(' · '),
+    quantity: amount.value, minor: variant.price.minor, currency: variant.price.currency, url: `${origin}/producto/${product.value.slug}`,
+  }], soldOut.value))
+})
+
+function record() {
+  if (selectedVariant.value) recordInterest('product', soldOut.value ? 'restock' : 'interest', [{ variant_id: selectedVariant.value.id, quantity: soldOut.value ? 1 : amount.value }])
 }
 
 useSeoMeta({
@@ -88,7 +106,7 @@ useSeoMeta({
         <h1 id="product-title" class="mt-3 font-editorial text-[clamp(2.5rem,7vw,4.5rem)] leading-[.95]">{{ product.name }}</h1>
         <p class="mt-5 leading-relaxed text-muted">{{ product.description }}</p>
 
-        <p v-if="selectedVariant" class="mt-6 text-2xl font-semibold" aria-live="polite">{{ formatPrice(selectedVariant.price.minor, selectedVariant.price.currency) }}</p>
+        <p v-if="selectedVariant" class="mt-6 text-2xl font-semibold" aria-live="polite">{{ formatMoney(selectedVariant.price.minor, selectedVariant.price.currency) }}</p>
         <p v-else class="mt-6 text-sm text-muted" role="status">Elige una combinación disponible.</p>
 
         <div class="mt-8 space-y-6">
@@ -111,6 +129,15 @@ useSeoMeta({
 
         <p v-if="selectedVariant && selectedVariant.stock > 0" class="mt-7 text-sm text-success" role="status">Variante disponible.</p>
         <p v-else class="mt-7 text-sm text-muted" role="status">La variante seleccionada no está disponible.</p>
+
+        <div v-if="selectedVariant" class="mt-6 grid gap-3">
+          <label v-if="!soldOut" class="grid w-28 gap-2 text-sm font-semibold">Cantidad
+            <input v-model.number="quantity" class="field" type="number" min="1" :max="maximum" step="1" @blur="quantity = amount">
+          </label>
+          <a v-if="inquiry" class="inline-flex min-h-13 items-center justify-center rounded-full bg-[#0b6b3a] px-6 font-semibold text-white hover:brightness-110" :href="inquiry" target="_blank" rel="noopener noreferrer" @click="record">{{ soldOut ? 'Consultar reposición' : 'Me interesa' }} · WhatsApp</a>
+          <p v-else class="text-sm text-muted">La consulta por WhatsApp estará disponible pronto.</p>
+          <p v-if="inquiry" class="text-xs text-muted">Se abre WhatsApp con el mensaje preparado; tú decides si lo envías. No reserva la prenda.</p>
+        </div>
 
         <NuxtLink class="mt-8 inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline" to="/catalogo">Volver al catálogo <span class="ml-2" aria-hidden="true">←</span></NuxtLink>
       </div>

@@ -20,6 +20,7 @@
     "db:start": "docker network inspect aura-local >/dev/null 2>&1 || docker network create -o com.docker.network.bridge.host_binding_ipv4=127.0.0.1 aura-local && DO_NOT_TRACK=1 supabase start --network-id aura-local -x realtime,storage-api,imgproxy,studio,postgres-meta,edge-runtime,logflare,vector,supavisor",
     "db:stop": "bash scripts/db-stop.sh",
     "admin:create": "node scripts/create-admin.mjs",
+    "store:whatsapp": "node scripts/set-whatsapp.mjs",
     "db:demo": "docker exec -i supabase_db_aura-fitnessportwear psql -q -U postgres -v ON_ERROR_STOP=1 < supabase/seed-demo.sql"
   },
   "devDependencies": {

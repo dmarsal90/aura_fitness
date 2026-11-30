@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Consulta por WhatsApp
+- La ficha tiene «Me interesa · WhatsApp» (o «Consultar reposición») con cantidad y mensaje preparado; el clic se registra de forma anónima.
+- `pnpm store:whatsapp <número>` guarda el número en la base local.
+
 ## 2026-11-30 — Precio al crear el producto
 - El formulario de producto nuevo pide precio, tallas, colores y unidades, y crea las variantes al guardar.
 

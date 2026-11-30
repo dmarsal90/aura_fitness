@@ -200,4 +200,13 @@ do $$ begin
 end $$;
 select public.expect_error($q$select public.adjust_stock(gen_random_uuid(), 1, 'restock', null, 'k')$q$, '42501');
 
+do $$
+declare v uuid := (select id from public.product_variants where sku = 'PRUEBA-M');
+begin
+  perform public.record_interest('clave-de-prueba-0001', 'interest', 'product', jsonb_build_array(jsonb_build_object('variant_id', v, 'quantity', 2)));
+  perform public.record_interest('clave-de-prueba-0001', 'interest', 'product', jsonb_build_array(jsonb_build_object('variant_id', v, 'quantity', 2)));
+  perform public.expect_error(format($q$select public.record_interest('clave-de-prueba-0002', 'interest', 'product', jsonb_build_array(jsonb_build_object('variant_id', %L, 'quantity', 1), jsonb_build_object('variant_id', gen_random_uuid(), 'quantity', 1)))$q$, v), '23514');
+end $$;
+select public.expect_error('insert into public.interest_events (idempotency_key, kind, source) values (''clave-directa-00001'', ''interest'', ''product'')', '42501');
+
 rollback;
