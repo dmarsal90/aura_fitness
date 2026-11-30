@@ -1,6 +1,6 @@
 # Preguntas abiertas y bloqueos
 
-**Versión:** 0.1.0 · **Fecha:** 2026-11-28 · **Estado:** Fase 0 / documentación
+**Versión:** 0.1.1 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 / seguimiento
 
 | ID | Pregunta | Bloquea | Resolución |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | OQ-006 | licencia comercial web Arista Pro y archivos | marca/legal | confirmar licencia; Inter/Cormorant fuente autorizada |
 | OQ-007 | jurisdicción, aviso legal/privacidad y contacto | lanzamiento | revisión correspondiente |
 | OQ-008 | presupuesto máximo y tolerancia a pausa Supabase Free | arquitectura operativa | decidir coste vs disponibilidad |
-| OQ-009 | Flujo de publicación Git | No bloquea F1 | Parcialmente resuelto 2026-11-29: el propietario autoriza mergear los PR pendientes actuales; PR #1 ya está mergeado, #2 sigue en borrador a la espera de validación local. La autorización no se interpreta como merge automático de PRs futuros. |
+| OQ-009 | Flujo de publicación Git | No bloquea F1 | Parcialmente resuelto 2026-11-29: PR #1, #2 y #3 están mergeados. El propietario pidió PRs incrementales bajo su usuario y autorizó mergear los pendientes que existían entonces; esa autorización no se interpreta como merge automático de PRs futuros. |
 | OQ-010 | retención eventos, originales y huérfanos | privacidad/coste | aprobar periodo |
 | OQ-011 | regla “pocas unidades” y descuentos | copy | criterio comercial verificable |
 | OQ-012 | permitir consulta reposición para agotados | UX | decisión comercial |
@@ -23,3 +23,4 @@ Sin respuesta puede prepararse código no publicable solo después de autorizar 
 | OQ-015 | ¿El nuevo logo con transparencia y la línea “Fitness & sportswear” son la versión aprobada para publicación? | Aprobación final de identidad; el asset se usa provisionalmente en F1 | PNG aportado por el propietario; el descriptor textual del sistema sigue siendo FITNESSPORTWEAR |
 | OQ-016 | La guía actual Nuxt/Workers usa Workers Assets/autoconfiguración; la guía de migración Vercel usa Nitro v2 `cloudflare_module` y compatibility date mínima. ¿Qué integración queda como soporte a largo plazo? | Selección/configuración de runtime TASK-002 | Se escogió provisionalmente `cloudflare_module` porque Nuxt 4.7.0 resuelve Nitro 2.14.0 en el lockfile local y esta ruta ofrece emulación de bindings; falta build/preview local para aceptar la decisión. Revisar si Cloudflare recomienda otra ruta al validar la combinación. |
 | OQ-017 | Versión PostgreSQL de la instancia alojada y compatibilidad con el baseline local | TASK-003/TASK-019 | `supabase/config.toml` fija 15, valor predeterminado documentado por Supabase CLI; consultar `SHOW server_version` y alinear el entorno local antes de enlazar la instancia. No se ha creado ni enlazado una base remota. |
+| OQ-018 | Taxonomía final de categorías y relación entre las categorías ilustradas y slugs del catálogo | TASK-007 | Las ilustraciones son una propuesta visual de la home. La relación final debe venir de categorías publicadas en PostgreSQL; no se debe fingir correspondencia usando el fixture demo. |

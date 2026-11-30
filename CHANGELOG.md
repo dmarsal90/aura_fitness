@@ -1,6 +1,40 @@
 # Registro de cambios
 
-**Versión:** 0.1.2 · **Fecha:** 2026-11-28 · **Estado:** Fase 1 — TASK-002/TASK-003/TASK-005 en curso
+**Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
+
+## 2026-11-29 — Revisión responsive
+- Catálogo: el texto del buscador ya no se corta en móvil y «Ordenar por» no se parte ni se sale en tablet.
+- Inicio: modelo más grande y enlaces del hero en una línea entre 768 y 1023 px.
+- 404: en pantallas bajas (móvil en horizontal) el botón al catálogo se ve sin desplazar.
+
+## 2026-11-29 — Página 404
+- Vista de error propia (`app/error.vue`) con la escena «Outfit no encontrado» y acceso al catálogo; sin accesos rápidos ni favoritas.
+- Ficha: «Agotado» más legible y sin repetirse en lector de pantalla. Catálogo: precio de tarjeta y orden cuentan las mismas variantes.
+
+## 2026-11-29 — Correcciones de ficha y catálogo
+- Ficha: no anuncia disponibilidad sin stock, toda variante con existencias es alcanzable, productos no publicados dan 404 y el aviso de disponible usa el color de éxito.
+- Catálogo: corregido el error de lint al limpiar parámetros de la URL.
+- Añadido `pnpm test` (runner de Node) para la selección de variantes.
+
+## 2026-11-29 — Ficha demo de producto
+- Añadida ruta compartible `/producto/[slug]` para el fixture de desarrollo y enlazada desde la tarjeta del catálogo.
+- Selector de atributos dinámicos por variante; combinaciones agotadas no seleccionables. Sin foto sustituta ni CTA comercial para datos demo.
+- `pnpm typecheck` pasó; suites de prueba no ejecutadas. Datos PostgreSQL y galería real siguen pendientes.
+
+## 2026-11-29 — Filtros de catálogo
+- Añadidos filtros demo de talla, color y disponibilidad, con estado en la URL y coincidencia sobre una misma variante.
+- Actualizada la trazabilidad, el backlog y el handoff. API/paginación y datos reales siguen pendientes.
+
+## 2026-11-29 — Buscador responsive
+- Buscador con forma pill, foco visible, botón táctil de 44 px y acción de teclado móvil `Buscar`.
+- Enter envía la consulta tanto en teclado físico como desde el teclado móvil; se respeta la composición de texto.
+- Actualizada la trazabilidad y la memoria operativa. No se añadió ni ejecutó suite de pruebas.
+
+## 2026-11-29 — Inicio de la ruta de catálogo
+- `/catalogo` incorpora una vista de desarrollo conectada al fixture contractual marcado demo, con búsqueda, orden por precio, filtros reflejados en URL y estado sin resultados.
+- La demo avisa que producto, precio y stock son ficticios, no habilita consultas comerciales y no se muestra en build de producción. La ruta permanece `noindex`.
+- `pnpm typecheck` pasó tras corregir el tipo de las imágenes vacías del fixture. No se ejecutaron suites de pruebas.
+- PR #2 y PR #3 se integraron en `main`. El commit del catálogo se subió después del merge de PR #3 y se abrió como PR #4 en borrador. TASK-003 sigue sin ejecutarse y catálogo real/API aún pendiente.
 
 ## 2026-11-29 — Cabecera, hero y categorías
 - Zoom en la foto del hero: al pasar el cursor y, en pantallas táctiles, al tocar. Sin animación con movimiento reducido.
