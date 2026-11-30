@@ -14,7 +14,6 @@ const sections = computed(() => [
   { id: 'recien-llegados', title: 'Recién', accent: 'llegados.', items: products.value.slice(0, 4) },
   { id: 'destacados', title: 'Nuestros', accent: 'destacados.', items: products.value.filter(product => product.featured).slice(0, 4) },
 ].filter(section => section.items.length))
-const hasDemo = computed(() => products.value.some(product => product.slug.endsWith('-demo')))
 
 const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estilo']
 </script>
@@ -50,11 +49,6 @@ const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estil
         <li v-for="principle in principles" :key="principle">{{ principle }}</li>
       </ul>
     </section>
-
-    <p v-if="hasDemo" class="mt-8 rounded-control border border-line bg-surface px-4 py-3 text-sm" role="note">
-      <strong class="font-semibold">Vista de demostración.</strong>
-      <span class="text-muted"> Los productos marcados como DEMO y sus precios son ficticios.</span>
-    </p>
 
     <section v-for="section in sections" :key="section.id" class="py-12 md:px-12 md:py-16" :aria-labelledby="section.id">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

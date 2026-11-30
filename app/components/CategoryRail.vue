@@ -18,11 +18,11 @@ const icons: { name: string, shape: string, line?: string, detail?: string }[] =
 // The categories are the published ones; an icon is matched by name, with the bag for the rest.
 const { data } = await useFetch('/api/tienda/categorias', { default: () => [] })
 const items = computed(() => {
-  const plain = (name: string) => name.replace(/\s*\(demo\)$/i, '').trim().toLocaleLowerCase('es')
+  const plain = (name: string) => name.trim().toLocaleLowerCase('es')
   return [{ slug: '', name: 'Todo' }, ...data.value].map(({ slug, name }) => ({
     ...(icons.find(icon => plain(icon.name) === plain(name)) ?? icons[0]!),
     slug,
-    name: name.replace(/\s*\(demo\)$/i, ''),
+    name,
   }))
 })
 

@@ -25,9 +25,3 @@ test('the shop gets active variants only, colour before size', () => {
   assert.deepEqual(product.variants[0]?.attributes.map(item => item.value), ['Negro', 'M'])
   assert.equal(JSON.stringify(product).includes('secret'), false)
 })
-
-test('only the listed demo products get a sample photo', () => {
-  const row = { id: '1', name: 'Biker', description: '', featured: false, audience: 'women' as const, published_at: '', categories: null, product_variants: [] }
-  assert.equal(toStoreProduct({ ...row, slug: 'biker-demo' }).images[0]?.url, '/images/demo/biker-black.webp')
-  assert.deepEqual(toStoreProduct({ ...row, slug: 'biker' }).images, [])
-})

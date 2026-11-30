@@ -1,35 +1,35 @@
--- Made-up data to see the panel with figures. LOCAL ONLY (`pnpm db:demo`); every name says "demo".
+-- Made-up data to see the panel with figures. LOCAL ONLY (`pnpm db:demo`); names look real, so never load it on a public project.
 -- Safe to repeat: existing rows are left as they are.
 begin;
 
 insert into public.categories (slug, name, status, sort_order) values
-  ('leggings-demo', 'Leggings (demo)', 'published', 1),
-  ('tops-demo', 'Tops (demo)', 'published', 2),
-  ('camisetas-demo', 'Camisetas (demo)', 'published', 3),
-  ('shorts-demo', 'Shorts (demo)', 'published', 4),
-  ('sudaderas-demo', 'Sudaderas (demo)', 'published', 5),
-  ('accesorios-demo', 'Accesorios (demo)', 'draft', 6)
+  ('leggings', 'Leggings', 'published', 1),
+  ('tops', 'Tops', 'published', 2),
+  ('camisetas', 'Camisetas', 'published', 3),
+  ('shorts', 'Shorts', 'published', 4),
+  ('sudaderas', 'Sudaderas', 'published', 5),
+  ('accesorios', 'Accesorios', 'draft', 6)
 on conflict (slug) do nothing;
 
 create temporary table demo_products (slug text, category text, name text, audience text, status text, price integer, stock_m integer, stock_l integer, days_ago integer) on commit drop;
 insert into demo_products values
-  ('legging-alto-demo', 'leggings-demo', 'Legging de tiro alto (demo)', 'women', 'published', 3499, 12, 9, 12),
-  ('legging-bolsillos-demo', 'leggings-demo', 'Legging con bolsillos (demo)', 'women', 'published', 3699, 3, 0, 9),
-  ('top-cruzado-demo', 'tops-demo', 'Top cruzado (demo)', 'women', 'published', 2499, 15, 11, 8),
-  ('top-seamless-demo', 'tops-demo', 'Top sin costuras (demo)', 'women', 'published', 2299, 2, 6, 6),
-  ('camiseta-dry-demo', 'camisetas-demo', 'Camiseta transpirable (demo)', 'men', 'published', 1999, 20, 14, 5),
-  ('camiseta-holgada-demo', 'camisetas-demo', 'Camiseta holgada (demo)', 'unisex', 'draft', 1899, 7, 7, 4),
-  ('short-correr-demo', 'shorts-demo', 'Short de correr (demo)', 'men', 'published', 2199, 0, 0, 3),
-  ('biker-demo', 'shorts-demo', 'Biker (demo)', 'women', 'published', 2399, 10, 1, 2),
-  ('sudadera-capucha-demo', 'sudaderas-demo', 'Sudadera con capucha (demo)', 'unisex', 'published', 4499, 8, 5, 1),
-  ('sudadera-corta-demo', 'sudaderas-demo', 'Sudadera corta (demo)', 'women', 'draft', 4199, 4, 4, 1),
-  ('bolsa-gym-demo', 'accesorios-demo', 'Bolsa de gimnasio (demo)', 'unisex', 'archived', 2999, 0, 2, 20);
+  ('legging-alto', 'leggings', 'Legging de tiro alto', 'women', 'published', 3499, 12, 9, 12),
+  ('legging-bolsillos', 'leggings', 'Legging con bolsillos', 'women', 'published', 3699, 3, 0, 9),
+  ('top-cruzado', 'tops', 'Top cruzado', 'women', 'published', 2499, 15, 11, 8),
+  ('top-seamless', 'tops', 'Top sin costuras', 'women', 'published', 2299, 2, 6, 6),
+  ('camiseta-dry', 'camisetas', 'Camiseta transpirable', 'men', 'published', 1999, 20, 14, 5),
+  ('camiseta-holgada', 'camisetas', 'Camiseta holgada', 'unisex', 'draft', 1899, 7, 7, 4),
+  ('short-correr', 'shorts', 'Short de correr', 'men', 'published', 2199, 0, 0, 3),
+  ('biker', 'shorts', 'Biker', 'women', 'published', 2399, 10, 1, 2),
+  ('sudadera-capucha', 'sudaderas', 'Sudadera con capucha', 'unisex', 'published', 4499, 8, 5, 1),
+  ('sudadera-corta', 'sudaderas', 'Sudadera corta', 'women', 'draft', 4199, 4, 4, 1),
+  ('bolsa-gym', 'accesorios', 'Bolsa de gimnasio', 'unisex', 'archived', 2999, 0, 2, 20);
 
 -- Inserted as drafts: publishing needs the variants, which come next.
 create temporary table demo_new (slug text) on commit drop;
 with inserted as (
   insert into public.products (category_id, slug, name, description, audience, created_at)
-  select c.id, d.slug, d.name, 'Producto ficticio de demostración; no está a la venta.', d.audience, now() - make_interval(days => d.days_ago)
+  select c.id, d.slug, d.name, '', d.audience, now() - make_interval(days => d.days_ago)
   from demo_products d join public.categories c on c.slug = d.category
   on conflict (slug) do nothing
   returning slug
@@ -66,15 +66,15 @@ where p.slug = d.slug and p.slug in (select slug from demo_new) and d.status <> 
 
 -- Collections and featured products, to try the home page.
 insert into public.collections (slug, name, description, status, sort_order) values
-  ('entrenamiento-demo', 'Entrenamiento (demo)', 'Para moverte sin pensar en la ropa.', 'published', 1),
-  ('basicos-demo', 'Básicos (demo)', 'Piezas que combinan con todo.', 'published', 2)
+  ('entrenamiento', 'Entrenamiento', 'Para moverte sin pensar en la ropa.', 'published', 1),
+  ('basicos', 'Básicos', 'Piezas que combinan con todo.', 'published', 2)
 on conflict (slug) do nothing;
 
 insert into public.product_collections (product_id, collection_id)
 select p.id, c.id
 from (values
-  ('entrenamiento-demo', 'legging-alto-demo'), ('entrenamiento-demo', 'top-seamless-demo'), ('entrenamiento-demo', 'biker-demo'), ('entrenamiento-demo', 'short-correr-demo'),
-  ('basicos-demo', 'sudadera-capucha-demo'), ('basicos-demo', 'camiseta-dry-demo'), ('basicos-demo', 'top-cruzado-demo')
+  ('entrenamiento', 'legging-alto'), ('entrenamiento', 'top-seamless'), ('entrenamiento', 'biker'), ('entrenamiento', 'short-correr'),
+  ('basicos', 'sudadera-capucha'), ('basicos', 'camiseta-dry'), ('basicos', 'top-cruzado')
 ) as link(collection, product)
 join public.collections c on c.slug = link.collection
 join public.products p on p.slug = link.product
@@ -82,7 +82,7 @@ on conflict do nothing;
 
 -- Only while nothing is featured, so your own choice is kept.
 update public.products set featured = true
-where slug in ('legging-alto-demo', 'top-cruzado-demo', 'biker-demo', 'sudadera-capucha-demo')
+where slug in ('legging-alto', 'top-cruzado', 'biker', 'sudadera-capucha')
   and not exists (select 1 from public.products where featured);
 
 -- Fake WhatsApp interest over the last two weeks.

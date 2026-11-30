@@ -4,7 +4,6 @@ import type { toStoreProduct } from '../../server/utils/catalog'
 type Product = ReturnType<typeof toStoreProduct>
 const props = withDefaults(defineProps<{ product: Product, heading?: 'h2' | 'h3' }>(), { heading: 'h2' })
 
-const isDemo = computed(() => props.product.slug.endsWith('-demo'))
 // Listed products always have an active variant.
 const price = computed(() => formatMoney(Math.min(...props.product.variants.map(variant => variant.price.minor)), props.product.variants[0]?.price.currency ?? 'USD'))
 const sizes = computed(() => [...new Set(props.product.variants
@@ -20,7 +19,6 @@ const sizes = computed(() => [...new Set(props.product.variants
         <span class="grid size-24 place-items-center rounded-full border border-line bg-card/70 font-editorial text-4xl text-action" aria-hidden="true">A</span>
         <span class="text-xs tracking-wide text-muted">Fotografía pendiente</span>
       </div>
-      <span v-if="isDemo" class="absolute top-4 left-4 rounded-full bg-card/90 px-3 py-1 text-[10px] font-semibold tracking-wider">DEMO</span>
     </div>
     <div class="flex items-start justify-between gap-4 pt-4">
       <div class="min-w-0">
@@ -29,7 +27,6 @@ const sizes = computed(() => [...new Set(props.product.variants
       </div>
       <p class="shrink-0 text-sm font-semibold">{{ price }}</p>
     </div>
-    <p v-if="isDemo" class="mt-2 text-xs text-muted">Producto de muestra; no disponible para consulta comercial.</p>
     <NuxtLink class="mt-2 inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline" :to="`/producto/${product.slug}`" :aria-label="`Ver detalles de ${product.name}`">Ver detalles <span class="ml-2" aria-hidden="true">↗</span></NuxtLink>
   </article>
 </template>

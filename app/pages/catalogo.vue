@@ -8,7 +8,6 @@ const sortOrder = ref<SortOrder>(isSortOrder(route.query.orden) ? route.query.or
 const { data: products, error: loadError } = await useFetch('/api/tienda/productos', { default: () => [] })
 type Product = (typeof products.value)[number]
 const hasCatalog = computed(() => products.value.length > 0)
-const isDemo = (product: Product) => product.slug.endsWith('-demo')
 const audience = computed(() => route.query.publico === 'women' || route.query.publico === 'men' ? route.query.publico : '')
 
 useSeoMeta({
@@ -38,7 +37,7 @@ const visibleProducts = computed(() => {
   const collection = typeof route.query.coleccion === 'string' ? route.query.coleccion : ''
   const filtered = products.value.filter((product) => {
     const matchesSearch = !search || `${product.name} ${product.description}`.toLocaleLowerCase('es').includes(search)
-    const matchesCategory = !category || product.categorySlug.replace(/-demo$/, '') === category.replace(/-demo$/, '')
+    const matchesCategory = !category || product.categorySlug === category
     const matchesAudience = !audience.value || product.audience === audience.value || product.audience === 'unisex'
     const matchesVariant = product.variants.some((variant) => {
       if (!variant.active || (onlyAvailable && variant.stock <= 0)) return false
@@ -123,11 +122,6 @@ function updateSort(value: string) {
         <p class="mt-3 max-w-xl text-muted">Encuentra prendas y accesorios para entrenar y para el resto de tu día.</p>
       </div>
       <p v-if="hasCatalog" class="text-sm text-muted" aria-live="polite">{{ visibleProducts.length }} {{ visibleProducts.length === 1 ? 'producto' : 'productos' }}</p>
-    </div>
-
-    <div v-if="products.some(isDemo)" class="mt-8 rounded-control border border-line bg-surface px-4 py-3 text-sm" role="note">
-      <strong class="font-semibold">Vista de demostración.</strong>
-      <span class="text-muted"> Los productos marcados como DEMO y sus precios son ficticios; no representan inventario ni una oferta comercial.</span>
     </div>
 
     <CategoryRail v-if="hasCatalog" class="mt-8" />

@@ -8,7 +8,6 @@ if (loadError.value || !product.value) {
   const missing = !loadError.value || loadError.value.statusCode === 404
   throw createError({ statusCode: missing ? 404 : 503, statusMessage: missing ? 'Producto no encontrado' : 'No disponible', fatal: true })
 }
-const isDemo = computed(() => product.value?.slug.endsWith('-demo'))
 
 const selectedAttributes = ref<Record<string, string>>({})
 
@@ -68,11 +67,6 @@ useSeoMeta({
       <span class="text-ink" aria-current="page">{{ product.name }}</span>
     </nav>
 
-    <div v-if="isDemo" class="mb-6 rounded-2xl border border-line bg-surface px-4 py-3 text-sm" role="note">
-      <strong>Producto de demostración.</strong>
-      <span class="text-muted"> El nombre, precio, variantes y stock son datos ficticios de desarrollo; no están disponibles para consulta comercial.</span>
-    </div>
-
     <div class="grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,.9fr)] md:gap-14">
       <div class="min-w-0">
         <div v-if="product.images.length" class="grid gap-3" :class="{ 'sm:grid-cols-2': product.images.length > 1 }">
@@ -115,7 +109,7 @@ useSeoMeta({
           </fieldset>
         </div>
 
-        <p v-if="selectedVariant && selectedVariant.stock > 0" class="mt-7 text-sm text-success" role="status">{{ isDemo ? 'Variante disponible en esta muestra de desarrollo.' : 'Variante disponible.' }}</p>
+        <p v-if="selectedVariant && selectedVariant.stock > 0" class="mt-7 text-sm text-success" role="status">Variante disponible.</p>
         <p v-else class="mt-7 text-sm text-muted" role="status">La variante seleccionada no está disponible.</p>
 
         <NuxtLink class="mt-8 inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline" to="/catalogo">Volver al catálogo <span class="ml-2" aria-hidden="true">←</span></NuxtLink>

@@ -16,7 +16,7 @@ grant execute on function public.expect_error to anon, authenticated;
 
 -- Constraints (as owner).
 select public.expect_error($q$update public.product_variants set stock = -1$q$, '23514');
-select public.expect_error($q$update public.product_variants set sku = 'DEMO-01-N-M' where sku = 'DEMO-01-N-L'$q$, '23505');
+select public.expect_error($q$update public.product_variants set sku = 'PULL-N-M' where sku = 'PULL-N-L'$q$, '23505');
 select public.expect_error($q$update public.variant_attribute_values x set attribute_value_id = (select id from public.attribute_values where normalized_value = 'm')
   where x.attribute_id = (select id from public.attributes where key = 'size')$q$, '23505');
 select public.expect_error($q$delete from public.categories$q$, '23503');
@@ -41,7 +41,7 @@ do $$ begin assert (select count(*) from public.products) = 0, 'product of a dra
 reset role;
 
 update public.categories set status = 'published';
-update public.product_variants set active = false where sku = 'DEMO-01-N-L';
+update public.product_variants set active = false where sku = 'PULL-N-L';
 insert into public.media_assets (object_key, sha256, profile, content_type, byte_size, width, height)
   values ('staging/a.webp', repeat('a', 64), 'card', 'image/webp', 1, 1, 1);
 insert into public.product_images (product_id, media_asset_id) select p.id, m.id from public.products p, public.media_assets m;

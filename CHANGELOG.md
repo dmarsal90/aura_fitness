@@ -3,6 +3,9 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Datos de prueba sin marcas
+- Se quitan los rótulos y sufijos «demo» de la tienda, el panel y los datos de prueba; las fotos de muestra pasan a ser fotos normales del producto. Los datos siguen siendo inventados: borrarlos antes de publicar.
+
 ## 2026-11-30 — Portada con el catálogo
 - La portada muestra recién llegados, destacados y colecciones desde la base.
 - La fila de categorías muestra las publicadas en el panel.

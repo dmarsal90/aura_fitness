@@ -74,7 +74,7 @@ export function toListItem({ categories, product_variants, product_images, ...pr
   const cheapest = [...active].sort((a, b) => a.price_minor - b.price_minor)[0]
   return {
     ...product,
-    image: main ? mediaUrl(main.object_key) : demoImages(product.slug, product.name)[0]?.url ?? null,
+    image: main ? mediaUrl(main.object_key) : null,
     category: (categories as { name: string } | null)?.name ?? '',
     stock: active.length ? active.reduce((sum, variant) => sum + variant.stock, 0) : null,
     price: cheapest ? { minor: cheapest.price_minor, currency: cheapest.currency } : null,
@@ -119,23 +119,7 @@ export type PublicProductRow = {
   product_collections?: { collections: { slug: string } | null }[]
 }
 
-// shortcut: sample photos for the demo products only, until the media library can upload real ones.
-const DEMO_PHOTOS: Record<string, [file: string, width: number, height: number]> = {
-  'legging-alto-demo': ['leggings-black-seated', 268, 372],
-  'legging-bolsillos-demo': ['set-mauve', 258, 372],
-  'top-cruzado-demo': ['top-lilac-closeup', 258, 372],
-  'top-seamless-demo': ['hero-black', 287, 372],
-  'biker-demo': ['biker-black', 268, 362],
-  'sudadera-capucha-demo': ['hoodie-black', 258, 362],
-  'sudadera-corta-demo': ['hoodie-ivory', 287, 362],
-}
-
 export const mediaUrl = (key: string) => `/images/${key}`
-
-export function demoImages(slug: string, name: string) {
-  const photo = DEMO_PHOTOS[slug]
-  return photo ? [{ id: slug, url: `/images/demo/${photo[0]}.webp`, alt: `${name}: foto de muestra`, width: photo[1], height: photo[2] }] : []
-}
 
 /** The storefront contract: no draft data, no versions, only what a shopper may see. */
 export function toStoreProduct(row: PublicProductRow) {
@@ -153,7 +137,7 @@ export function toStoreProduct(row: PublicProductRow) {
     collectionSlugs: (row.product_collections ?? []).flatMap(link => link.collections ? [link.collections.slug] : []),
     published: true,
     featured: row.featured,
-    images: uploaded.length ? uploaded : demoImages(row.slug, row.name),
+    images: uploaded,
     variants: row.product_variants.filter(variant => variant.active).map(toVariant).map(variant => ({
       id: variant.id,
       sku: variant.sku,

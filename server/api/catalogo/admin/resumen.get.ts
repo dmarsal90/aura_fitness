@@ -22,7 +22,6 @@ export default defineEventHandler(async (event) => {
   const trend = dailyCounts((events.data ?? []).map(item => item.created_at), now, DAYS)
 
   return {
-    demo: (products.data ?? []).some(product => product.slug.endsWith('-demo')),
     published: (products.data ?? []).filter(product => product.status === 'published').length,
     stock: variants.data?.length ? stockSummary(variants.data) : null,
     // No events at all means "not measured yet", which is not the same as zero clicks.
