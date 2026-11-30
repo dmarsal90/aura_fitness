@@ -3,6 +3,9 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Precio al crear el producto
+- El formulario de producto nuevo pide precio, tallas, colores y unidades, y crea las variantes al guardar.
+
 ## 2026-11-30 — Datos de prueba sin marcas
 - Se quitan los rótulos y sufijos «demo» de la tienda, el panel y los datos de prueba; las fotos de muestra pasan a ser fotos normales del producto. Los datos siguen siendo inventados: borrarlos antes de publicar.
 

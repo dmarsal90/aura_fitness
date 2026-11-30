@@ -14,6 +14,24 @@ const error = ref('')
 const notice = ref('')
 const busy = ref(false)
 const missing = ref(false)
+// Only when creating: the variants made right after the first save.
+const initial = reactive({ price: '', sizes: '', colors: '', stock: 0 })
+// Survives the move to the edit page.
+const variantError = useState('variant-error', () => '')
+if (isNew) variantError.value = ''
+
+async function addVariants(productId: string, price: number) {
+  const { slug } = await $fetch(`/api/catalogo/admin/productos/${productId}`)
+  let failed = 0
+  for (const { size, color, sku } of variantCombos(slug, initial.sizes, initial.colors)) {
+    await $fetch(`/api/catalogo/admin/productos/${productId}/variantes`, {
+      method: 'POST',
+      body: { sku, price_minor: price, compare_at_price_minor: null, currency: 'USD', active: true, size, color, swatch: null, initial_stock: initial.stock },
+    }).catch(() => { failed++ })
+  }
+  if (failed) variantError.value = `El producto se creó, pero ${failed} variante(s) no se guardaron. Añádelas abajo.`
+}
+
 const photos = useTemplateRef<{ upload: (productId: string) => Promise<void>, pending: number }>('photos')
 const dirty = computed(() => JSON.stringify(form) !== saved.value || Boolean(photos.value?.pending))
 const selectedCategory = computed(() => categories.value?.find(item => item.id === form.category_id))
@@ -37,10 +55,22 @@ async function save() {
   error.value = ''
   notice.value = ''
   const { updated_at, ...fields } = form
+  const price = isNew && initial.price.trim() ? parsePrice(initial.price) : null
+  if (isNew) {
+    const problem = initial.price.trim() && price === null ? 'Escribe el precio como 29,99.'
+      : !initial.price.trim() && (initial.sizes.trim() || initial.colors.trim() || initial.stock) ? 'Falta el precio.'
+        : variantCombos('', initial.sizes, initial.colors).length > 100 ? 'Son demasiadas combinaciones (máximo 100).' : ''
+    if (problem) {
+      error.value = problem
+      busy.value = false
+      return
+    }
+  }
   try {
     if (isNew) {
       const created = await $fetch('/api/catalogo/admin/productos', { method: 'POST', body: fields })
       await photos.value?.upload(created.id)
+      if (price !== null) await addVariants(created.id, price).catch(() => { variantError.value = 'El producto se creó, pero sus variantes no. Añádelas abajo.' })
       saved.value = JSON.stringify(form)
       leaving = true
       await navigateTo(`/catalogo/panel/productos/${created.id}`)
@@ -96,13 +126,20 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
           </select>
         </label>
       </div>
+      <fieldset v-if="isNew" class="grid gap-3 sm:grid-cols-2">
+        <legend class="mb-2 text-sm font-semibold">Precio y existencias</legend>
+        <label class="grid gap-2 text-sm font-semibold">Precio (US$)<input v-model="initial.price" class="field" inputmode="decimal" placeholder="29,99"></label>
+        <label class="grid gap-2 text-sm font-semibold">Unidades de cada combinación<input v-model.number="initial.stock" class="field" type="number" min="0" max="100000" step="1" required></label>
+        <label class="grid gap-2 text-sm font-semibold">Tallas (separadas por comas)<input v-model="initial.sizes" class="field" maxlength="200" placeholder="S, M, L"></label>
+        <label class="grid gap-2 text-sm font-semibold">Colores (separados por comas)<input v-model="initial.colors" class="field" maxlength="200" placeholder="Negro, Lila"></label>
+      </fieldset>
       <label class="grid gap-2 text-sm font-semibold">Estado
         <select v-model="form.status" class="field">
           <option value="draft">Borrador</option>
           <option v-if="!isNew" value="published">Publicado</option>
           <option value="archived">Archivado</option>
         </select>
-        <span class="font-normal text-muted">{{ isNew ? 'Guarda primero; después añade variantes y podrás publicar.' : 'Para publicar hace falta una variante activa con precio.' }}</span>
+        <span class="font-normal text-muted">{{ isNew ? 'Guarda primero; con un precio puesto podrás publicarlo en la pantalla siguiente.' : 'Para publicar hace falta una variante activa con precio.' }}</span>
         <span v-if="form.status === 'published' && selectedCategory && selectedCategory.status !== 'published'" class="font-normal text-[var(--aura-error)]">Su categoría no está publicada: el producto no se verá en la tienda.</span>
       </label>
       <label class="flex min-h-11 items-center gap-3 text-sm font-semibold">
@@ -114,6 +151,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
       <button class="btn-primary justify-self-start disabled:opacity-60" type="submit" :disabled="busy || (!isNew && !dirty)">{{ busy ? 'Guardando…' : 'Guardar' }}</button>
     </form>
 
+    <p v-if="!isNew && variantError" class="mt-4 text-sm text-[var(--aura-error)]" role="alert">{{ variantError }}</p>
     <VariantManager v-if="!isNew && !missing" :product-id="id" />
   </div>
 </template>
