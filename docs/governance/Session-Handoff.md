@@ -90,3 +90,5 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 - Verificado: lint, typecheck, 17 tests, `pnpm test:db`, build y recorrido en Chrome con `nuxt dev`. Sin probar en Safari/iPhone ni sobre `wrangler dev`.
 
 Menú del panel (2026-11-30): por decisión del propietario se quitan las secciones no construidas y las notificaciones pasan a una campana (solo stock). Colecciones, atributos, apariencia, actividad, configuración y seguridad siguen en `reference/cms/SPEC-CMS.md` sin construir.
+
+Portada (2026-11-30): recién llegados, destacados, colecciones y categorías desde la base; `ProductCard.vue` compartido. Colecciones sin pantalla de administración. Faltan WhatsApp, favoritos, selección, contacto/redes y privacidad.

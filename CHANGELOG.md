@@ -3,6 +3,11 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-11-30 — Portada con el catálogo
+- La portada muestra recién llegados, destacados y colecciones desde la base.
+- La fila de categorías muestra las publicadas en el panel.
+- `pnpm db:demo` añade dos colecciones y marca cuatro destacados.
+
 ## 2026-11-30 — Menú del panel y campana
 - El menú solo muestra las secciones que existen.
 - Campana en la cabecera con las variantes activas agotadas o con stock bajo.

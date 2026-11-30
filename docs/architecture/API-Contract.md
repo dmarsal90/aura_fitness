@@ -41,3 +41,5 @@ Admin con segundo factor: `productos/:id/variantes` (GET, POST), `variantes/:id`
 
 ## CMS: fotos (2026-11-30)
 Admin con segundo factor: `productos/:id/fotos` (GET; POST con el binario `image/webp` o `image/jpeg`, máx. 2 MB y 1280 px; PUT con la galería completa en orden), `fotos/:id` (DELETE). 409 con `reason`: `too-many-photos`, `storage-full`, `changed`.
+
+Público (2026-11-30): `/api/tienda/categorias` y `/api/tienda/colecciones`, solo publicadas; `/catalogo?coleccion=<slug>` filtra.

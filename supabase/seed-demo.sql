@@ -64,6 +64,27 @@ set status = d.status, published_at = case when d.status = 'published' then now(
 from demo_products d
 where p.slug = d.slug and p.slug in (select slug from demo_new) and d.status <> 'draft';
 
+-- Collections and featured products, to try the home page.
+insert into public.collections (slug, name, description, status, sort_order) values
+  ('entrenamiento-demo', 'Entrenamiento (demo)', 'Para moverte sin pensar en la ropa.', 'published', 1),
+  ('basicos-demo', 'Básicos (demo)', 'Piezas que combinan con todo.', 'published', 2)
+on conflict (slug) do nothing;
+
+insert into public.product_collections (product_id, collection_id)
+select p.id, c.id
+from (values
+  ('entrenamiento-demo', 'legging-alto-demo'), ('entrenamiento-demo', 'top-seamless-demo'), ('entrenamiento-demo', 'biker-demo'), ('entrenamiento-demo', 'short-correr-demo'),
+  ('basicos-demo', 'sudadera-capucha-demo'), ('basicos-demo', 'camiseta-dry-demo'), ('basicos-demo', 'top-cruzado-demo')
+) as link(collection, product)
+join public.collections c on c.slug = link.collection
+join public.products p on p.slug = link.product
+on conflict do nothing;
+
+-- Only while nothing is featured, so your own choice is kept.
+update public.products set featured = true
+where slug in ('legging-alto-demo', 'top-cruzado-demo', 'biker-demo', 'sudadera-capucha-demo')
+  and not exists (select 1 from public.products where featured);
+
 -- Fake WhatsApp interest over the last two weeks.
 insert into public.interest_events (idempotency_key, kind, source, created_at)
 select format('demo-interest-event-%s-%s', day, n), 'interest', case when n % 3 = 0 then 'selection' else 'product' end,

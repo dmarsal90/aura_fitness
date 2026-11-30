@@ -109,13 +109,14 @@ export function toVariant({ variant_attribute_values, ...variant }: VariantRow) 
   return { ...variant, attributes }
 }
 
-export const PUBLIC_PRODUCT_COLUMNS = `id, slug, name, description, featured, audience, published_at, categories(slug, name), product_variants(${VARIANT_COLUMNS}), product_images(id, alt_text, sort_order, media_assets(object_key, width, height))`
+export const PUBLIC_PRODUCT_COLUMNS = `id, slug, name, description, featured, audience, published_at, categories(slug, name), product_variants(${VARIANT_COLUMNS}), product_images(id, alt_text, sort_order, media_assets(object_key, width, height)), product_collections(collections(slug))`
 
 export type PublicProductRow = {
   id: string, slug: string, name: string, description: string, featured: boolean, audience: 'women' | 'men' | 'unisex', published_at: string
   categories: { slug: string, name: string } | null
   product_variants: VariantRow[]
   product_images?: { id: string, alt_text: string, sort_order: number, media_assets: { object_key: string, width: number, height: number } | null }[]
+  product_collections?: { collections: { slug: string } | null }[]
 }
 
 // shortcut: sample photos for the demo products only, until the media library can upload real ones.
@@ -149,7 +150,7 @@ export function toStoreProduct(row: PublicProductRow) {
     audience: row.audience,
     categorySlug: row.categories?.slug ?? '',
     categoryName: row.categories?.name ?? '',
-    collectionSlugs: [] as string[],
+    collectionSlugs: (row.product_collections ?? []).flatMap(link => link.collections ? [link.collections.slug] : []),
     published: true,
     featured: row.featured,
     images: uploaded.length ? uploaded : demoImages(row.slug, row.name),
