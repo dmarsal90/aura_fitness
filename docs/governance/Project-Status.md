@@ -1,6 +1,18 @@
 # Estado del proyecto
 
-**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 autorizada — catálogo en curso
+**Versión:** 0.1.4 · **Fecha:** 2026-12-01 · **Estado:** Web pública y CMS en curso, en local
+
+## Estado actual (2026-12-01)
+- Web pública: portada, catálogo, ficha, favoritos, selección, consulta por WhatsApp y registro anónimo de clics, leyendo de la base local.
+- Panel: acceso con segundo factor, dashboard, categorías, productos, variantes, stock, inventario, fotos y campana de stock.
+- Sin construir: colecciones, atributos, subcategorías, biblioteca multimedia, apariencia, actividad, configuración, seguridad y correos.
+- Antes de abrir la tienda: WhatsApp confirmado, recuperación de acceso, almacenamiento de fotos, datos y fotos reales (borrar los inventados), límite de peticiones, SEO, accesibilidad, legal y entorno remoto.
+- Git: PR #5, #6 y #7 abiertos; `feat/cms-muestras-inventario` sin push.
+- Verificado el 2026-12-01 en `feat/cms-muestras-inventario`: `pnpm lint`, `pnpm typecheck`, `pnpm test` (19/19), `pnpm test:db` y `pnpm build` terminan sin errores. No se repitió la revisión en navegador, `preview` ni dispositivo real.
+
+**Próximo paso propuesto (pendiente de aprobación):** fusionar #5–#7; después configuración (WhatsApp) y recuperación de acceso.
+
+Lo que sigue es histórico.
 
 ## Estado al 2026-11-29
 - Objetivo actual: desarrollar paso a paso la web pública local, empezando por la experiencia de catálogo, y conservar los cambios visuales del propietario.
@@ -17,7 +29,7 @@
 - No hay fotos comerciales de producto. La foto de hero existe en `public/hero/model.webp`; autorización de publicación pendiente. No se han activado servicios ni desplegado.
 - Sin porcentaje de avance: no existe fórmula acordada.
 
-## Próximo paso
+## Próximo paso (2026-11-29)
 Continuar el catálogo por partes. Acordar con datos locales los slugs reales de categorías y después conectar el listado únicamente cuando el esquema y las políticas públicas de lectura estén preparados. Mantener cualquier fixture demo fuera de producción y sin indexación. No migrar una base remota ni desplegar.
 
 ## Estado al 2026-11-30

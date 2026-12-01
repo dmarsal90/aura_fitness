@@ -1,6 +1,11 @@
 # Handoff de sesión
 
-**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** TASK-002/003/005/007 en curso
+**Versión:** 0.1.4 · **Fecha:** 2026-12-01 · **Estado:** Web pública y CMS en curso, en local
+
+## Leer primero (2026-12-01)
+- Estado vigente: `Project-Status.md` («Estado actual») y `Task-Tracker.md`. Todo lo anterior a la última sesión es histórico y varias de sus restricciones (por ejemplo, no implementar el CMS) ya no aplican.
+- Rama de trabajo: `feat/cms-muestras-inventario`, sin push. No desplegar, no crear recursos remotos ni mergear sin autorización.
+- Comandos: `pnpm db:start`, `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:db`, `pnpm build`.
 
 ## Fecha y objetivo
 2026-11-29. Revisar los cambios visuales del propietario y continuar el sitio público con la ruta de catálogo.
@@ -95,3 +100,7 @@ Portada (2026-11-30): recién llegados, destacados, colecciones y categorías de
 
 ## Sesión 2026-11-30 — recorrido del cliente
 Quitadas las marcas «demo» (los datos siguen siendo inventados), precio al crear producto, WhatsApp (`pnpm store:whatsapp`, número solo en la base local), registro anónimo de clics (migración `20261130000600`), favoritos y selección. Pendiente: contacto/redes y privacidad, «precio anterior» en tienda, límite de peticiones antes de desplegar, almacenamiento de fotos.
+
+## Sesión 2026-12-01 — actualización documental
+- Actualizados estado, backlog, plan, preguntas abiertas, matriz, README y este handoff. Sin cambios de código.
+- Verificado el 2026-12-01 en `feat/cms-muestras-inventario`: `pnpm lint`, `pnpm typecheck`, `pnpm test` (19/19), `pnpm test:db` y `pnpm build` terminan sin errores. No se repitió la revisión en navegador, `preview` ni dispositivo real.
