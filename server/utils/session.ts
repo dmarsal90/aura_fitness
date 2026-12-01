@@ -30,3 +30,9 @@ export async function adminSession(client: ReturnType<typeof supabaseFor>) {
 export function clientIp(event: H3Event) {
   return getRequestHeader(event, 'cf-connecting-ip') ?? getRequestIP(event) ?? 'unknown'
 }
+
+// shortcut: Cloudflare counts per location and approximately, and `nuxt dev` has no binding; use a Durable Object if abuse gets through.
+export async function withinRate(event: H3Event, scope: string) {
+  const limiter = (event.context.cloudflare?.env as { RATE_LIMITER?: { limit: (options: { key: string }) => Promise<{ success: boolean }> } } | undefined)?.RATE_LIMITER
+  return !limiter || (await limiter.limit({ key: `${scope}:${clientIp(event)}` })).success
+}

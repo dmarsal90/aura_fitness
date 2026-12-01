@@ -7,8 +7,9 @@ const interest = z.strictObject({
   items: z.array(z.strictObject({ variant_id: z.uuid(), quantity: z.number().int().min(1).max(99) })).min(1).max(20),
 })
 
-// shortcut: only the database's overall per-minute limit; add a Cloudflare rate limiting rule before deploying.
 export default defineEventHandler(async (event) => {
+  // Before reading the body; the database keeps its own overall per-minute limit.
+  if (!await withinRate(event, 'interest')) throw createError({ statusCode: 429 })
   const input = await readInput(event, interest)
   const client = storeClient(event)
   if (!client) throw createError({ statusCode: 503 })

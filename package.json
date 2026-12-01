@@ -21,6 +21,7 @@
     "db:stop": "bash scripts/db-stop.sh",
     "admin:create": "node scripts/create-admin.mjs",
     "admin:reset": "node scripts/reset-admin.mjs",
+    "test:hardening": "node tests/local/hardening.mjs",
     "test:access": "node tests/local/admin-reset.mjs && node tests/local/recovery.mjs",
     "store:whatsapp": "node scripts/set-whatsapp.mjs",
     "db:demo": "docker exec -i supabase_db_aura-fitnessportwear psql -q -U postgres -v ON_ERROR_STOP=1 < supabase/seed-demo.sql"

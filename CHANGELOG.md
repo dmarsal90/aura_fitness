@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Límites y cabeceras
+- Límite de 10 peticiones por minuto y cliente (binding de Cloudflare) en acceso, código, recuperación y consultas.
+- CSP con nonce y cabeceras de seguridad en la versión compilada; `pnpm test:hardening` contra `pnpm preview`.
+
 ## 2026-12-01 — Recuperación de acceso
 - «¿Olvidaste tu contraseña?»: enlace por correo de un solo uso; con segundo factor, pide el código.
 - `pnpm admin:reset <correo>`: contraseña nueva, segundo factor borrado y sesiones cerradas.

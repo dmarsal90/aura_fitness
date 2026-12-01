@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
   if (!factor) throw createError({ statusCode: 409 })
 
   const key = `code:${user.id}`
-  if (!takeAttempt(key)) throw createError({ statusCode: 429 })
+  if (!await withinRate(event, 'code') || !takeAttempt(key)) throw createError({ statusCode: 429 })
   const { error } = await client.auth.mfa.challengeAndVerify({ factorId: factor.id, code })
   if (error) throw createError({ statusCode: 401 })
   clearAttempts(key)
