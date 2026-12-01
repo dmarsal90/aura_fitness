@@ -54,6 +54,14 @@ const visibleProducts = computed(() => {
   })
 })
 
+const pagination = computed(() => paginate(visibleProducts.value.length, route.query.pagina))
+const page = computed(() => pagination.value.page)
+const pageCount = computed(() => pagination.value.pageCount)
+const pagedProducts = computed(() => visibleProducts.value.slice(pagination.value.start, pagination.value.end))
+const pageLink = (number: number) => ({ query: { ...route.query, pagina: number > 1 ? String(number) : undefined } })
+const grid = useTemplateRef<HTMLElement>('grid')
+watch(page, () => grid.value?.scrollIntoView({ block: 'start' }))
+
 // Listed products always have an active variant (see matchesVariant).
 function minPrice(product: Product) {
   return Math.min(...product.variants.filter(variant => variant.active).map(variant => variant.price.minor))
@@ -67,7 +75,8 @@ function queryValues(key: string) {
 
 function updateQuery(values: Record<string, string | string[]>) {
   // Empty strings and arrays remove their parameter.
-  const query = Object.fromEntries(Object.entries({ ...route.query, ...values }).filter(([, value]) => value?.length))
+  // Any filter, search or sort starts again from the first page.
+  const query = Object.fromEntries(Object.entries({ ...route.query, pagina: '', ...values }).filter(([, value]) => value?.length))
   return router.replace({ query })
 }
 
@@ -119,7 +128,7 @@ function updateSort(value: string) {
         <h1 id="catalog-title" class="text-[clamp(2.7rem,9vw,5rem)]">Catálogo</h1>
         <p class="mt-3 max-w-xl text-muted">Encuentra prendas y accesorios para entrenar y para el resto de tu día.</p>
       </div>
-      <p v-if="hasCatalog" class="text-sm text-muted" aria-live="polite">{{ visibleProducts.length }} {{ visibleProducts.length === 1 ? 'producto' : 'productos' }}</p>
+      <p v-if="hasCatalog" class="text-sm text-muted" aria-live="polite">{{ visibleProducts.length }} {{ visibleProducts.length === 1 ? 'producto' : 'productos' }}<template v-if="pageCount > 1"> · página {{ page }} de {{ pageCount }}</template></p>
     </div>
 
     <CategoryRail v-if="hasCatalog" class="mt-8" />
@@ -189,9 +198,18 @@ function updateSort(value: string) {
       <p class="mt-2 text-sm text-muted">Las prendas y su información comercial aparecerán aquí cuando estén disponibles.</p>
     </div>
 
-    <div v-else-if="visibleProducts.length" class="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      <ProductCard v-for="product in visibleProducts" :key="product.id" :product="product" />
-    </div>
+    <template v-else-if="visibleProducts.length">
+      <div ref="grid" class="mt-8 grid scroll-mt-4 grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ProductCard v-for="product in pagedProducts" :key="product.id" :product="product" />
+      </div>
+      <nav v-if="pageCount > 1" class="mt-12 flex items-center justify-between gap-4" aria-label="Páginas del catálogo">
+        <NuxtLink v-if="page > 1" class="inline-flex min-h-12 items-center rounded-full border border-control px-6 text-sm font-semibold hover:bg-surface" :to="pageLink(page - 1)" rel="prev">← Anterior</NuxtLink>
+        <span v-else aria-hidden="true" />
+        <span class="text-sm text-muted" aria-current="page">Página {{ page }} de {{ pageCount }}</span>
+        <NuxtLink v-if="page < pageCount" class="inline-flex min-h-12 items-center rounded-full border border-control px-6 text-sm font-semibold hover:bg-surface" :to="pageLink(page + 1)" rel="next">Siguiente →</NuxtLink>
+        <span v-else aria-hidden="true" />
+      </nav>
+    </template>
 
     <div v-else class="mt-8 rounded-[18px] border border-line bg-card p-8 text-center md:rounded-card md:p-12" role="status">
       <p class="font-editorial text-2xl">No hay resultados para esta selección.</p>
