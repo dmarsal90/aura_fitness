@@ -60,3 +60,15 @@
   transition: filter var(--aura-motion-fast) var(--aura-ease);
   &:hover { filter: brightness(1.08); }
 }
+
+@utility field {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--aura-border);
+  border-radius: var(--aura-radius-control);
+  background: var(--aura-bg);
+  color: var(--aura-ink);
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 400;
+}
