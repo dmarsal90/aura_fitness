@@ -3,6 +3,15 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Catálogo paginado
+- El catálogo muestra 10 productos por página, con «Anterior» y «Siguiente»; buscar, filtrar u ordenar vuelve a la primera.
+
+## 2026-12-01 — Calidad
+- Pruebas de extremo a extremo con Playwright, accesibilidad con axe (tienda y panel, claro y oscuro), prueba de stock concurrente, medición de rendimiento y CI en GitHub.
+- Cabecera: copia del emblema de 15 kB en vez de 135 kB (la portada bajó de 2,6 a 2,4 s de LCP); el archivo original no se toca.
+- Texto atenuado un poco más oscuro (4,76:1 sobre arena) y nombre accesible del logotipo igual que el texto visible.
+- Parches de `cross-spawn` y `ws` en herramientas de desarrollo; sin avisos en lo que viaja al Worker.
+
 ## 2026-12-01 — Umbral de stock
 - El aviso de stock bajo se configura por producto o por categoría (vacío: el de la categoría, y si no, 3).
 - El botón de WhatsApp pasa del verde a un dorado que combina con la paleta, en claro y oscuro, y lleva el logo de WhatsApp.

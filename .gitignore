@@ -26,3 +26,7 @@ test-results/
 
 # Samples and uploaded photos while there is no storage yet; never committed.
 public/images/
+
+# Playwright
+test-results/
+playwright-report/
