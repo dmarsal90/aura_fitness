@@ -8,7 +8,7 @@ Tokens aprobados en `reference/aura-web/design/tokens.css`; no duplicar HEX por 
 | Semántico | Claro | Oscuro |
 |---|---|---|
 | bg/card/surface | #F7F1E8 / #FFFFFF / #E1D5C7 | #141312 / #22201E / #302B27 |
-| ink/muted/border | #39221E / #6B5B53 / #D2C4B6 | #F7F1E8 / #C4B7AA / #51463E |
+| ink/muted/border | #39221E / #675750 / #D2C4B6 | #F7F1E8 / #C4B7AA / #51463E |
 | action/on-action/focus | #6B443D / #FFFFFF / #6B443D | #D8BFA7 / #241B16 / #D8BFA7 |
 | WhatsApp (dorado) / texto | #C8993A / #39221E: 5,7:1; al pasar el cursor #B8892B: 4,7:1 | #C9A24B / #241B16: 7,0:1; al pasar el cursor #B58B38: 5,4:1 |
 | control-border (campos) | #8C7B6F | #7A6C62 |
@@ -44,8 +44,8 @@ Un sistema de diseño asistido por la herramienta UI UX Pro Max propuso «Liquid
 | Par | Claro | Oscuro |
 |---|---|---|
 | ink sobre fondo / tarjeta | 13,2 / 14,8 | 16,5 / 14,5 |
-| muted sobre fondo / tarjeta | 5,8 / 6,5 | 9,5 / 8,3 |
-| muted sobre surface | **4,48 (por debajo de AA; no usarlo para texto sobre surface)** | 7,1 |
+| muted sobre fondo / tarjeta | 6,1 / 6,9 | 9,5 / 8,3 |
+| muted sobre surface | 4,76 (el gris se oscureció de #6B5B53, que daba 4,48) | 7,1 |
 | on-action sobre action | 8,3 | 9,6 |
 | error sobre tarjeta | 7,5 | 9,7 |
 | éxito sobre tarjeta | 6,8 | 9,4 |
