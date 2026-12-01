@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Supabase remoto
+- Proyecto creado y migraciones aplicadas; esquema remoto verificado igual que el local.
+- Migración nueva: las funciones de trigger dejan de poder llamarse por la API y una política evalúa `auth.uid()` una vez por consulta.
+
 ## 2026-12-01 — Fotos en R2
 - Las fotos se guardan y se sirven desde R2 (emulado en local), no desde `public/images`; los borradores solo los ve la administradora con sesión.
 - Cada foto lleva una copia de 480 px para las tarjetas y la selección; la foto grande queda para la ficha.

@@ -8,6 +8,9 @@ Autorización expresa, versiones/build Workers verificados, staging tests, proye
 ## Correo de recuperación (pendiente)
 En el proyecto remoto: configurar un SMTP propio, la URL del sitio y la plantilla «Reset password» con `supabase/templates/recovery.html`. Sin esto la recuperación del panel no funciona.
 
+## Supabase remoto (2026-12-01)
+Proyecto `aura-fitnessportwear` en la organización del propietario, plan gratuito, región us-east-1. Se aplicaron las 13 migraciones de `supabase/migrations` con `apply_migration` y se comprobó que el esquema remoto coincide con el local: mismo resumen de columnas, restricciones, funciones, permisos, índices, políticas, triggers y seguridad por fila. Guardado el número de WhatsApp en `store_settings`. Queda pendiente, en el panel de Supabase: crear la cuenta de la administradora, desactivar el registro público, la URL del sitio, el SMTP y la plantilla de «Reset password». La aplicación solo necesita `NUXT_SUPABASE_URL` y la clave pública `NUXT_SUPABASE_KEY`; nunca la `service_role`.
+
 ## Fotos (R2)
 - Crear el bucket indicado en `wrangler.jsonc` (`MEDIA_BUCKET`; hoy `aura-media-local`, cambiar el nombre para producción) y subir las fotos con `pnpm photos:upload --remote`.
 - **No desplegar con `public/images/` presente**: `nuxt build` lo copia al despliegue y esos archivos tendrían prioridad sobre `/images/**` de R2. Sacar de ahí las fotos de muestra antes de compilar.
