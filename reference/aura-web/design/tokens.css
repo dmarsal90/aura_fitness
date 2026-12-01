@@ -10,8 +10,9 @@
   --aura-action: #6B443D;
   --aura-on-action: #FFFFFF;
   --aura-focus: #6B443D;
-  --aura-whatsapp: #11783F;
-  --aura-on-whatsapp: #FFFFFF;
+  --aura-whatsapp: #C8993A;
+  --aura-whatsapp-hover: #B8892B;
+  --aura-on-whatsapp: #39221E;
   --aura-success: #17683D;
   --aura-error: #A12626;
   --aura-radius-card: 24px;
@@ -33,6 +34,9 @@
   --aura-muted: #C4B7AA;
   --aura-border: #51463E;
   --aura-control-border: #7A6C62;
+  --aura-whatsapp: #C9A24B;
+  --aura-whatsapp-hover: #B58B38;
+  --aura-on-whatsapp: #241B16;
   --aura-action: #D8BFA7;
   --aura-on-action: #241B16;
   --aura-focus: #D8BFA7;

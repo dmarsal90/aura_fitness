@@ -17,6 +17,7 @@
   --color-line: var(--aura-border);
   --color-control: var(--aura-control-border);
   --color-whatsapp: var(--aura-whatsapp);
+  --color-whatsapp-hover: var(--aura-whatsapp-hover);
   --color-on-whatsapp: var(--aura-on-whatsapp);
   --color-action: var(--aura-action);
   --color-on-action: var(--aura-on-action);

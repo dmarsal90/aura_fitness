@@ -10,7 +10,7 @@ Tokens aprobados en `reference/aura-web/design/tokens.css`; no duplicar HEX por 
 | bg/card/surface | #F7F1E8 / #FFFFFF / #E1D5C7 | #141312 / #22201E / #302B27 |
 | ink/muted/border | #39221E / #6B5B53 / #D2C4B6 | #F7F1E8 / #C4B7AA / #51463E |
 | action/on-action/focus | #6B443D / #FFFFFF / #6B443D | #D8BFA7 / #241B16 / #D8BFA7 |
-| WhatsApp | #11783F con texto blanco: 5,55:1 | mismo verde |
+| WhatsApp (dorado) / texto | #C8993A / #39221E: 5,7:1; al pasar el cursor #B8892B: 4,7:1 | #C9A24B / #241B16: 7,0:1; al pasar el cursor #B58B38: 5,4:1 |
 | control-border (campos) | #8C7B6F | #7A6C62 |
 | success/error | #17683D / #A12626 | #8AD5A6 / #FFB5B5 |
 
@@ -54,7 +54,7 @@ Un sistema de diseño asistido por la herramienta UI UX Pro Max propuso «Liquid
 
 **Reglas**
 - Los campos, selectores y casillas usan `control-border`; el borde decorativo `border` solo separa secciones.
-- Ningún HEX suelto en componentes: todo sale de `tokens.css` (el verde de WhatsApp es `bg-whatsapp text-on-whatsapp`).
+- Ningún HEX suelto en componentes: todo sale de `tokens.css` (el botón de WhatsApp es `bg-whatsapp text-on-whatsapp`, dorado en ambos temas por decisión del propietario (2026-12-01), no el verde de la marca WhatsApp).
 - Texto funcional de al menos 12 px; contadores e insignias de 11 px; el 9 px es solo del logotipo.
 - Táctiles de al menos 44 px; foco visible de 2 px; movimiento reducido respetado.
 - Iconos Lucide de 20 a 24 px, nunca emojis.

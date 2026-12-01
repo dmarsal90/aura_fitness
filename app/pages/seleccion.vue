@@ -64,7 +64,7 @@ function change(event: Event, variantId: string, stock: number) {
       </ul>
       <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
         <p v-if="available.length" class="text-xl font-semibold" aria-live="polite">Total orientativo: {{ formatMoney(total, currency) }}</p>
-        <a v-if="inquiry" class="inline-flex min-h-13 items-center rounded-full bg-whatsapp px-6 font-semibold text-on-whatsapp hover:brightness-110" :href="inquiry" target="_blank" rel="noopener noreferrer" @click="record">Consultar por WhatsApp</a>
+        <a v-if="inquiry" class="inline-flex gap-2 min-h-13 items-center rounded-full bg-whatsapp px-6 font-semibold text-on-whatsapp transition-colors hover:bg-whatsapp-hover" :href="inquiry" target="_blank" rel="noopener noreferrer" @click="record"><WhatsAppIcon />Consultar por WhatsApp</a>
         <p v-else-if="available.length" class="text-sm text-muted">La consulta por WhatsApp estará disponible pronto.</p>
       </div>
     </template>
