@@ -15,6 +15,9 @@
   --color-ink: var(--aura-ink);
   --color-muted: var(--aura-muted);
   --color-line: var(--aura-border);
+  --color-control: var(--aura-control-border);
+  --color-whatsapp: var(--aura-whatsapp);
+  --color-on-whatsapp: var(--aura-on-whatsapp);
   --color-action: var(--aura-action);
   --color-on-action: var(--aura-on-action);
   --color-focus: var(--aura-focus);
@@ -64,7 +67,7 @@
 @utility field {
   width: 100%;
   min-height: 48px;
-  border: 1px solid var(--aura-border);
+  border: 1px solid var(--aura-control-border);
   border-radius: var(--aura-radius-control);
   background: var(--aura-bg);
   color: var(--aura-ink);

@@ -147,7 +147,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogI
           <label v-if="!soldOut" class="grid w-28 gap-2 text-sm font-semibold">Cantidad
             <input v-model.number="quantity" class="field" type="number" min="1" :max="maximum" step="1" @blur="quantity = amount">
           </label>
-          <a v-if="inquiry" class="inline-flex min-h-13 items-center justify-center rounded-full bg-[#0b6b3a] px-6 font-semibold text-white hover:brightness-110" :href="inquiry" target="_blank" rel="noopener noreferrer" @click="record">{{ soldOut ? 'Consultar reposición' : 'Me interesa' }} · WhatsApp</a>
+          <a v-if="inquiry" class="inline-flex min-h-13 items-center justify-center rounded-full bg-whatsapp px-6 font-semibold text-on-whatsapp hover:brightness-110" :href="inquiry" target="_blank" rel="noopener noreferrer" @click="record">{{ soldOut ? 'Consultar reposición' : 'Me interesa' }} · WhatsApp</a>
           <p v-else class="text-sm text-muted">La consulta por WhatsApp estará disponible pronto.</p>
           <button v-if="!soldOut" class="min-h-13 rounded-full border border-line px-6 font-semibold hover:bg-surface disabled:opacity-60" type="button" :disabled="!ready" @click="add">{{ inSelection ? 'Actualizar en mi selección' : 'Añadir a mi selección' }}</button>
           <p v-if="added" class="text-sm text-success" role="status">{{ added }} <NuxtLink class="underline" to="/seleccion">Ver selección</NuxtLink></p>

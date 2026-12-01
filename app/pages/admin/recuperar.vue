@@ -89,7 +89,7 @@ onMounted(async () => {
         <form v-if="step === 'email'" class="mt-6 grid gap-4" @submit.prevent="request">
           <p class="text-sm text-muted">Escribe tu correo y te enviaremos un enlace para poner una contraseña nueva.</p>
           <label class="grid gap-2 text-sm font-semibold">Correo
-            <input v-model="email" class="min-h-12 rounded-control border border-line bg-bg px-4 text-base font-normal" type="email" name="email" autocomplete="username" maxlength="254" required>
+            <input v-model="email" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="email" name="email" autocomplete="username" maxlength="254" required>
           </label>
           <button class="btn-primary disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Enviando…' : 'Enviar enlace' }}</button>
         </form>
@@ -105,17 +105,17 @@ onMounted(async () => {
         <form v-else-if="step === 'verify'" class="mt-4 grid gap-4" @submit.prevent="verify">
           <p class="text-sm text-muted">Escribe los 6 dígitos de tu app de autenticación. Si ya no la tienes, avisa a quien administra la web.</p>
           <label class="grid gap-2 text-sm font-semibold">Código
-            <input v-model="code" class="min-h-12 w-full min-w-0 rounded-control border border-line bg-bg px-4 text-center text-2xl tracking-[.4em]" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required>
+            <input v-model="code" class="min-h-12 w-full min-w-0 rounded-control border border-control bg-bg px-4 text-center text-2xl tracking-[.4em]" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required>
           </label>
           <button class="btn-primary disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Comprobando…' : 'Verificar' }}</button>
         </form>
 
         <form v-else-if="step === 'password'" class="mt-6 grid gap-4" @submit.prevent="save">
           <label class="grid gap-2 text-sm font-semibold">Contraseña nueva (mínimo 12 caracteres)
-            <input v-model="password" class="min-h-12 rounded-control border border-line bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <input v-model="password" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
           </label>
           <label class="grid gap-2 text-sm font-semibold">Repite la contraseña
-            <input v-model="repeat" class="min-h-12 rounded-control border border-line bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <input v-model="repeat" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
           </label>
           <button class="btn-primary disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Guardando…' : 'Guardar contraseña' }}</button>
         </form>

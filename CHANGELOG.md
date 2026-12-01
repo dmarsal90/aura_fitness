@@ -3,6 +3,14 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Sistema de diseño
+- Contraste medido y documentado; borde de campos más visible (3:1) y verde de WhatsApp desde el token.
+- Etiquetas de navegación de 12 px.
+
+## 2026-12-01 — Contacto y privacidad
+- Pie de página con Instagram, WhatsApp (si hay número en la base) y Privacidad.
+- Página `/privacidad` con texto base, pendiente de revisión.
+
 ## 2026-12-01 — Buscadores y enlaces compartidos
 - `robots.txt`, `sitemap.xml`, URL canónica y datos Open Graph.
 - El sitio sigue sin indexarse hasta definir `NUXT_PUBLIC_SITE_URL`.

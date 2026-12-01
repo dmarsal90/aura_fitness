@@ -10,7 +10,8 @@ Tokens aprobados en `reference/aura-web/design/tokens.css`; no duplicar HEX por 
 | bg/card/surface | #F7F1E8 / #FFFFFF / #E1D5C7 | #141312 / #22201E / #302B27 |
 | ink/muted/border | #39221E / #6B5B53 / #D2C4B6 | #F7F1E8 / #C4B7AA / #51463E |
 | action/on-action/focus | #6B443D / #FFFFFF / #6B443D | #D8BFA7 / #241B16 / #D8BFA7 |
-| WhatsApp | #11783F (token); medir contraste con texto | propuesta requiere medición en dark |
+| WhatsApp | #11783F con texto blanco: 5,55:1 | mismo verde |
+| control-border (campos) | #8C7B6F | #7A6C62 |
 | success/error | #17683D / #A12626 | #8AD5A6 / #FFB5B5 |
 
 Selector claro/oscuro de un clic; sin elección guardada manda la preferencia del dispositivo (decisión del propietario, 2026-11-29; sustituye al selector claro/oscuro/sistema). 60/30/10 orientativo. Estados semánticos fuera de regla decorativa. AA debe medirse.
@@ -34,3 +35,32 @@ Sombras, foco, green contrast y layouts concretos son propuesta a validar en imp
 
 ## Fase 2 — CMS (2026-11-30)
 El panel de administración usa los mismos tokens, tipografías y tema que la tienda. Sus reglas propias están en [CMS-DESIGN.md](CMS-DESIGN.md); la parte pública no cambia.
+
+## Sistema de diseño medido (2026-12-01)
+Un sistema de diseño asistido por la herramienta UI UX Pro Max propuso «Liquid Glass» con oscuro y dorado; se descartó porque contradice la marca aprobada (marfil, espresso y arcilla, Cormorant e Inter). Se conserva la dirección «Editorial Depth» y se documenta y mide lo que ya existe.
+
+**Contraste medido** (WCAG 2.2, texto normal 4,5:1; bordes de controles 3:1):
+
+| Par | Claro | Oscuro |
+|---|---|---|
+| ink sobre fondo / tarjeta | 13,2 / 14,8 | 16,5 / 14,5 |
+| muted sobre fondo / tarjeta | 5,8 / 6,5 | 9,5 / 8,3 |
+| muted sobre surface | **4,48 (por debajo de AA; no usarlo para texto sobre surface)** | 7,1 |
+| on-action sobre action | 8,3 | 9,6 |
+| error sobre tarjeta | 7,5 | 9,7 |
+| éxito sobre tarjeta | 6,8 | 9,4 |
+| borde decorativo sobre fondo | 1,5 (solo divisores) | 2,0 |
+| control-border sobre fondo / tarjeta | 3,6 / 4,1 | 3,7 / 3,2 |
+
+**Reglas**
+- Los campos, selectores y casillas usan `control-border`; el borde decorativo `border` solo separa secciones.
+- Ningún HEX suelto en componentes: todo sale de `tokens.css` (el verde de WhatsApp es `bg-whatsapp text-on-whatsapp`).
+- Texto funcional de al menos 12 px; contadores e insignias de 11 px; el 9 px es solo del logotipo.
+- Táctiles de al menos 44 px; foco visible de 2 px; movimiento reducido respetado.
+- Iconos Lucide de 20 a 24 px, nunca emojis.
+
+**Escalas**: texto 12/14/16/20/24/32/40/48/64; espacio 4/8/12/16/24/32/48/64; radios 12 (controles), 18 a 24 (tarjetas), pill; movimiento 150 y 300 ms con la curva del token.
+
+**Componentes en uso**: cabecera con navegación y accesos guardados, barra inferior móvil, pie con Instagram, WhatsApp y Privacidad, tarjeta de producto con salida de imagen, selector de talla y color, botón de WhatsApp, filtros y orden, pantallas de acceso y recuperación, y las del panel (ver [CMS-DESIGN.md](CMS-DESIGN.md)).
+
+**Pendiente de medir**: aviso de stock bajo y estados de carga sobre `surface`, y la imagen de marca en tema oscuro.
