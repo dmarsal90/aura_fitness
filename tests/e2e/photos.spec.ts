@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { randomBytes } from 'node:crypto'
-import { deflateSync, crc32 } from 'node:zlib'
+import { deflateSync } from 'node:zlib'
 import { localStack } from '../../scripts/local-stack.mjs'
 import { totp } from '../local/totp.mjs'
 
@@ -12,6 +12,16 @@ const password = randomBytes(18).toString('base64url')
 let userId = ''
 let categoryId = ''
 let productId = ''
+
+// CRC-32 as PNG chunks need it (node:zlib only has it from a newer type definition).
+function crc32(bytes: Buffer) {
+  let crc = ~0
+  for (const byte of bytes) {
+    crc ^= byte
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1))
+  }
+  return ~crc >>> 0
+}
 
 // A 2400 × 1800 PNG of random noise: the hardest case for a lossy encoder.
 function noisyPng(width: number, height: number) {
