@@ -6,6 +6,8 @@ export function slugify(text: string): string {
 
 const slug = z.string().trim().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$|^$/)
 const status = z.enum(['draft', 'published', 'archived'])
+/** Empty or missing means "inherit"; the form sends an empty string for it. */
+const threshold = z.preprocess(value => value === '' || value === undefined ? null : value, z.int().min(0).max(100_000).nullable())
 
 export const categoryInput = z.strictObject({
   name: z.string().trim().min(1).max(120),
@@ -13,6 +15,7 @@ export const categoryInput = z.strictObject({
   description: z.string().trim().max(2000),
   status,
   sort_order: z.int().min(0).max(9999),
+  low_stock_threshold: threshold,
 })
 
 export const productInput = z.strictObject({
@@ -22,6 +25,7 @@ export const productInput = z.strictObject({
   category_id: z.uuid(),
   audience: z.enum(['women', 'men', 'unisex']),
   featured: z.boolean(),
+  low_stock_threshold: threshold,
   // The database refuses to publish without a sellable variant.
   status: z.enum(['draft', 'archived', 'published']),
 })
@@ -82,8 +86,8 @@ export function toListItem({ categories, product_variants, product_images, ...pr
 }
 
 // shortcut: hand-written row types; generate them with `supabase gen types` once the schema settles.
-export type CategoryRow = { id: string, name: string, slug: string, description: string, status: string, sort_order: number, updated_at: string, products: { count: number }[] }
-export type ProductDetail = { id: string, name: string, slug: string, description: string, category_id: string, audience: string, featured: boolean, status: string, updated_at: string }
+export type CategoryRow = { id: string, name: string, slug: string, description: string, status: string, sort_order: number, low_stock_threshold: number | null, updated_at: string, products: { count: number }[] }
+export type ProductDetail = { id: string, name: string, slug: string, description: string, category_id: string, audience: string, featured: boolean, low_stock_threshold: number | null, status: string, updated_at: string }
 
 export function saveVariantArgs(productId: string, variantId: string | null, input: z.infer<typeof variantInput>, updatedAt: string | null) {
   return {

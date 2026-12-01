@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
 
   const [products, variants, events] = await Promise.all([
     client.from('products').select('id, name, slug, status, updated_at, categories(name)').order('updated_at', { ascending: false }),
-    client.from('product_variants').select('stock, products!inner(status)').eq('active', true).neq('products.status', 'archived'),
+    client.from('product_variants').select('stock, products!inner(status, low_stock_threshold, categories(low_stock_threshold))').eq('active', true).neq('products.status', 'archived'),
     client.from('interest_events').select('created_at').eq('kind', 'interest').gte('created_at', since).order('created_at', { ascending: false }),
   ])
   for (const result of [products, variants, events]) if (result.error) dbError(result.error)
@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
 
   return {
     published: (products.data ?? []).filter(product => product.status === 'published').length,
-    stock: variants.data?.length ? stockSummary(variants.data) : null,
+    stock: variants.data?.length ? stockSummary(variants.data.map(({ stock, products }) => ({ stock, threshold: thresholdOf(products as unknown as ProductThreshold) }))) : null,
     // No events at all means "not measured yet", which is not the same as zero clicks.
     clicks: events.data?.length ? trend.reduce((sum, day) => sum + day.count, 0) : null,
     trend,

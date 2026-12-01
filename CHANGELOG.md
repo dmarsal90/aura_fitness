@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Umbral de stock
+- El aviso de stock bajo se configura por producto o por categoría (vacío: el de la categoría, y si no, 3).
+- El botón de WhatsApp pasa del verde a un dorado que combina con la paleta, en claro y oscuro, y lleva el logo de WhatsApp.
+
 ## 2026-12-01 — Sistema de diseño
 - Contraste medido y documentado; borde de campos más visible (3:1) y verde de WhatsApp desde el token.
 - Etiquetas de navegación de 12 px.

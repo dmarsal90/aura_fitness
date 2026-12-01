@@ -10,7 +10,7 @@ const indicators = computed(() => {
     { label: 'Productos publicados', value: summary?.published, hint: 'En la base del catálogo' },
     { label: 'Unidades en inventario', value: summary?.stock?.units, hint: 'Variantes activas, sin archivados' },
     { label: 'Clics de WhatsApp', value: summary?.clicks, hint: 'Últimos 14 días' },
-    { label: 'Stock bajo o agotado', value: summary?.stock ? `${summary.stock.low} / ${summary.stock.out}` : null, hint: 'Variantes con 1 a 3 unidades / sin unidades' },
+    { label: 'Stock bajo o agotado', value: summary?.stock ? `${summary.stock.low} / ${summary.stock.out}` : null, hint: 'Variantes en su umbral o por debajo / sin unidades' },
   ]
 })
 const peak = computed(() => Math.max(1, ...(data.value?.trend ?? []).map(day => day.count)))

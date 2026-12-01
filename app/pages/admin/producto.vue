@@ -7,7 +7,7 @@ const id = route.params.id as string
 const isNew = id === 'nuevo'
 
 const { data: categories } = await useFetch('/api/catalogo/admin/categorias')
-const empty = { name: '', slug: '', description: '', category_id: '', audience: '', featured: false, status: 'draft', updated_at: '' }
+const empty = { name: '', slug: '', description: '', category_id: '', audience: '', featured: false, low_stock_threshold: null as number | string | null, status: 'draft', updated_at: '' }
 const form = reactive({ ...empty })
 const saved = ref(JSON.stringify(empty))
 const error = ref('')
@@ -156,6 +156,10 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', warn))
           <input class="size-5 accent-[var(--aura-action)]" type="checkbox" :checked="form.status === 'archived'" @change="setStatus('archived', $event)"> Archivado
         </label>
       </div>
+      <label class="grid gap-2 text-sm font-semibold">Avisar de stock bajo con (unidades)
+        <input v-model.number="form.low_stock_threshold" class="field" type="number" min="0" max="100000" step="1" placeholder="Vacío: el de la categoría, o 3" aria-describedby="threshold-help">
+        <span id="threshold-help" class="text-sm font-normal text-muted">Una combinación se marca como stock bajo cuando le quedan estas unidades o menos.</span>
+      </label>
       <label class="flex min-h-11 items-center gap-3 text-sm font-semibold">
         <input v-model="form.featured" class="size-5 accent-[var(--aura-action)]" type="checkbox"> Destacado
       </label>
