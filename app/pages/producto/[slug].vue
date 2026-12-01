@@ -48,6 +48,7 @@ function selectAttribute(key: string, value: string) {
 
 const { data: settings } = await useFetch('/api/tienda/ajustes')
 const origin = useRequestURL().origin
+const shareOrigin = useRuntimeConfig().public.siteUrl.replace(/\/+$/, '') || origin
 const quantity = ref(1)
 const soldOut = computed(() => Boolean(selectedVariant.value) && selectedVariant.value!.stock <= 0)
 const maximum = computed(() => Math.min(99, Math.max(1, selectedVariant.value?.stock ?? 1)))
@@ -80,11 +81,10 @@ function record() {
   if (selectedVariant.value) recordInterest('product', soldOut.value ? 'restock' : 'interest', [{ variant_id: selectedVariant.value.id, quantity: soldOut.value ? 1 : amount.value }])
 }
 
-useSeoMeta({
-  title: () => `${product.value?.name ?? 'Producto'} — AURA Fitnessportwear`,
-  description: () => product.value?.description ?? 'Detalle del producto AURA.',
-  robots: 'noindex, nofollow',
-})
+const title = () => `${product.value?.name ?? 'Producto'} — AURA Fitnessportwear`
+const description = () => product.value?.description || 'Detalle del producto AURA.'
+const shareImage = () => product.value?.images[0] && `${shareOrigin}${product.value.images[0].url}`
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogImage: shareImage })
 </script>
 
 <template>

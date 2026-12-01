@@ -10,11 +10,9 @@ type Product = (typeof products.value)[number]
 const hasCatalog = computed(() => products.value.length > 0)
 const audience = computed(() => route.query.publico === 'women' || route.query.publico === 'men' ? route.query.publico : '')
 
-useSeoMeta({
-  title: 'Catálogo — AURA Fitnessportwear',
-  description: 'Explora prendas y accesorios de AURA Fitnessportwear.',
-  robots: 'noindex, nofollow',
-})
+const title = 'Catálogo — AURA Fitnessportwear'
+const description = 'Explora prendas y accesorios de AURA Fitnessportwear.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 function isSortOrder(value: unknown): value is SortOrder {
   return value === 'newest' || value === 'price-asc' || value === 'price-desc'

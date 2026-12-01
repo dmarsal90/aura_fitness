@@ -5,7 +5,8 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@pinia/nuxt', 'motion-v/nuxt'],
   css: ['~/assets/css/main.css'],
   // Filled from NUXT_SUPABASE_URL and NUXT_SUPABASE_KEY; server side only.
-  runtimeConfig: { supabaseUrl: '', supabaseKey: '' },
+  // public.siteUrl comes from NUXT_PUBLIC_SITE_URL, set once there is a domain.
+  runtimeConfig: { supabaseUrl: '', supabaseKey: '', public: { siteUrl: '' } },
   routeRules: {
     // The Content-Security-Policy is added per response in server/plugins/csp.ts.
     '/**': {

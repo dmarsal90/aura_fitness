@@ -1,8 +1,7 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'AURA Fitnessportwear — Outfits deportivos',
-  description: 'Outfits deportivos para combinar a tu manera, dentro y fuera del gym.',
-})
+const title = 'AURA Fitnessportwear — Outfits deportivos'
+const description = 'Outfits deportivos para combinar a tu manera, dentro y fuera del gym.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 // Hover zooms with a mouse; touch screens have no hover, so a tap toggles it.
 const zoomed = ref(false)

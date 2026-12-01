@@ -15,6 +15,6 @@ En el proyecto remoto: configurar un SMTP propio, la URL del sitio y la plantill
 4. Cargar derivados con import autorizado, conciliar DB/R2.
 5. Build + smoke checks preview, HTTPS/CSP/SEO/cache; revisión de accesibilidad/performance.
 6. Desplegar con rollback documentado, monitorizar cuotas/errores y comprobar rutas.
-7. Asociar dominio IONOS/Cloudflare preservando MX/TXT, TLS y canonical tras aprobación.
+7. Asociar dominio IONOS/Cloudflare preservando MX/TXT, TLS y canonical tras aprobación. Definir `NUXT_PUBLIC_SITE_URL` con ese dominio: hasta entonces la web no se indexa ni publica sitemap.
 
 Todo comando deploy y contacto DNS requiere autorización expresa separada.
