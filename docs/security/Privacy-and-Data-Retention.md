@@ -10,3 +10,6 @@ Eventos comerciales: propuesta 90 días y agregación/eliminación posterior; te
 
 ## Aviso y terceros
 Aviso provisional explica storage local y apertura de WhatsApp/terceros; necesita revisión legal/local antes de publicar. No afirmar que la tienda ve envío o conversación. No cargar trackers por defecto. Mecanismo de contacto/solicitud de privacidad no está definido. No usar herramientas de salud ni claims.
+
+## Fase 2 — CMS (2026-11-30)
+Datos nuevos: correo y factores de autenticación de administradores, y auditoría con actor. La auditoría no guarda tokens ni contraseñas. Los eventos de interés siguen sin identificar visitantes ni guardar IP. Los plazos de retención siguen pendientes (OQ-010, OQ-020).

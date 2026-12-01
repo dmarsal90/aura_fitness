@@ -31,3 +31,6 @@ Botones principales/secundarios/WhatsApp con alto 44–52px; inputs con label/hi
 Capas independientes superficie, imagen, pie. Radio 20–24px (16–20 móvil), overflow inicial 8–16px, elevación adicional 18–32px, escala 1.04–1.07, 250–350ms. Wrapper visible y espacio reservado; no mover vecinos. Sin clipping accidental padre/scroll horizontal. Stacking local, no ocultar botones/focus. Touch feedback y reposo visible sin hover. `(hover:hover) and (pointer:fine)` para elevación. Focus-visible visible. Reduced motion elimina escala/traslación. Imagen opaca fallback contenido; no fingir transparencia. Mantener color/proporción real.
 
 Sombras, foco, green contrast y layouts concretos son propuesta a validar en implementación contra tokens y AA.
+
+## Fase 2 — CMS (2026-11-30)
+El panel de administración usa los mismos tokens, tipografías y tema que la tienda. Sus reglas propias están en [CMS-DESIGN.md](CMS-DESIGN.md); la parte pública no cambia.

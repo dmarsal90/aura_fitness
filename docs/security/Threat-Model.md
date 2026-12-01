@@ -22,3 +22,15 @@ Disponibilidad/stock/precio/publicación, credenciales DB/R2, medios originales,
 
 ## Residual
 Workers free y proveedores pueden limitar/pausar servicio; caché público sirve objeto ya almacenado; RLS mal configurada es riesgo crítico. Sin análisis de penetración no afirmar ausencia de vulnerabilidades. Ver [checklist](Security-Checklist.md).
+
+## Fase 2 — CMS (2026-11-30)
+| Amenaza | Riesgo | Control verificable |
+|---|---|---|
+| robo de credenciales o sesión admin | control de la tienda | MFA, cookies seguras, rotación y revocación |
+| escalada de rol o BOLA | cambios no autorizados | rol verificado en servidor y RLS; pruebas negativas |
+| CSRF en el panel | acciones forzadas | SameSite y comprobación de origen/token |
+| abuso de service_role | salto de RLS | solo trabajos justificados en servidor |
+| fuga de borradores por caché o preview | publicación prematura | preview autenticado y no-store |
+| doble descuento o carrera de stock | inventario falso | transacción, bloqueo e idempotencia |
+| fórmulas en CSV | ejecución al abrir | escapar celdas que empiecen por =, +, -, @ |
+| envío masivo de correo | coste y spam | outbox, límites y cooldown |

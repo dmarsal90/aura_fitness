@@ -19,3 +19,10 @@
 
 ## Release gate
 Catálogo/medios con derechos, phone/currency/canonical/domain/legal aprobados; límites/costes verificados; el propietario autoriza despliegue expresamente. No equivale a autorización dada en Fase 0.
+
+## Fase 2 — CMS (2026-11-30)
+- Sin sesión AAL2 y rol válido no se lee ni modifica nada privado.
+- Lo publicado desde el panel se ve en la tienda; los borradores no.
+- Un ajuste de stock repetido o concurrente no descuenta dos veces ni deja stock negativo.
+- El dashboard no muestra cifras sin fuente real.
+- La tienda mantiene diseño, rutas y funcionamiento sin login.

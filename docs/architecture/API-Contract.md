@@ -16,3 +16,23 @@ Servidor determina timestamp y precio/stock actual; no confiar en price/client, 
 
 ## wa.me
 Generar en cliente o server una URL allowlisted `https://wa.me/<digits>?text=<encoded>`. Exigir phone internacional autorizado y solo dígitos, tamaño limitado. No redirección abierta. Texto: nombre, SKU, atributos, unidades, precio/moneda y total estimado, canonical URL, disponibilidad en pregunta. Mensaje multi artículo con límite visible, sin truncar silenciosamente.
+
+## Fase 2 — CMS (2026-11-30)
+Endpoints propuestos, sin crear: `/api/admin/*` para catálogo, inventario, medios, contenido, notificaciones y configuración. Todos verifican sesión, AAL2 y rol; entradas validadas con Zod; respuestas `private, no-store`; errores 401/403/404/409/422/429 sin detalles internos; escrituras con versión y, en stock, clave idempotente. DTO privados separados de los públicos.
+
+## CMS: sesión (2026-11-30)
+| Ruta | Requiere | Respuesta |
+|---|---|---|
+| `GET /api/catalogo/session` | nada | `{ stage: anonymous\|enroll\|verify\|ready, email }` |
+| `POST /api/catalogo/login` `{ email, password }` | nada | `{ stage }`; 401 igual para contraseña errónea y cuenta sin rol; 429 |
+| `POST /api/catalogo/mfa/enroll` | admin sin factor | `{ qr, secret }` |
+| `POST /api/catalogo/mfa/verify` `{ code }` | admin con contraseña | `{ stage: ready }`; 401, 429 |
+| `POST /api/catalogo/logout` | nada | `{ stage: anonymous }` |
+
+Las rutas de datos del panel deberán comprobar `adminSession(...).stage === 'ready'` en cada petición.
+
+## CMS: catálogo (2026-11-30)
+Todas exigen admin con segundo factor (401 si no). Bajo `/api/catalogo/admin/`: `categorias` (GET, POST), `categorias/:id` (PATCH, DELETE), `productos` (GET con `q`, `estado`, `publico`, `categoria`, `pagina`; POST), `productos/:id` (GET, PATCH), `resumen` (GET). Los PATCH envían `updated_at`; 409 con `reason`: `duplicate`, `in-use`, `changed`, `needs-variants`. Entrada validada con Zod.
+
+## CMS: variantes, stock y tienda (2026-11-30)
+Admin con segundo factor: `productos/:id/variantes` (GET, POST), `variantes/:id` (PATCH), `variantes/:id/stock` (POST `delta`, `reason`, `note`, `key`; repetir la clave no mueve stock dos veces). Público y anónimo: `/api/tienda/productos` y `/api/tienda/productos/:slug`; solo publicados, el resto responde 404. El listado devuelve como máximo 500, sin paginar.

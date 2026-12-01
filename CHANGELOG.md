@@ -2,6 +2,29 @@
 
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
+
+## 2026-11-30 — Variantes, stock, publicación y tienda
+- Panel: variantes (talla, color, SKU, precio, stock inicial, activa) y ajustes de stock con motivo.
+- Publicar exige una variante activa con precio.
+- `/catalogo` y `/producto/:slug` leen los productos publicados de la base.
+
+## 2026-11-30 — CMS, categorías y productos
+- Panel: categorías (crear, editar, publicar, archivar, eliminar vacías) y productos (lista con búsqueda y filtros, datos generales). Aún sin variantes, fotos ni publicación.
+- Dashboard con cifras de la base; datos ficticios con `pnpm db:demo` (solo local).
+
+## 2026-11-30 — CMS, acceso y panel
+- `/catalogo/login` y `/catalogo/panel`: correo, contraseña y segundo factor obligatorio; sesión en cookies HttpOnly; el catálogo sigue público.
+- Rol `admin`, registro de actividad (alta de TOTP, entradas y salidas) y límite de 5 intentos cada 15 minutos.
+- Panel sin cifras: cada indicador dice «No disponible» hasta tener su fuente.
+
+## 2026-11-30 — Tema sin parpadeo
+- Al recargar o abrir una dirección directa en modo oscuro ya no se muestra primero el claro.
+
+## 2026-11-30 — CMS, fases 0 y 1
+- Documentación, requisitos y ADR del CMS; diseño adaptado a la paleta de la web.
+- Políticas de lectura pública (solo contenido publicado, sin escritura) y pruebas de base de datos con `pnpm test:db`.
+- Supabase local (CLI 3.4.0, PostgreSQL 17) solo en `127.0.0.1`; registro público desactivado y segundo factor TOTP activo.
+- Rol único `admin`, tema claro/oscuro y público por producto (mujer, hombre, unisex).
 ## 2026-11-29 — Revisión responsive
 - Catálogo: el texto del buscador ya no se corta en móvil y «Ordenar por» no se parte ni se sale en tablet.
 - Inicio: modelo más grande y enlaces del hero en una línea entre 768 y 1023 px.

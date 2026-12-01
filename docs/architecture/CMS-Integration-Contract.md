@@ -13,3 +13,6 @@ Supabase Auth, MFA, roles mínimos, autorización por acción, auditoría inmuta
 
 ## No prometer compatibilidad no probada
 Contrato TypeScript/Zod debe versionarse; cambios aditivos preferidos; ruptura requiere migración coordinada y ADR. No se han creado endpoints/admin ni Auth.
+
+## Fase 2 — CMS (2026-11-30)
+Autorizado el CMS por fases. Sustituye «sin aprobar y separado de patrones Shopify/Linear»: el diseño aprobado está en [CMS-DESIGN.md](../CMS-DESIGN.md). Se mantiene: el navegador público no accede a datos de administración y los contratos son compartidos y versionados.

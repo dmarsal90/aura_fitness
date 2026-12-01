@@ -13,3 +13,6 @@ Worker habla con DB mediante adaptador/driver edge compatible (pendiente prueba)
 
 ## Restricción operativa
 No remoto setup, deployments, billing, DNS, proyecto Supabase, auth, R2 bucket ni Resend activados. Configurar únicamente tras permiso expreso y verificación de coste/propietario.
+
+## Fase 2 — CMS (2026-11-30)
+Entornos local, staging y producción separados, con secretos fuera de git. Hasta ahora solo existe local. Fase 2 necesitará Supabase local (Auth) mediante Docker.

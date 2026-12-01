@@ -61,3 +61,22 @@ Los casos individuales se identifican como `TST-<ID requisito>` en Test-Cases y 
 | TASK-023 | Privacy, Cost-Control, CMS contract | approved settings/banner/event/notification modules (F2) | envío no autorizado, privacidad y cobro |
 
 Los archivos son propuestos hasta autorizar implementación. Los tests específicos son todos los `TST-<requirement>` del caso; ver el catálogo completo en Test-Cases.
+
+## Fase 2 — CMS (2026-11-30)
+El CMS está autorizado; esta tabla amplía TASK-020..023.
+
+| ID / fase | Resultado | Pri | Dep. | Requisitos | Criterios | Evidencia / estado |
+|---|---|---|---|---|---|---|
+| TASK-024 F2 | Inventario | P1 | 021 | CMS-010,DB-013,QA-010 | atómico e idempotente | Planned |
+| TASK-025 F2 | Apariencia | P1 | 021,022 | CMS-012,DB-014 | borrador, preview, restaurar | Planned |
+| TASK-026 F2 | Actividad y dashboard | P1 | 015,021 | CMS-006,013 | solo datos reales | Planned |
+| TASK-027 F2 | Cierre y QA | P0 | todas | QA-011,012,SEC-017 | sin bloqueantes | Planned |
+| TASK-028 F2 | Documentación del CMS | P0 | — | CMS-005..015 | trazabilidad y ADR | Review |
+
+Actualización de estado: TASK-003 aplica migraciones y seed en PostgreSQL 15 desechable (falta `supabase db reset`). TASK-004: políticas públicas y pruebas negativas hechas; faltan repositorios server-only y DTO. TASK-020 deja de depender de TASK-019.
+
+TASK-020 (2026-11-30): login con TOTP, rol admin, auditoría y panel base verificados en local. Quedan recuperación de acceso y gestión de administradores.
+
+TASK-021 (2026-11-30): parcial — categorías y datos generales de productos.
+
+TASK-021 (2026-11-30): parcial — añadidos variantes, stock, publicación y tienda conectada a la base local.

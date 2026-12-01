@@ -15,3 +15,6 @@ Suites previstas; ninguna se ejecutó porque todavía no existe aplicación.
 - Rendimiento: build Workers y LCP/CLS/INP medidos bajo ambiente documentado.
 - Data integrity: índices/unicidad/FKs/stock, migración, concurrencia, dedupe media y consistencia R2/DB.
 - CI: lint/typecheck/unit/build; E2E con servicios locales. No tests simulados como evidencia.
+
+## Fase 2 — CMS (2026-11-30)
+Unitarias de validaciones, variantes, dinero, permisos, medios, notificaciones y contenido (Vitest cuando se incorpore); integración PostgreSQL/RLS y concurrencia; E2E Playwright; visual 320/390/768/1440 en ambos temas. Hoy: `pnpm test` (selección de variantes) y `pnpm test:db`.

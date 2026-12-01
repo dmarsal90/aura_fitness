@@ -10,3 +10,6 @@ R2 objetos derivados reproducibles desde originales autorizados/maestros; invent
 
 ## Incidente
 Poner catálogo en modo aviso si DB no responde; no fallback fixture. Mantener errores explícitos, no afirmar stock. Restaurar en entorno validado, conciliar media y datos, ejecutar smoke/integridad y documentar evento. RTO/RPO y responsables pendientes.
+
+## Fase 2 — CMS (2026-11-30)
+Antes de producción: export cifrado y restauración ensayada que incluya usuarios y auditoría; migraciones solo hacia delante, con compensación documentada para deshacer. Recuperación de acceso si un owner pierde el segundo factor: procedimiento pendiente (OQ-019).

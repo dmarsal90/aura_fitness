@@ -178,3 +178,46 @@ Cada caso lleva el mismo ID que su requisito en la matriz. Son planes, no prueba
 | TST-QA-008 | QA-008 | Comprobar el comportamiento y criterio descritos: Solo evidencia real cuenta como test ejecutado | Planned; no ejecutado |
 | TST-IMG-016 | IMG-016 | En CMS futuro validar progreso, cancelación, preview y errores de upload sin exponer endpoint público. | Planned; no ejecutado |
 | TST-FR-016 | FR-016 | Verificar que handle y enlace Instagram coinciden con `aura_fitnessportwear` configurado, sin inventar URLs de otras redes. | Planned; no ejecutado |
+
+## Fase 2 — CMS (2026-11-30)
+| ID | Caso | Resultado esperado |
+|---|---|---|
+| TST-CMS-005 | Rutas /admin privadas con layout propio, sin enlace desde la tienda | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-006 | Dashboard solo con métricas reales; «No disponible» cuando no haya datos | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-007 | Productos con borrador/publicado/archivado, previsualización, duplicado sin SKU ni stock, búsqueda y paginación | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-008 | Matriz de variantes sin duplicados, SKU único, límites y edición masiva con vista previa | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-009 | Categorías jerárquicas sin ciclos, colecciones manuales y atributos reutilizables | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-010 | Inventario por variante con movimientos motivados, umbral, histórico y exportación CSV segura | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-011 | Biblioteca multimedia con progreso, cancelación, reintento y vista previa en ambos temas | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-012 | Editor de apariencia estructurado con borrador, vista previa, publicación y restauración | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-013 | Actividad de interés agregada, sin identificar visitantes ni confundir clic con venta | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-014 | Notificaciones con outbox, deduplicación, límites e historial | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-015 | Configuración de marca, moneda, zona horaria, WhatsApp, redes, umbrales y retención | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-013 | Sin registro público; alta de administradores por procedimiento autorizado | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-014 | MFA TOTP obligatorio y AAL2 verificado en servidor | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-015 | Rol único admin; altas y bajas protegidas; no eliminar al último administrador | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-016 | Sesión en cookies seguras, rotación y protección CSRF | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-017 | Admin con noindex y Cache-Control private/no-store; rate limit y cabeceras | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-018 | Auditoría inmutable y redactada de acciones sensibles | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-SEC-019 | anon y usuarios sin rol solo leen contenido publicado y no escriben | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-IMG-017 | Subida autorizada a staging privado y validación en servidor antes de publicar | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-IMG-018 | Dedupe SHA-256, referencias compartidas y no borrar objetos en uso | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-IMG-019 | Límite interno de 9 GB con reservas concurrentes y alertas | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-API-008 | Cada endpoint de administración verifica identidad y rol | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-API-009 | Control de concurrencia con versión y respuesta 409 | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-API-010 | Publicar invalida caché sin exponer borradores | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-DB-012 | Migraciones de administradores, roles y auditoría | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-DB-013 | Ledger de stock inmutable con actor e idempotencia | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-DB-014 | Revisiones de contenido para borrador y restauración | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-DB-015 | Preferencias y outbox de notificaciones | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-UX-011 | Sidebar 248/72 px y drawer móvil accesible | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-UX-012 | Paleta, tipografías y tema claro/oscuro iguales a la web | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-UX-013 | Estados vacío/carga/error/confirmación y aviso de cambios sin guardar | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-UX-014 | Tablas con paginación, filtros y orden en servidor, sin desbordar en móvil | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-QA-009 | Pruebas negativas de permisos: anónimo, sin rol, AAL1, sesión caducada y escalada | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-QA-010 | Pruebas de concurrencia, rollback e integridad de inventario | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-QA-011 | E2E de login/MFA, CRUD, publicación y subida | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-QA-012 | Revisión visual 320/390/768/1440, contraste, teclado y reduced motion | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-COST-007 | Ningún envío real ni activación de Resend sin autorización | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
+| TST-CMS-016 | Producto sin público o con valor no válido se rechaza; filtrar por mujer u hombre incluye unisex | Parcial: base de datos comprobada |
+| TST-COST-008 | Desarrollo en local, sin proyecto remoto ni recursos facturables | Se cumple de forma observable; pendiente salvo evidencia en la matriz |
