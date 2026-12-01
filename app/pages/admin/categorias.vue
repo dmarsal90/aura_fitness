@@ -7,7 +7,7 @@ type Category = NonNullable<typeof categories.value>[number]
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const editing = ref<string | null>(null)
-const form = reactive({ name: '', slug: '', description: '', status: 'draft', sort_order: 0, updated_at: '' })
+const form = reactive({ name: '', slug: '', description: '', status: 'draft', sort_order: 0, low_stock_threshold: null as number | string | null, updated_at: '' })
 let opened = ''
 const error = ref('')
 const listError = ref('')
@@ -16,7 +16,7 @@ const busy = ref(false)
 
 function open(category?: Category) {
   editing.value = category?.id ?? null
-  Object.assign(form, { name: category?.name ?? '', slug: category?.slug ?? '', description: category?.description ?? '', status: category?.status ?? 'draft', sort_order: category?.sort_order ?? 0, updated_at: category?.updated_at ?? '' })
+  Object.assign(form, { name: category?.name ?? '', slug: category?.slug ?? '', description: category?.description ?? '', status: category?.status ?? 'draft', sort_order: category?.sort_order ?? 0, low_stock_threshold: category?.low_stock_threshold ?? null, updated_at: category?.updated_at ?? '' })
   opened = JSON.stringify(form)
   error.value = ''
   dialog.value?.showModal()
@@ -104,6 +104,10 @@ async function remove(id: string) {
           </label>
           <label class="grid gap-2 text-sm font-semibold">Orden
             <input v-model.number="form.sort_order" class="field" type="number" min="0" max="9999" required>
+          </label>
+          <label class="grid gap-2 text-sm font-semibold sm:col-span-2">Avisar de stock bajo con (unidades)
+            <input v-model.number="form.low_stock_threshold" class="field" type="number" min="0" max="100000" step="1" placeholder="Vacío: 3" aria-describedby="category-threshold-help">
+            <span id="category-threshold-help" class="text-sm font-normal text-muted">Vale para sus productos que no tengan uno propio.</span>
           </label>
         </div>
         <p v-if="error" class="text-sm text-[var(--aura-error)]" role="alert">{{ error }}</p>

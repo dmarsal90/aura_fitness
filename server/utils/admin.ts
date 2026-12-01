@@ -23,7 +23,7 @@ export function routeId(event: H3Event) {
 
 /** Database messages stay in the log; the browser gets a reason it can explain. */
 export function dbError(error: { code?: string, message: string }): never {
-  const conflicts: Record<string, string> = { AU001: 'needs-variants', AU002: 'insufficient-stock', AU003: 'last-variant', AU004: 'changed' }
+  const conflicts: Record<string, string> = { AU001: 'needs-variants', AU002: 'insufficient-stock', AU003: 'last-variant', AU004: 'changed', AU005: 'too-many-photos', AU006: 'storage-full' }
   const conflict = conflicts[error.code ?? '']
   if (conflict) throw createError({ statusCode: 409, data: { reason: conflict } })
   if (error.code === 'P0002') throw createError({ statusCode: 404 })

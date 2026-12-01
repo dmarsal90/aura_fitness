@@ -35,7 +35,8 @@ async function signOut() {
         </button>
         <NuxtLink class="inline-flex min-h-11 items-center text-sm font-semibold" to="/catalogo">Ver catálogo</NuxtLink>
         <span class="ml-auto hidden truncate text-sm text-muted sm:block">{{ email }}</span>
-        <ThemeToggle class="max-sm:ml-auto" />
+        <AdminBell class="max-sm:ml-auto" />
+        <ThemeToggle />
         <button class="min-h-11 rounded-full border border-line px-4 text-sm font-semibold hover:bg-surface" type="button" @click="signOut">Salir</button>
       </header>
       <p v-if="failed" class="px-4 pt-4 text-sm text-[var(--aura-error)] md:px-8" role="alert">No pudimos cerrar la sesión. Vuelve a intentarlo.</p>

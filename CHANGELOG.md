@@ -3,6 +3,74 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Catálogo paginado
+- El catálogo muestra 10 productos por página, con «Anterior» y «Siguiente»; buscar, filtrar u ordenar vuelve a la primera.
+
+## 2026-12-01 — Calidad
+- Pruebas de extremo a extremo con Playwright, accesibilidad con axe (tienda y panel, claro y oscuro), prueba de stock concurrente, medición de rendimiento y CI en GitHub.
+- Cabecera: copia del emblema de 15 kB en vez de 135 kB (la portada bajó de 2,6 a 2,4 s de LCP); el archivo original no se toca.
+- Texto atenuado un poco más oscuro (4,76:1 sobre arena) y nombre accesible del logotipo igual que el texto visible.
+- Parches de `cross-spawn` y `ws` en herramientas de desarrollo; sin avisos en lo que viaja al Worker.
+
+## 2026-12-01 — Umbral de stock
+- El aviso de stock bajo se configura por producto o por categoría (vacío: el de la categoría, y si no, 3).
+- El botón de WhatsApp pasa del verde a un dorado que combina con la paleta, en claro y oscuro, y lleva el logo de WhatsApp.
+
+## 2026-12-01 — Sistema de diseño
+- Contraste medido y documentado; borde de campos más visible (3:1) y verde de WhatsApp desde el token.
+- Etiquetas de navegación de 12 px.
+
+## 2026-12-01 — Contacto y privacidad
+- Pie de página con Instagram, WhatsApp (si hay número en la base) y Privacidad.
+- Página `/privacidad` con texto base, pendiente de revisión.
+
+## 2026-12-01 — Buscadores y enlaces compartidos
+- `robots.txt`, `sitemap.xml`, URL canónica y datos Open Graph.
+- El sitio sigue sin indexarse hasta definir `NUXT_PUBLIC_SITE_URL`.
+
+## 2026-12-01 — Límites y cabeceras
+- Límite de 10 peticiones por minuto y cliente (binding de Cloudflare) en acceso, código, recuperación y consultas.
+- CSP con nonce y cabeceras de seguridad en la versión compilada; `pnpm test:hardening` contra `pnpm preview`.
+
+## 2026-12-01 — Recuperación de acceso
+- «¿Olvidaste tu contraseña?»: enlace por correo de un solo uso; con segundo factor, pide el código.
+- `pnpm admin:reset <correo>`: contraseña nueva, segundo factor borrado y sesiones cerradas.
+
+## 2026-11-30 — Publicar con un check
+- «Publicado» es una casilla, también al crear: un solo Guardar crea y publica.
+
+## 2026-11-30 — Favoritos y selección
+- `/favoritos` y `/seleccion`, guardados solo en el navegador; la selección consulta varias prendas en un mensaje y vuelve a leer precio y stock.
+- Barra inferior en móvil.
+
+## 2026-11-30 — Consulta por WhatsApp
+- La ficha tiene «Me interesa · WhatsApp» (o «Consultar reposición») con cantidad y mensaje preparado; el clic se registra de forma anónima.
+- `pnpm store:whatsapp <número>` guarda el número en la base local.
+
+## 2026-11-30 — Precio al crear el producto
+- El formulario de producto nuevo pide precio, tallas, colores y unidades, y crea las variantes al guardar.
+
+## 2026-11-30 — Datos de prueba sin marcas
+- Se quitan los rótulos y sufijos «demo» de la tienda, el panel y los datos de prueba; las fotos de muestra pasan a ser fotos normales del producto. Los datos siguen siendo inventados: borrarlos antes de publicar.
+
+## 2026-11-30 — Portada con el catálogo
+- La portada muestra recién llegados, destacados y colecciones desde la base.
+- La fila de categorías muestra las publicadas en el panel.
+- `pnpm db:demo` añade dos colecciones y marca cuatro destacados.
+
+## 2026-11-30 — Menú del panel y campana
+- El menú solo muestra las secciones que existen.
+- Campana en la cabecera con las variantes activas agotadas o con stock bajo.
+
+## 2026-11-30 — Fotos de producto
+- Las fotos se añaden en la propia ficha, también al crear el producto: principal, descripción y quitar; máximo 10.
+- El navegador las reduce a 1280 px (WebP, o JPEG si no puede) y el servidor las valida; se guardan en `public/images/products/` (fuera del repositorio) hasta decidir el almacenamiento.
+- La lista de productos del panel muestra la miniatura. «Multimedia» sale del menú.
+
+## 2026-11-30 — Inventario y fotos de muestra
+- Panel: `/catalogo/panel/inventario` con stock por variante, filtros, ajuste con motivo y últimos 50 movimientos.
+- Los productos demo de mujer y unisex muestran fotos de muestra si existen en `public/images/demo/` (local, fuera del repositorio).
+
 ## 2026-11-30 — Variantes, stock, publicación y tienda
 - Panel: variantes (talla, color, SKU, precio, stock inicial, activa) y ajustes de stock con motivo.
 - Publicar exige una variante activa con precio.

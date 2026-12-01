@@ -16,7 +16,7 @@ grant execute on function public.expect_error to anon, authenticated;
 
 -- Constraints (as owner).
 select public.expect_error($q$update public.product_variants set stock = -1$q$, '23514');
-select public.expect_error($q$update public.product_variants set sku = 'DEMO-01-N-M' where sku = 'DEMO-01-N-L'$q$, '23505');
+select public.expect_error($q$update public.product_variants set sku = 'PULL-N-M' where sku = 'PULL-N-L'$q$, '23505');
 select public.expect_error($q$update public.variant_attribute_values x set attribute_value_id = (select id from public.attribute_values where normalized_value = 'm')
   where x.attribute_id = (select id from public.attributes where key = 'size')$q$, '23505');
 select public.expect_error($q$delete from public.categories$q$, '23503');
@@ -41,7 +41,7 @@ do $$ begin assert (select count(*) from public.products) = 0, 'product of a dra
 reset role;
 
 update public.categories set status = 'published';
-update public.product_variants set active = false where sku = 'DEMO-01-N-L';
+update public.product_variants set active = false where sku = 'PULL-N-L';
 insert into public.media_assets (object_key, sha256, profile, content_type, byte_size, width, height)
   values ('staging/a.webp', repeat('a', 64), 'card', 'image/webp', 1, 1, 1);
 insert into public.product_images (product_id, media_asset_id) select p.id, m.id from public.products p, public.media_assets m;
@@ -154,6 +154,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000b","aal":"aal2"}';
 select public.expect_error($q$select public.save_variant('00000000-0000-0000-0000-0000000000f1', null, 'X', 100, null, 'USD', true, 'M', '', null, 1, null)$q$, '42501');
 select public.expect_error($q$select public.adjust_stock(gen_random_uuid(), 1, 'restock', null, 'k')$q$, '42501');
+select public.expect_error('select public.remove_product_image(gen_random_uuid())', '42501');
 
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000a","aal":"aal2"}';
 select public.expect_error($q$update public.products set status = 'published' where slug = 'prueba-stock'$q$, 'AU001');
@@ -177,10 +178,35 @@ begin
 end $$;
 select public.expect_error('delete from public.stock_movements', '42501');
 
+do $$
+declare
+  v_product uuid := (select id from public.products where slug = 'prueba-stock');
+  a uuid; b uuid;
+begin
+  a := public.add_product_image(v_product, 'products/a.webp', repeat('a', 64), 'image/webp', 100, 10, 10);
+  b := public.add_product_image(v_product, 'products/b.webp', repeat('b', 64), 'image/webp', 100, 10, 10);
+  assert public.add_product_image(v_product, 'products/a.webp', repeat('a', 64), 'image/webp', 100, 10, 10) = a, 'same photo added twice';
+  perform public.arrange_product_images(v_product, jsonb_build_array(jsonb_build_object('id', b, 'alt', 'Frente'), jsonb_build_object('id', a)));
+  assert (select array_agg(id order by sort_order) from public.product_images where product_id = v_product) = array[b, a], 'order not saved';
+  perform public.expect_error(format($q$select public.arrange_product_images(%L, jsonb_build_array(jsonb_build_object('id', %L)))$q$, v_product, a), 'AU004');
+  assert public.remove_product_image(a) = 'products/a.webp', 'orphan key not returned';
+end $$;
+select public.expect_error('delete from public.product_images', '42501');
+
 set local role anon;
 do $$ begin
   assert (select count(*) from public.product_variants where sku = 'PRUEBA-M') = 1, 'published variant hidden from the public';
+  assert (select count(*) from public.product_images i join public.products p on p.id = i.product_id where p.slug = 'prueba-stock') = 1, 'published photo hidden from the public';
 end $$;
 select public.expect_error($q$select public.adjust_stock(gen_random_uuid(), 1, 'restock', null, 'k')$q$, '42501');
+
+do $$
+declare v uuid := (select id from public.product_variants where sku = 'PRUEBA-M');
+begin
+  perform public.record_interest('clave-de-prueba-0001', 'interest', 'product', jsonb_build_array(jsonb_build_object('variant_id', v, 'quantity', 2)));
+  perform public.record_interest('clave-de-prueba-0001', 'interest', 'product', jsonb_build_array(jsonb_build_object('variant_id', v, 'quantity', 2)));
+  perform public.expect_error(format($q$select public.record_interest('clave-de-prueba-0002', 'interest', 'product', jsonb_build_array(jsonb_build_object('variant_id', %L, 'quantity', 1), jsonb_build_object('variant_id', gen_random_uuid(), 'quantity', 1)))$q$, v), '23514');
+end $$;
+select public.expect_error('insert into public.interest_events (idempotency_key, kind, source) values (''clave-directa-00001'', ''interest'', ''product'')', '42501');
 
 rollback;

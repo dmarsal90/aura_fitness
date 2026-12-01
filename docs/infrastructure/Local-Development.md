@@ -32,4 +32,17 @@ Con Docker instalado por snap, AppArmor puede impedir `docker stop`/`rm`; el scr
 2. `pnpm admin:create [correo]`: crea la cuenta, muestra la contraseña una sola vez y completa `.env`.
 3. `pnpm dev` y abrir `http://127.0.0.1:3000/catalogo/login`; la primera vez hay que registrar el código QR en una app de autenticación.
 
+Contraseña olvidada: «¿Olvidaste tu contraseña?» en el acceso envía un enlace (en local llega a `http://127.0.0.1:54324`); si hay segundo factor, pide su código antes de cambiarla. Tras cambiar `supabase/config.toml` o la plantilla, reiniciar con `pnpm db:stop && pnpm db:start`. `pnpm test:access` necesita además `pnpm dev --host 127.0.0.1`.
+
+Si se pierde la app de autenticación: `pnpm admin:reset <correo>` pone una contraseña nueva, borra el segundo factor, cierra las sesiones abiertas y lo anota en `audit_log`. Solo para cuentas administradoras y, por ahora, solo en local. `pnpm test:access` lo comprueba.
+
 `pnpm db:demo` carga categorías, productos, variantes y clics inventados (`supabase/seed-demo.sql`) en la base local. Se puede repetir; no borra ni cambia lo que ya existe. No ejecutarlo contra un proyecto remoto.
+
+## Pruebas de calidad
+- `pnpm test:e2e`: recorrido de la tienda en Chrome (consulta por WhatsApp, favoritos, privacidad, 404, acceso al panel y sin scroll horizontal a 360 px). Usa el servidor de desarrollo en `127.0.0.1:3000` y la base local.
+- `tests/e2e/a11y.spec.ts` y `admin.spec.ts` (dentro de `pnpm test:e2e`): axe con WCAG 2.2 AA en las páginas públicas, el acceso y el panel, en tema claro y oscuro. Axe no detecta todo: sigue haciendo falta revisión manual con lector de pantalla.
+- `pnpm test:perf`: LCP y CLS en un móvil emulado (CPU ×4, red lenta) sobre el build con `pnpm preview`, mediana de tres pasadas. Objetivo LCP ≤ 2,5 s y CLS ≤ 0,1; en la última medición la portada dio 2,4 s, el catálogo 0,5 s y la ficha 1,4 s.
+- `pnpm test:stock`: 20 ventas a la vez contra 10 unidades (deben pasar exactamente 10) y una clave repetida (se aplica una vez). Crea y borra sus propios datos.
+- `pnpm test:hardening`: cabeceras, CSP y límite de peticiones; necesita `pnpm preview` en marcha.
+- CI (`.github/workflows/ci.yml`): lint, typecheck, pruebas unitarias, build y `pnpm audit --prod`. Las pruebas con base de datos y navegador solo corren en local.
+- Avisos de `pnpm audit` que quedan: dos de `minimatch` dentro de `nitropack` (herramienta de build, no viaja al Worker); se quitarán al actualizar Nuxt.

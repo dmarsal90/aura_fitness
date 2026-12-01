@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   if (!email || !password || email.length > 254 || password.length > 200) throw createError({ statusCode: 400 })
 
   const key = `login:${clientIp(event)}:${email}`
-  if (!takeAttempt(key)) throw createError({ statusCode: 429 })
+  if (!await withinRate(event, 'login') || !takeAttempt(key)) throw createError({ statusCode: 429 })
 
   const client = supabaseFor(event)
   const { error } = await client.auth.signInWithPassword({ email, password })

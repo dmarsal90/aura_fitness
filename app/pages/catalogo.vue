@@ -8,14 +8,11 @@ const sortOrder = ref<SortOrder>(isSortOrder(route.query.orden) ? route.query.or
 const { data: products, error: loadError } = await useFetch('/api/tienda/productos', { default: () => [] })
 type Product = (typeof products.value)[number]
 const hasCatalog = computed(() => products.value.length > 0)
-const isDemo = (product: Product) => product.slug.endsWith('-demo')
 const audience = computed(() => route.query.publico === 'women' || route.query.publico === 'men' ? route.query.publico : '')
 
-useSeoMeta({
-  title: 'Catálogo — AURA Fitnessportwear',
-  description: 'Explora prendas y accesorios de AURA Fitnessportwear.',
-  robots: 'noindex, nofollow',
-})
+const title = 'Catálogo — AURA Fitnessportwear'
+const description = 'Explora prendas y accesorios de AURA Fitnessportwear.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 function isSortOrder(value: unknown): value is SortOrder {
   return value === 'newest' || value === 'price-asc' || value === 'price-desc'
@@ -35,9 +32,10 @@ const visibleProducts = computed(() => {
   const sizes = queryValues('talla').map(value => value.toLocaleLowerCase('es'))
   const colors = queryValues('color').map(value => value.toLocaleLowerCase('es'))
   const onlyAvailable = route.query.disponible === '1'
+  const collection = typeof route.query.coleccion === 'string' ? route.query.coleccion : ''
   const filtered = products.value.filter((product) => {
     const matchesSearch = !search || `${product.name} ${product.description}`.toLocaleLowerCase('es').includes(search)
-    const matchesCategory = !category || product.categorySlug.replace(/-demo$/, '') === category.replace(/-demo$/, '')
+    const matchesCategory = !category || product.categorySlug === category
     const matchesAudience = !audience.value || product.audience === audience.value || product.audience === 'unisex'
     const matchesVariant = product.variants.some((variant) => {
       if (!variant.active || (onlyAvailable && variant.stock <= 0)) return false
@@ -45,7 +43,7 @@ const visibleProducts = computed(() => {
       const matchesColor = !colors.length || colors.some(color => variant.attributes.some(attribute => attribute.key === 'color' && attribute.value.toLocaleLowerCase('es') === color))
       return matchesSize && matchesColor
     })
-    return matchesSearch && matchesCategory && matchesAudience && matchesVariant
+    return matchesSearch && matchesCategory && matchesAudience && matchesVariant && (!collection || product.collectionSlugs.includes(collection))
   })
 
   return [...filtered].sort((a, b) => {
@@ -55,6 +53,14 @@ const visibleProducts = computed(() => {
     return 0
   })
 })
+
+const pagination = computed(() => paginate(visibleProducts.value.length, route.query.pagina))
+const page = computed(() => pagination.value.page)
+const pageCount = computed(() => pagination.value.pageCount)
+const pagedProducts = computed(() => visibleProducts.value.slice(pagination.value.start, pagination.value.end))
+const pageLink = (number: number) => ({ query: { ...route.query, pagina: number > 1 ? String(number) : undefined } })
+const grid = useTemplateRef<HTMLElement>('grid')
+watch(page, () => grid.value?.scrollIntoView({ block: 'start' }))
 
 // Listed products always have an active variant (see matchesVariant).
 function minPrice(product: Product) {
@@ -69,7 +75,8 @@ function queryValues(key: string) {
 
 function updateQuery(values: Record<string, string | string[]>) {
   // Empty strings and arrays remove their parameter.
-  const query = Object.fromEntries(Object.entries({ ...route.query, ...values }).filter(([, value]) => value?.length))
+  // Any filter, search or sort starts again from the first page.
+  const query = Object.fromEntries(Object.entries({ ...route.query, pagina: '', ...values }).filter(([, value]) => value?.length))
   return router.replace({ query })
 }
 
@@ -93,7 +100,7 @@ function updateAvailability(event: Event) {
 }
 
 function clearFilters() {
-  return updateQuery({ categoria: '', publico: '', talla: [], color: [], disponible: '' })
+  return updateQuery({ categoria: '', coleccion: '', publico: '', talla: [], color: [], disponible: '' })
 }
 
 function submitSearch() {
@@ -111,16 +118,6 @@ function updateSort(value: string) {
   sortOrder.value = value
   return updateQuery({ orden: value === 'newest' ? '' : value })
 }
-
-function formatPrice(minor: number, currency: string) {
-  return new Intl.NumberFormat('es', { style: 'currency', currency }).format(minor / 100)
-}
-
-function availableSizes(product: Product) {
-  return [...new Set(product.variants
-    .filter(variant => variant.active && variant.stock > 0)
-    .flatMap(variant => variant.attributes.filter(attribute => attribute.key === 'size').map(attribute => attribute.value)))]
-}
 </script>
 
 <template>
@@ -131,12 +128,7 @@ function availableSizes(product: Product) {
         <h1 id="catalog-title" class="text-[clamp(2.7rem,9vw,5rem)]">Catálogo</h1>
         <p class="mt-3 max-w-xl text-muted">Encuentra prendas y accesorios para entrenar y para el resto de tu día.</p>
       </div>
-      <p v-if="hasCatalog" class="text-sm text-muted" aria-live="polite">{{ visibleProducts.length }} {{ visibleProducts.length === 1 ? 'producto' : 'productos' }}</p>
-    </div>
-
-    <div v-if="products.some(isDemo)" class="mt-8 rounded-control border border-line bg-surface px-4 py-3 text-sm" role="note">
-      <strong class="font-semibold">Vista de demostración.</strong>
-      <span class="text-muted"> Los productos marcados como DEMO y sus precios son ficticios; no representan inventario ni una oferta comercial.</span>
+      <p v-if="hasCatalog" class="text-sm text-muted" aria-live="polite">{{ visibleProducts.length }} {{ visibleProducts.length === 1 ? 'producto' : 'productos' }}<template v-if="pageCount > 1"> · página {{ page }} de {{ pageCount }}</template></p>
     </div>
 
     <CategoryRail v-if="hasCatalog" class="mt-8" />
@@ -191,7 +183,7 @@ function availableSizes(product: Product) {
             <input class="size-5 accent-action" type="checkbox" :checked="onlyAvailable" @change="updateAvailability">
             <span>Solo disponibles</span>
           </label>
-          <button v-if="activeFilterCount || route.query.categoria || audience" class="min-h-11 font-semibold text-action underline-offset-4 hover:underline" type="button" @click="clearFilters">Limpiar filtros</button>
+          <button v-if="activeFilterCount || route.query.categoria || route.query.coleccion || audience" class="min-h-11 font-semibold text-action underline-offset-4 hover:underline" type="button" @click="clearFilters">Limpiar filtros</button>
         </div>
       </div>
     </details>
@@ -206,27 +198,18 @@ function availableSizes(product: Product) {
       <p class="mt-2 text-sm text-muted">Las prendas y su información comercial aparecerán aquí cuando estén disponibles.</p>
     </div>
 
-    <div v-else-if="visibleProducts.length" class="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      <article v-for="product in visibleProducts" :key="product.id" class="min-w-0">
-        <div class="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[18px] bg-surface md:rounded-card">
-          <img v-if="product.images[0]?.url" class="size-full object-cover" :src="product.images[0].url" :alt="product.images[0].alt || product.name" loading="lazy">
-          <div v-else class="grid size-full place-content-center justify-items-center gap-3 p-6 text-center" role="img" aria-label="Fotografía de producto pendiente">
-            <span class="grid size-24 place-items-center rounded-full border border-line bg-card/70 font-editorial text-4xl text-action" aria-hidden="true">A</span>
-            <span class="text-xs tracking-wide text-muted">Fotografía pendiente</span>
-          </div>
-          <span v-if="isDemo(product)" class="absolute top-4 left-4 rounded-full bg-card/90 px-3 py-1 text-[10px] font-semibold tracking-wider">DEMO</span>
-        </div>
-        <div class="flex items-start justify-between gap-4 pt-4">
-          <div>
-            <h2 class="font-semibold"><NuxtLink class="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus" :to="`/producto/${product.slug}`">{{ product.name }}</NuxtLink></h2>
-            <p class="mt-1 text-sm text-muted">{{ availableSizes(product).length ? `Tallas ${availableSizes(product).join(', ')}` : 'Sin tallas disponibles' }}</p>
-          </div>
-          <p class="shrink-0 text-sm font-semibold">{{ formatPrice(minPrice(product), product.variants[0]?.price.currency ?? 'USD') }}</p>
-        </div>
-        <p v-if="isDemo(product)" class="mt-2 text-xs text-muted">Producto de muestra; no disponible para consulta comercial.</p>
-        <NuxtLink class="mt-2 inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline" :to="`/producto/${product.slug}`">Ver detalles <span class="ml-2" aria-hidden="true">↗</span></NuxtLink>
-      </article>
-    </div>
+    <template v-else-if="visibleProducts.length">
+      <div ref="grid" class="mt-8 grid scroll-mt-4 grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ProductCard v-for="product in pagedProducts" :key="product.id" :product="product" />
+      </div>
+      <nav v-if="pageCount > 1" class="mt-12 flex items-center justify-between gap-4" aria-label="Páginas del catálogo">
+        <NuxtLink v-if="page > 1" class="inline-flex min-h-12 items-center rounded-full border border-control px-6 text-sm font-semibold hover:bg-surface" :to="pageLink(page - 1)" rel="prev">← Anterior</NuxtLink>
+        <span v-else aria-hidden="true" />
+        <span class="text-sm text-muted" aria-current="page">Página {{ page }} de {{ pageCount }}</span>
+        <NuxtLink v-if="page < pageCount" class="inline-flex min-h-12 items-center rounded-full border border-control px-6 text-sm font-semibold hover:bg-surface" :to="pageLink(page + 1)" rel="next">Siguiente →</NuxtLink>
+        <span v-else aria-hidden="true" />
+      </nav>
+    </template>
 
     <div v-else class="mt-8 rounded-[18px] border border-line bg-card p-8 text-center md:rounded-card md:p-12" role="status">
       <p class="font-editorial text-2xl">No hay resultados para esta selección.</p>

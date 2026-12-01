@@ -1,6 +1,6 @@
 # Preguntas abiertas y bloqueos
 
-**Versión:** 0.1.1 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 / seguimiento
+**Versión:** 0.1.2 · **Fecha:** 2026-12-01 · **Estado:** Seguimiento
 
 | ID | Pregunta | Bloquea | Resolución |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | OQ-006 | licencia comercial web Arista Pro y archivos | marca/legal | confirmar licencia; Inter/Cormorant fuente autorizada |
 | OQ-007 | jurisdicción, aviso legal/privacidad y contacto | lanzamiento | revisión correspondiente |
 | OQ-008 | presupuesto máximo y tolerancia a pausa Supabase Free | arquitectura operativa | decidir coste vs disponibilidad |
-| OQ-009 | Flujo de publicación Git | No bloquea F1 | Parcialmente resuelto 2026-11-29: PR #1, #2 y #3 están mergeados. El propietario pidió PRs incrementales bajo su usuario y autorizó mergear los pendientes que existían entonces; esa autorización no se interpreta como merge automático de PRs futuros. |
+| OQ-009 | Flujo de publicación Git | No bloquea F1 | En curso. PR #1–#4 mergeados; #5, #6 y #7 abiertos (encadenados, fusión manual en ese orden); `feat/cms-muestras-inventario` sin push |
 | OQ-010 | retención eventos, originales y huérfanos | privacidad/coste | aprobar periodo |
 | OQ-011 | regla “pocas unidades” y descuentos | copy | criterio comercial verificable |
 | OQ-012 | permitir consulta reposición para agotados | UX | decisión comercial |
@@ -33,3 +33,20 @@ Sin respuesta puede prepararse código no publicable solo después de autorizar 
 | OQ-021 | Dominio remitente y destinatario de los avisos | Envíos reales (fase 8) | pendiente |
 | OQ-022 | ¿Existe el paquete `design/CMS-DESIGN.md` y el prototipo citados? | No bloquea | Resuelta: se diseña desde la web y el boceto |
 | OQ-023 | Descarga de las imágenes de Supabase local para Auth | Fase 2 | avisar tamaño antes |
+
+## Revisión 2026-12-01
+Las preguntas que no aparecen aquí siguen abiertas.
+
+| ID | Situación |
+|---|---|
+| OQ-001 | Resuelta: el propietario confirmó el número (2026-12-01); se guarda en la base con `pnpm store:whatsapp`, también en el Supabase remoto al desplegar |
+| OQ-002 | Resuelta: la dueña escribe la moneda en el precio; público específico (2026-12-01) |
+| OQ-007 | Abierta: `/privacidad` tiene un texto base sin revisión legal; falta el aviso legal y confirmar la jurisdicción |
+| OQ-005 | Abierta: sin fotos comerciales; las de muestra quedan fuera del repositorio y los derechos de las imágenes de marca (hero, 404) están resueltos: son del propietario |
+| OQ-011 | Provisional: stock bajo de 1 a 3 unidades, fijo en código; confirmar |
+| OQ-012 | Construido «Consultar reposición» en agotados; confirmar |
+| OQ-017 | Local en PostgreSQL 17; la versión alojada sigue sin verificar |
+| OQ-018 | Resuelta en código: la portada usa las categorías publicadas en el panel |
+| OQ-019 | Parcial: el primer administrador se crea con `pnpm admin:create`; la contraseña se recupera por correo (decidido 2026-12-01); el segundo factor perdido, con `pnpm admin:reset`. Faltan SMTP y soporte remoto |
+| OQ-023 | Resuelta: imágenes de Supabase local descargadas |
+| OQ-024 | Nueva: dónde se almacenan las fotos en producción (R2, ADR-0013). Bloquea el despliegue |

@@ -10,7 +10,7 @@ const MAX_ATTEMPTS = 5
 const WINDOW_MS = 15 * 60_000
 const attempts = new Map<string, { count: number, resetAt: number }>()
 
-// shortcut: counted in this instance's memory only; add a Cloudflare rate limiting rule before deploying.
+// Counted in this instance's memory; `withinRate` adds the limit shared between instances.
 export function takeAttempt(key: string, now = Date.now()): boolean {
   if (attempts.size > 1000) {
     for (const [stored, entry] of attempts) if (entry.resetAt <= now) attempts.delete(stored)

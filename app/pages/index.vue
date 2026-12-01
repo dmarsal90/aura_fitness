@@ -1,11 +1,18 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'AURA Fitnessportwear — Outfits deportivos',
-  description: 'Outfits deportivos para combinar a tu manera, dentro y fuera del gym. Muy pronto, la nueva selección de AURA.',
-})
+const title = 'AURA Fitnessportwear — Outfits deportivos'
+const description = 'Outfits deportivos para combinar a tu manera, dentro y fuera del gym.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 
 // Hover zooms with a mouse; touch screens have no hover, so a tap toggles it.
 const zoomed = ref(false)
+
+const { data: products } = await useFetch('/api/tienda/productos', { default: () => [] })
+const { data: collections } = await useFetch('/api/tienda/colecciones', { default: () => [] })
+// The list arrives newest first.
+const sections = computed(() => [
+  { id: 'recien-llegados', title: 'Recién', accent: 'llegados.', items: products.value.slice(0, 4) },
+  { id: 'destacados', title: 'Nuestros', accent: 'destacados.', items: products.value.filter(product => product.featured).slice(0, 4) },
+].filter(section => section.items.length))
 
 const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estilo']
 </script>
@@ -16,7 +23,7 @@ const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estil
       <div>
         <p class="mb-6 text-[13px] font-semibold tracking-widest text-muted">OUTFITS DEPORTIVOS · AURA</p>
         <h1 id="hero-title" class="text-[clamp(2.5rem,12vw,4rem)]">Tu outfit,<br>tu <em class="text-action">aura.</em></h1>
-        <p class="mt-6 max-w-sm text-muted">Ropa deportiva para combinar a tu manera, dentro y fuera del gym. Muy pronto, la nueva selección de AURA.</p>
+        <p class="mt-6 max-w-sm text-muted">Ropa deportiva para combinar a tu manera, dentro y fuera del gym.<template v-if="!products.length"> Muy pronto, la nueva selección de AURA.</template></p>
         <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-6 lg:gap-x-6">
           <NuxtLink class="btn-primary" to="/catalogo">Explorar catálogo <span aria-hidden="true">↗</span></NuxtLink>
           <a class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold" href="#nosotros">Conoce AURA <span aria-hidden="true">→</span></a>
@@ -36,21 +43,38 @@ const principles = ['Outfits para entrenar', 'Fáciles de combinar', 'A tu estil
 
     <CategoryRail class="pb-8" />
 
-    <section id="colecciones" class="border-y border-line py-6" aria-label="Principios de AURA">
+    <section class="border-y border-line py-6" aria-label="Principios de AURA">
       <ul class="flex flex-col gap-3 text-sm text-muted md:flex-row md:justify-around">
         <li v-for="principle in principles" :key="principle">{{ principle }}</li>
       </ul>
     </section>
 
-    <section class="py-16 md:px-12" aria-labelledby="next-title">
+    <section v-for="section in sections" :key="section.id" class="py-12 md:px-12 md:py-16" :aria-labelledby="section.id">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <h2 id="next-title" class="text-[clamp(2.5rem,6vw,4rem)]">Tus próximos<br><em class="text-action">outfits.</em></h2>
-        <p class="max-w-xs text-muted">Estamos preparando prendas, colores y tallas para que armes el look que va contigo.</p>
+        <h2 :id="section.id" class="text-[clamp(2.5rem,6vw,4rem)]">{{ section.title }}<br><em class="text-action">{{ section.accent }}</em></h2>
+        <NuxtLink class="inline-flex min-h-11 items-center text-sm font-semibold" to="/catalogo">Ver todo el catálogo <span class="ml-2" aria-hidden="true">→</span></NuxtLink>
       </div>
-      <div class="mt-8 rounded-[18px] border border-line bg-card p-6 md:rounded-card md:p-8">
-        <p class="font-editorial text-2xl">Muy pronto, aquí.</p>
-        <p class="mt-2 text-muted">Las nuevas colecciones de AURA se están preparando.</p>
+      <div class="mt-8 grid grid-cols-1 gap-x-5 gap-y-10 min-[420px]:grid-cols-2 lg:grid-cols-4">
+        <ProductCard v-for="product in section.items" :key="product.id" :product="product" heading="h3" />
       </div>
+    </section>
+
+    <section v-if="collections.length" id="colecciones" class="py-12 md:px-12 md:py-16" aria-labelledby="collections-title">
+      <h2 id="collections-title" class="text-[clamp(2.5rem,6vw,4rem)]">Colecciones<br><em class="text-action">para ti.</em></h2>
+      <ul class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <li v-for="collection in collections" :key="collection.slug">
+          <NuxtLink class="group grid h-full min-h-48 content-end gap-2 rounded-[18px] bg-surface p-6 focus-visible:outline-2 focus-visible:outline-focus md:rounded-card md:p-8" :to="{ path: '/catalogo', query: { coleccion: collection.slug } }">
+            <h3 class="font-editorial text-3xl underline-offset-4 group-hover:underline">{{ collection.name }}</h3>
+            <p class="text-sm text-muted">{{ collection.description }}</p>
+            <p class="text-sm font-semibold text-action">{{ collection.count }} {{ collection.count === 1 ? 'producto' : 'productos' }} <span aria-hidden="true">↗</span></p>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+
+    <section v-if="!products.length" id="colecciones" class="py-16 md:px-12" aria-labelledby="next-title">
+      <h2 id="next-title" class="text-[clamp(2.5rem,6vw,4rem)]">Tus próximos<br><em class="text-action">outfits.</em></h2>
+      <p class="mt-4 text-muted">Muy pronto, aquí. Las nuevas colecciones de AURA se están preparando.</p>
     </section>
 
     <section id="nosotros" class="grid min-h-64 place-content-center rounded-[18px] bg-surface p-8 text-center md:rounded-card">

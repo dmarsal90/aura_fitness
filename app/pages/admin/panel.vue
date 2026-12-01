@@ -10,7 +10,7 @@ const indicators = computed(() => {
     { label: 'Productos publicados', value: summary?.published, hint: 'En la base del catálogo' },
     { label: 'Unidades en inventario', value: summary?.stock?.units, hint: 'Variantes activas, sin archivados' },
     { label: 'Clics de WhatsApp', value: summary?.clicks, hint: 'Últimos 14 días' },
-    { label: 'Stock bajo o agotado', value: summary?.stock ? `${summary.stock.low} / ${summary.stock.out}` : null, hint: 'Variantes con 1 a 3 unidades / sin unidades' },
+    { label: 'Stock bajo o agotado', value: summary?.stock ? `${summary.stock.low} / ${summary.stock.out}` : null, hint: 'Variantes en su umbral o por debajo / sin unidades' },
   ]
 })
 const peak = computed(() => Math.max(1, ...(data.value?.trend ?? []).map(day => day.count)))
@@ -22,7 +22,6 @@ const shortDay = (day: string) => `${day.slice(8, 10)}/${day.slice(5, 7)}`
   <div>
     <h1 class="text-5xl">Dashboard</h1>
     <p v-if="error" class="mt-4 text-[var(--aura-error)]" role="alert">{{ adminError(error) }} <button class="underline" type="button" @click="refresh()">Reintentar</button></p>
-    <p v-if="data?.demo" class="mt-4 rounded-control border border-line bg-surface px-4 py-3 text-sm" role="note"><strong>Hay datos de demostración.</strong> Los productos «(demo)» y los clics son inventados.</p>
 
     <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <li v-for="item in indicators" :key="item.label" class="rounded-[18px] border border-line bg-card p-5">

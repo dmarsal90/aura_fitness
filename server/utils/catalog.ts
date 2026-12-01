@@ -6,6 +6,8 @@ export function slugify(text: string): string {
 
 const slug = z.string().trim().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$|^$/)
 const status = z.enum(['draft', 'published', 'archived'])
+/** Empty or missing means "inherit"; the form sends an empty string for it. */
+const threshold = z.preprocess(value => value === '' || value === undefined ? null : value, z.int().min(0).max(100_000).nullable())
 
 export const categoryInput = z.strictObject({
   name: z.string().trim().min(1).max(120),
@@ -13,6 +15,7 @@ export const categoryInput = z.strictObject({
   description: z.string().trim().max(2000),
   status,
   sort_order: z.int().min(0).max(9999),
+  low_stock_threshold: threshold,
 })
 
 export const productInput = z.strictObject({
@@ -22,6 +25,7 @@ export const productInput = z.strictObject({
   category_id: z.uuid(),
   audience: z.enum(['women', 'men', 'unisex']),
   featured: z.boolean(),
+  low_stock_threshold: threshold,
   // The database refuses to publish without a sellable variant.
   status: z.enum(['draft', 'archived', 'published']),
 })
@@ -64,14 +68,17 @@ type ProductRow = {
   updated_at: string
   categories: unknown
   product_variants: { stock: number, price_minor: number, currency: string, active: boolean }[]
+  product_images?: { id: string, sort_order: number, media_assets: { object_key: string } | null }[]
 }
 
 /** One row of the product table. No variants means no stock and no price, not zero. */
-export function toListItem({ categories, product_variants, ...product }: ProductRow) {
+export function toListItem({ categories, product_variants, product_images, ...product }: ProductRow) {
+  const main = [...product_images ?? []].sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))[0]?.media_assets
   const active = product_variants.filter(variant => variant.active)
   const cheapest = [...active].sort((a, b) => a.price_minor - b.price_minor)[0]
   return {
     ...product,
+    image: main ? mediaUrl(main.object_key) : null,
     category: (categories as { name: string } | null)?.name ?? '',
     stock: active.length ? active.reduce((sum, variant) => sum + variant.stock, 0) : null,
     price: cheapest ? { minor: cheapest.price_minor, currency: cheapest.currency } : null,
@@ -79,8 +86,8 @@ export function toListItem({ categories, product_variants, ...product }: Product
 }
 
 // shortcut: hand-written row types; generate them with `supabase gen types` once the schema settles.
-export type CategoryRow = { id: string, name: string, slug: string, description: string, status: string, sort_order: number, updated_at: string, products: { count: number }[] }
-export type ProductDetail = { id: string, name: string, slug: string, description: string, category_id: string, audience: string, featured: boolean, status: string, updated_at: string }
+export type CategoryRow = { id: string, name: string, slug: string, description: string, status: string, sort_order: number, low_stock_threshold: number | null, updated_at: string, products: { count: number }[] }
+export type ProductDetail = { id: string, name: string, slug: string, description: string, category_id: string, audience: string, featured: boolean, low_stock_threshold: number | null, status: string, updated_at: string }
 
 export function saveVariantArgs(productId: string, variantId: string | null, input: z.infer<typeof variantInput>, updatedAt: string | null) {
   return {
@@ -106,16 +113,23 @@ export function toVariant({ variant_attribute_values, ...variant }: VariantRow) 
   return { ...variant, attributes }
 }
 
-export const PUBLIC_PRODUCT_COLUMNS = `id, slug, name, description, featured, audience, published_at, categories(slug, name), product_variants(${VARIANT_COLUMNS})`
+export const PUBLIC_PRODUCT_COLUMNS = `id, slug, name, description, featured, audience, published_at, categories(slug, name), product_variants(${VARIANT_COLUMNS}), product_images(id, alt_text, sort_order, media_assets(object_key, width, height)), product_collections(collections(slug))`
 
 export type PublicProductRow = {
   id: string, slug: string, name: string, description: string, featured: boolean, audience: 'women' | 'men' | 'unisex', published_at: string
   categories: { slug: string, name: string } | null
   product_variants: VariantRow[]
+  product_images?: { id: string, alt_text: string, sort_order: number, media_assets: { object_key: string, width: number, height: number } | null }[]
+  product_collections?: { collections: { slug: string } | null }[]
 }
+
+export const mediaUrl = (key: string) => `/images/${key}`
 
 /** The storefront contract: no draft data, no versions, only what a shopper may see. */
 export function toStoreProduct(row: PublicProductRow) {
+  const uploaded = [...row.product_images ?? []]
+    .sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id))
+    .flatMap(({ id, alt_text, media_assets: file }) => file ? [{ id, url: mediaUrl(file.object_key), alt: alt_text, width: file.width, height: file.height }] : [])
   return {
     id: row.id,
     slug: row.slug,
@@ -124,11 +138,10 @@ export function toStoreProduct(row: PublicProductRow) {
     audience: row.audience,
     categorySlug: row.categories?.slug ?? '',
     categoryName: row.categories?.name ?? '',
-    collectionSlugs: [] as string[],
+    collectionSlugs: (row.product_collections ?? []).flatMap(link => link.collections ? [link.collections.slug] : []),
     published: true,
     featured: row.featured,
-    // Photos arrive with the media library.
-    images: [] as { id: string, url: string, alt: string, width: number, height: number }[],
+    images: uploaded,
     variants: row.product_variants.filter(variant => variant.active).map(toVariant).map(variant => ({
       id: variant.id,
       sku: variant.sku,

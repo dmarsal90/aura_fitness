@@ -1,6 +1,11 @@
 # Handoff de sesión
 
-**Versión:** 0.1.3 · **Fecha:** 2026-11-29 · **Estado:** TASK-002/003/005/007 en curso
+**Versión:** 0.1.4 · **Fecha:** 2026-12-01 · **Estado:** Web pública y CMS en curso, en local
+
+## Leer primero (2026-12-01)
+- Estado vigente: `Project-Status.md` («Estado actual») y `Task-Tracker.md`. Todo lo anterior a la última sesión es histórico y varias de sus restricciones (por ejemplo, no implementar el CMS) ya no aplican.
+- Rama de trabajo: `feat/cms-muestras-inventario`, sin push. No desplegar, no crear recursos remotos ni mergear sin autorización.
+- Comandos: `pnpm db:start`, `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:db`, `pnpm build`.
 
 ## Fecha y objetivo
 2026-11-29. Revisar los cambios visuales del propietario y continuar el sitio público con la ruta de catálogo.
@@ -78,3 +83,24 @@ Continuar el catálogo UI revisando con el propietario la ruta en Chrome si apor
 - Migración `20261130000400_aura_variants_stock.sql`, rutas de variantes y stock, `/api/tienda/`, `VariantManager.vue`, `tests/money.test.ts`.
 - Verificado: lint, typecheck, 13 tests, `pnpm test:db`, build y recorrido en Chrome (crear, publicar, ver en tienda, vender, archivar; anchos 320/390/768).
 - Siguiente: fotos de producto. Todo sin commit.
+
+## Sesión 2026-11-30 — PR del CMS, inventario y fotos de muestra
+- PR #5, #6 y #7 abiertos (encadenados). Rama `feat/cms-muestras-inventario` local, sin push.
+- Inventario sin exportación CSV, filtro de historial, umbral configurable ni prueba de concurrencia.
+- Fotos de muestra: 7 recortes en `public/images/demo/`, solo en el equipo del propietario; ignorados por git por decisión suya. En otro clon los productos demo salen con la imagen rota.
+- Siguiente: subida de fotos (ADR 0013), colecciones, atributos y subcategorías.
+
+## Sesión 2026-11-30 — fotos de producto
+- Migración `20261130000500`, `ProductPhotos.vue`, `server/utils/image.ts`, `server/utils/media.ts`, `tests/image.test.ts`.
+- Verificado: lint, typecheck, 17 tests, `pnpm test:db`, build y recorrido en Chrome con `nuxt dev`. Sin probar en Safari/iPhone ni sobre `wrangler dev`.
+
+Menú del panel (2026-11-30): por decisión del propietario se quitan las secciones no construidas y las notificaciones pasan a una campana (solo stock). Colecciones, atributos, apariencia, actividad, configuración y seguridad siguen en `reference/cms/SPEC-CMS.md` sin construir.
+
+Portada (2026-11-30): recién llegados, destacados, colecciones y categorías desde la base; `ProductCard.vue` compartido. Colecciones sin pantalla de administración. Faltan WhatsApp, favoritos, selección, contacto/redes y privacidad.
+
+## Sesión 2026-11-30 — recorrido del cliente
+Quitadas las marcas «demo» (los datos siguen siendo inventados), precio al crear producto, WhatsApp (`pnpm store:whatsapp`, número solo en la base local), registro anónimo de clics (migración `20261130000600`), favoritos y selección. Pendiente: contacto/redes y privacidad, «precio anterior» en tienda, límite de peticiones antes de desplegar, almacenamiento de fotos.
+
+## Sesión 2026-12-01 — actualización documental
+- Actualizados estado, backlog, plan, preguntas abiertas, matriz, README y este handoff. Sin cambios de código.
+- Verificado el 2026-12-01 en `feat/cms-muestras-inventario`: `pnpm lint`, `pnpm typecheck`, `pnpm test` (19/19), `pnpm test:db` y `pnpm build` terminan sin errores. No se repitió la revisión en navegador, `preview` ni dispositivo real.

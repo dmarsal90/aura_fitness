@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // shape: filled volume; line: thick stroke with the same volume; detail: light seams on top.
-const categories: { name: string, shape: string, line?: string, detail?: string }[] = [
+const icons: { name: string, shape: string, line?: string, detail?: string }[] = [
   { name: 'Todo', shape: 'M18 24h28l3 24q0 5-5 5H20q-5 0-5-5z', line: 'M25 27v-8a7 7 0 0 1 14 0v8', detail: 'M21 31h22' },
   { name: 'Leggings', shape: 'M22 11h20l1 9-3 34h-6l-2-27-2 27h-6l-3-34z', detail: 'M23 17h18M32 20v7' },
   { name: 'Tops', shape: 'M20 15h6c0 7 2 11 6 11s6-4 6-11h6c0 8 2 12 5 15v13q0 4-4 4H19q-4 0-4-4V30c3-3 5-7 5-15z', detail: 'M17 39h30' },
@@ -15,20 +15,31 @@ const categories: { name: string, shape: string, line?: string, detail?: string 
   { name: 'Ofertas', shape: 'M11 15q0-4 4-4h17q2 0 4 2l17 17q3 3 0 6L36 53q-3 3-6 0L13 36q-2-2-2-4z', detail: 'M19 19h.1M27 40l14-14M29 28h.1M39 38h.1' },
 ]
 
+// The categories are the published ones; an icon is matched by name, with the bag for the rest.
+const { data } = await useFetch('/api/tienda/categorias', { default: () => [] })
+const items = computed(() => {
+  const plain = (name: string) => name.trim().toLocaleLowerCase('es')
+  return [{ slug: '', name: 'Todo' }, ...data.value].map(({ slug, name }) => ({
+    ...(icons.find(icon => plain(icon.name) === plain(name)) ?? icons[0]!),
+    slug,
+    name,
+  }))
+})
+
 const gradient = useId()
 </script>
 
 <template>
-  <nav aria-label="Categorías">
+  <nav v-if="data.length" aria-label="Categorías">
     <svg class="absolute size-0" aria-hidden="true">
       <linearGradient :id="gradient" gradientUnits="userSpaceOnUse" x1="14" y1="8" x2="48" y2="56">
         <stop offset="0" style="stop-color: color-mix(in srgb, var(--aura-action) 45%, var(--aura-card))" />
         <stop offset="1" style="stop-color: var(--aura-action)" />
       </linearGradient>
     </svg>
-    <ul class="flex snap-x gap-2 overflow-x-auto p-2 md:grid md:grid-cols-6 md:overflow-visible xl:grid-cols-12">
-      <li v-for="category in categories" :key="category.name" class="w-20 shrink-0 snap-start md:w-auto">
-        <NuxtLink class="group flex flex-col items-center gap-2 rounded-control py-2 text-[13px] font-semibold" :to="category.name === 'Todo' ? '/catalogo' : { path: '/catalogo', query: { categoria: category.name.toLowerCase() } }">
+    <ul class="flex snap-x gap-2 overflow-x-auto p-2 md:flex-wrap md:justify-center md:overflow-visible">
+      <li v-for="category in items" :key="category.slug" class="w-20 shrink-0 snap-start md:w-24">
+        <NuxtLink class="group flex flex-col items-center gap-2 rounded-control py-2 text-center text-[13px] font-semibold" :to="category.slug ? { path: '/catalogo', query: { categoria: category.slug } } : '/catalogo'">
           <span class="disc grid size-18 place-items-center rounded-full transition-transform duration-150 ease-aura group-hover:-translate-y-1">
             <svg class="size-14 overflow-visible drop-shadow-[0_3px_2px_rgb(0_0_0/28%)]" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path v-if="category.line" :d="category.line" :stroke="`url(#${gradient})`" stroke-width="5" />
