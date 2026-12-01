@@ -6,6 +6,11 @@ const links = [
 ]
 
 const route = useRoute()
+const { data: settings } = await useFetch('/api/tienda/ajustes')
+const contact = computed(() => [
+  { label: 'Instagram', href: 'https://www.instagram.com/aura_fitnessportwear/' },
+  ...(settings.value?.whatsapp ? [{ label: 'WhatsApp', href: whatsappLink(settings.value.whatsapp, 'Hola, quisiera más información.') }] : []),
+])
 const menuOpen = ref(false)
 
 const { favorites, selection, load } = useSaved()
@@ -42,7 +47,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
         </NuxtLink>
         <NuxtLink v-for="item in saved" :key="item.to" class="relative hidden size-11 place-items-center rounded-full hover:bg-surface md:grid" :to="item.to" :aria-label="`${item.label}: ${item.count}`">
           <svg class="size-5 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path :d="item.icon" /></svg>
-          <span v-if="item.count" class="absolute top-0.5 right-0.5 min-w-4 rounded-full bg-action px-1 text-center text-[10px] leading-4 font-semibold text-on-action" aria-hidden="true">{{ item.count }}</span>
+          <span v-if="item.count" class="absolute top-0.5 right-0.5 min-w-4 rounded-full bg-action px-1 text-center text-[11px] leading-4 font-semibold text-on-action" aria-hidden="true">{{ item.count }}</span>
         </NuxtLink>
         <ThemeToggle />
         <button class="flex size-11 flex-col items-center justify-center gap-1.5 rounded-full hover:bg-surface md:hidden" type="button" :aria-expanded="menuOpen" aria-label="Abrir menú" @click="menuOpen = !menuOpen">
@@ -61,15 +66,18 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 
     <footer class="flex min-h-24 flex-wrap items-center justify-between gap-4 py-4 text-sm text-muted">
       <NuxtLink class="flex flex-col font-brand text-base font-bold tracking-[.14em] text-ink" to="/">AURA<span class="font-sans text-[9px] tracking-[.19em]">FITNESSPORTWEAR</span></NuxtLink>
-      <p class="hidden md:block">Outfits deportivos para ti.</p>
+      <nav class="flex flex-wrap items-center gap-x-2" aria-label="Contacto y privacidad">
+        <a v-for="item in contact" :key="item.label" class="inline-flex min-h-11 items-center px-2 hover:text-ink" :href="item.href" target="_blank" rel="noopener noreferrer">{{ item.label }}<span class="sr-only"> (se abre en otra pestaña)</span></a>
+        <NuxtLink class="inline-flex min-h-11 items-center px-2 hover:text-ink" to="/privacidad">Privacidad</NuxtLink>
+      </nav>
       <span>© {{ new Date().getFullYear() }} AURA</span>
     </footer>
 
     <nav class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Accesos rápidos">
-      <NuxtLink v-for="item in bottom" :key="item.to" class="grid min-h-16 place-content-center justify-items-center gap-1 text-[11px] text-muted" exact-active-class="!text-action font-semibold" :to="item.to">
+      <NuxtLink v-for="item in bottom" :key="item.to" class="grid min-h-16 place-content-center justify-items-center gap-1 text-xs text-muted" exact-active-class="!text-action font-semibold" :to="item.to">
         <span class="relative">
           <svg class="size-5 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path :d="item.icon" /></svg>
-          <span v-if="item.count" class="absolute -top-1.5 -right-3 min-w-4 rounded-full bg-action px-1 text-center text-[10px] leading-4 font-semibold text-on-action">{{ item.count }}</span>
+          <span v-if="item.count" class="absolute -top-1.5 -right-3 min-w-4 rounded-full bg-action px-1 text-center text-[11px] leading-4 font-semibold text-on-action">{{ item.count }}</span>
         </span>
         {{ item.label }}
       </NuxtLink>

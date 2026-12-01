@@ -39,9 +39,10 @@ Las preguntas que no aparecen aquí siguen abiertas.
 
 | ID | Situación |
 |---|---|
-| OQ-001 | El número se guarda en la base con `pnpm store:whatsapp`; falta que el propietario confirme el definitivo |
-| OQ-002 | Abierta: la moneda y las reglas de precio siguen sin decisión |
-| OQ-005 | Abierta: sin fotos comerciales; las de muestra quedan fuera del repositorio y falta confirmar derechos (incluida la del hero) |
+| OQ-001 | Resuelta: el propietario confirmó el número (2026-12-01); se guarda en la base con `pnpm store:whatsapp`, también en el Supabase remoto al desplegar |
+| OQ-002 | Resuelta: la dueña escribe la moneda en el precio; público específico (2026-12-01) |
+| OQ-007 | Abierta: `/privacidad` tiene un texto base sin revisión legal; falta el aviso legal y confirmar la jurisdicción |
+| OQ-005 | Abierta: sin fotos comerciales; las de muestra quedan fuera del repositorio y los derechos de las imágenes de marca (hero, 404) están resueltos: son del propietario |
 | OQ-011 | Provisional: stock bajo de 1 a 3 unidades, fijo en código; confirmar |
 | OQ-012 | Construido «Consultar reposición» en agotados; confirmar |
 | OQ-017 | Local en PostgreSQL 17; la versión alojada sigue sin verificar |

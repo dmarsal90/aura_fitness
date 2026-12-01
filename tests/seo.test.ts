@@ -7,7 +7,7 @@ test('the sitemap is only announced once there is a domain', () => {
   assert.match(robotsTxt('https://aura.example'), /^Sitemap: https:\/\/aura\.example\/sitemap\.xml$/m)
 })
 
-test('the sitemap lists home, catalog and each product with absolute addresses', () => {
+test('the sitemap lists home, catalog, privacy and each product with absolute addresses', () => {
   const locations = [...sitemapXml('https://aura.example', ['top-uno']).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])
-  assert.deepEqual(locations, ['https://aura.example/', 'https://aura.example/catalogo', 'https://aura.example/producto/top-uno'])
+  assert.deepEqual(locations, ['https://aura.example/', 'https://aura.example/catalogo', 'https://aura.example/privacidad', 'https://aura.example/producto/top-uno'])
 })
