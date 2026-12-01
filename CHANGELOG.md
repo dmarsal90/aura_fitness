@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Recuperación de acceso
+- «¿Olvidaste tu contraseña?»: enlace por correo de un solo uso; con segundo factor, pide el código.
+- `pnpm admin:reset <correo>`: contraseña nueva, segundo factor borrado y sesiones cerradas.
+
 ## 2026-11-30 — Publicar con un check
 - «Publicado» es una casilla, también al crear: un solo Guardar crea y publica.
 

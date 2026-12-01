@@ -32,4 +32,8 @@ Con Docker instalado por snap, AppArmor puede impedir `docker stop`/`rm`; el scr
 2. `pnpm admin:create [correo]`: crea la cuenta, muestra la contraseña una sola vez y completa `.env`.
 3. `pnpm dev` y abrir `http://127.0.0.1:3000/catalogo/login`; la primera vez hay que registrar el código QR en una app de autenticación.
 
+Contraseña olvidada: «¿Olvidaste tu contraseña?» en el acceso envía un enlace (en local llega a `http://127.0.0.1:54324`); si hay segundo factor, pide su código antes de cambiarla. Tras cambiar `supabase/config.toml` o la plantilla, reiniciar con `pnpm db:stop && pnpm db:start`. `pnpm test:access` necesita además `pnpm dev --host 127.0.0.1`.
+
+Si se pierde la app de autenticación: `pnpm admin:reset <correo>` pone una contraseña nueva, borra el segundo factor, cierra las sesiones abiertas y lo anota en `audit_log`. Solo para cuentas administradoras y, por ahora, solo en local. `pnpm test:access` lo comprueba.
+
 `pnpm db:demo` carga categorías, productos, variantes y clics inventados (`supabase/seed-demo.sql`) en la base local. Se puede repetir; no borra ni cambia lo que ya existe. No ejecutarlo contra un proyecto remoto.

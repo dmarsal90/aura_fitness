@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Recuperar el acceso a AURA</title>
+</head>
+<!-- Mail clients drop stylesheets and variables: inline copies of the light tokens in reference/aura-web/design/tokens.css. -->
+<body style="margin:0;padding:0;background-color:#F7F1E8;color:#39221E;font-family:Inter,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;">Pon una contraseña nueva para entrar al panel.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F7F1E8">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:448px;">
+          <tr>
+            <td align="center" style="padding-bottom:24px;border-bottom:1px solid #D2C4B6;">
+              <div style="font-family:Nunito,'Trebuchet MS',Arial,sans-serif;font-size:28px;font-weight:700;letter-spacing:5px;line-height:1;">AURA</div>
+              <div style="margin-top:6px;font-size:11px;font-weight:600;letter-spacing:3px;">FITNESSPORTWEAR</div>
+            </td>
+          </tr>
+          <tr><td height="24" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr>
+            <td bgcolor="#FFFFFF" style="padding:32px 24px;background-color:#FFFFFF;border:1px solid #D2C4B6;border-radius:18px;">
+              <h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:400;line-height:1.1;">Recuperar acceso</h1>
+              <p style="margin:20px 0 24px;font-size:15px;line-height:1.6;color:#6B5B53;">Se pidió una contraseña nueva para tu cuenta del panel. El enlace sirve una sola vez.</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#6B443D" style="border-radius:999px;background-color:#6B443D;">
+                    <a href="{{ .SiteURL }}/catalogo/recuperar?token_hash={{ .TokenHash }}" style="display:block;padding:15px 24px;font-size:14px;font-weight:600;line-height:18px;color:#FFFFFF;text-decoration:none;">Poner una contraseña nueva</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#6B5B53;">Si no fuiste tú, ignora este correo: la contraseña actual sigue valiendo.</p>
+              <p style="margin:20px 0 0;padding-top:20px;border-top:1px solid #D2C4B6;font-size:12px;line-height:1.6;color:#6B5B53;word-break:break-all;">¿El botón no funciona? Copia esta dirección en el navegador:<br><a href="{{ .SiteURL }}/catalogo/recuperar?token_hash={{ .TokenHash }}" style="color:#6B443D;">{{ .SiteURL }}/catalogo/recuperar?token_hash={{ .TokenHash }}</a></p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

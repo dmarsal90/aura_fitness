@@ -9,6 +9,8 @@ export default defineNuxtConfig({
   routeRules: {
     // Client rendered, so a refreshed session cookie always reaches the browser.
     '/catalogo/login': { ssr: false, headers: { 'Cache-Control': 'private, no-store', 'X-Frame-Options': 'DENY', 'X-Robots-Tag': 'noindex, nofollow' } },
+    // The emailed link carries a one-use token in the address.
+    '/catalogo/recuperar': { ssr: false, headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'X-Robots-Tag': 'noindex, nofollow' } },
     '/catalogo/panel/**': { ssr: false, headers: { 'Cache-Control': 'private, no-store', 'X-Frame-Options': 'DENY', 'X-Robots-Tag': 'noindex, nofollow' } },
     '/api/catalogo/**': { headers: { 'Cache-Control': 'private, no-store' } },
   },

@@ -46,6 +46,6 @@ Las preguntas que no aparecen aquí siguen abiertas.
 | OQ-012 | Construido «Consultar reposición» en agotados; confirmar |
 | OQ-017 | Local en PostgreSQL 17; la versión alojada sigue sin verificar |
 | OQ-018 | Resuelta en código: la portada usa las categorías publicadas en el panel |
-| OQ-019 | Parcial: el primer administrador se crea con `pnpm admin:create`; la recuperación del segundo factor sigue pendiente |
+| OQ-019 | Parcial: el primer administrador se crea con `pnpm admin:create`; la contraseña se recupera por correo (decidido 2026-12-01); el segundo factor perdido, con `pnpm admin:reset`. Faltan SMTP y soporte remoto |
 | OQ-023 | Resuelta: imágenes de Supabase local descargadas |
 | OQ-024 | Nueva: dónde se almacenan las fotos en producción (R2, ADR-0013). Bloquea el despliegue |

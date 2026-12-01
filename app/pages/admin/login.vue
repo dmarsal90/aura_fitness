@@ -84,6 +84,7 @@ onMounted(async () => {
             <input v-model="password" class="min-h-12 rounded-control border border-line bg-bg px-4 text-base font-normal" type="password" name="password" autocomplete="current-password" maxlength="200" required>
           </label>
           <button class="btn-primary mt-2 disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Entrando…' : 'Entrar' }}</button>
+          <NuxtLink class="inline-flex min-h-11 items-center justify-center text-sm text-muted underline-offset-4 hover:underline" to="/catalogo/recuperar">¿Olvidaste tu contraseña?</NuxtLink>
         </form>
 
         <form v-else class="mt-4 grid gap-4" @submit.prevent="verify">
@@ -94,7 +95,7 @@ onMounted(async () => {
           </template>
           <p v-else class="text-sm text-muted">Escribe los 6 dígitos de tu app de autenticación.</p>
           <label class="grid gap-2 text-sm font-semibold">Código
-            <input v-model="code" class="min-h-12 rounded-control border border-line bg-bg px-4 text-center text-2xl tracking-[.4em]" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required>
+            <input v-model="code" class="min-h-12 w-full min-w-0 rounded-control border border-line bg-bg px-4 text-center text-2xl tracking-[.4em]" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required>
           </label>
           <button class="btn-primary disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Comprobando…' : 'Verificar' }}</button>
           <button class="min-h-11 text-sm text-muted underline-offset-4 hover:underline" type="button" :disabled="busy" @click="restart">Usar otra cuenta</button>

@@ -23,7 +23,7 @@ TASK-020 Auth/MFA/roles; TASK-021 CRUD/publish; TASK-022 UI media; TASK-023 bann
 |---|---|---|---|
 | 0 | Documentación, ADR y trazabilidad | TASK-028 | Review |
 | 1 | Migraciones y lectura pública con pruebas | TASK-003, 004 | Review (`db reset` falla con Docker snap) |
-| 2 | Auth, MFA, roles, auditoría y estructura del panel | TASK-020 | Review (falta recuperación de acceso) |
+| 2 | Auth, MFA, roles, auditoría y estructura del panel | TASK-020 | Review |
 | 3 | Catálogo y tienda leyendo de la base | TASK-021 | In Progress: faltan colecciones, atributos, subcategorías |
 | 4 | Inventario | TASK-024 | In Progress |
 | 5 | Multimedia y R2 local | TASK-012, 013, 022 | In Progress: fotos locales, sin R2 ni biblioteca |
