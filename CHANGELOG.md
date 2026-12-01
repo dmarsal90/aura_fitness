@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Cloudflare
+- Bucket R2 `aura-fitnessportwear-media` creado; `wrangler.jsonc` lo usa. Fotos de muestra fuera del repositorio.
+- `pnpm photos:upload` ahora pide la carpeta con `--from`.
+
 ## 2026-12-01 — Supabase remoto
 - Proyecto creado y migraciones aplicadas; esquema remoto verificado igual que el local.
 - Migración nueva: las funciones de trigger dejan de poder llamarse por la API y una política evalúa `auth.uid()` una vez por consulta.
