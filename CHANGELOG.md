@@ -3,6 +3,12 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-01 — Fotos en R2
+- Las fotos se guardan y se sirven desde R2 (emulado en local), no desde `public/images`; los borradores solo los ve la administradora con sesión.
+- Cada foto lleva una copia de 480 px para las tarjetas y la selección; la foto grande queda para la ficha.
+- Si una foto pesa de más, el navegador baja la calidad y luego el tamaño antes de rendirse.
+- `pnpm photos:upload [--remote]` copia las fotos locales al bucket; `pnpm test:photos` y una prueba de navegador cubren el flujo.
+
 ## 2026-12-01 — Catálogo paginado
 - El catálogo muestra 10 productos por página, con «Anterior» y «Siguiente»; buscar, filtrar u ordenar vuelve a la primera.
 

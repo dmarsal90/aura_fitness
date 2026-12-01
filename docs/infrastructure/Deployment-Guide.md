@@ -8,6 +8,11 @@ Autorización expresa, versiones/build Workers verificados, staging tests, proye
 ## Correo de recuperación (pendiente)
 En el proyecto remoto: configurar un SMTP propio, la URL del sitio y la plantilla «Reset password» con `supabase/templates/recovery.html`. Sin esto la recuperación del panel no funciona.
 
+## Fotos (R2)
+- Crear el bucket indicado en `wrangler.jsonc` (`MEDIA_BUCKET`; hoy `aura-media-local`, cambiar el nombre para producción) y subir las fotos con `pnpm photos:upload --remote`.
+- **No desplegar con `public/images/` presente**: `nuxt build` lo copia al despliegue y esos archivos tendrían prioridad sobre `/images/**` de R2. Sacar de ahí las fotos de muestra antes de compilar.
+- Cuotas gratuitas de R2 según su página de precios (consultada 2026-12): 10 GB, 1 millón de operaciones de escritura y 10 millones de lectura al mes, sin cobro por salida de datos.
+
 ## Secuencia propuesta
 1. Confirmar producción config sin fixture fallback y noindex retirado solo al aprobar launch.
 2. Aplicar migraciones mediante proceso revisado y backup/restore plan; nunca desde request de app.

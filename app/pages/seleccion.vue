@@ -49,7 +49,7 @@ function change(event: Event, variantId: string, stock: number) {
     <template v-else>
       <ul class="mt-8 divide-y divide-line rounded-card border border-line bg-card px-4">
         <li v-for="line in lines" :key="line.variantId" class="flex flex-wrap items-center gap-4 py-4">
-          <img v-if="line.product?.images[0]" class="h-20 w-16 shrink-0 rounded-control object-cover" :src="line.product.images[0].url" alt="">
+          <img v-if="line.product?.images[0]" class="h-20 w-16 shrink-0 rounded-control object-cover" :src="line.product.images[0].thumb ?? line.product.images[0].url" alt="">
           <div class="min-w-40 flex-1">
             <p class="font-semibold"><NuxtLink v-if="line.product" class="underline-offset-4 hover:underline" :to="`/producto/${line.slug}`">{{ line.product.name }}</NuxtLink><span v-else>Producto retirado</span></p>
             <p class="text-sm text-muted">{{ line.label }}</p>

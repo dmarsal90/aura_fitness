@@ -46,3 +46,7 @@ Si se pierde la app de autenticación: `pnpm admin:reset <correo>` pone una cont
 - `pnpm test:hardening`: cabeceras, CSP y límite de peticiones; necesita `pnpm preview` en marcha.
 - CI (`.github/workflows/ci.yml`): lint, typecheck, pruebas unitarias, build y `pnpm audit --prod`. Las pruebas con base de datos y navegador solo corren en local.
 - Avisos de `pnpm audit` que quedan: dos de `minimatch` dentro de `nitropack` (herramienta de build, no viaja al Worker); se quitarán al actualizar Nuxt.
+- `pnpm test:photos`: sube una foto y su copia, comprueba que un borrador solo lo ve la administradora, que al publicar se abre a todos con caché larga, y que al quitarla se borran las dos. `tests/e2e/photos.spec.ts` sube desde el panel una foto de 2400 × 1800 llena de ruido y comprueba que queda en 1280 px y 2 MB como máximo.
+
+## Fotos en local
+Las fotos viven en el bucket R2 emulado de `nuxt dev` (`.wrangler/state`, fuera del repositorio). `pnpm photos:upload` copia a ese bucket lo que haya en `public/images/products`; después esa carpeta ya no hace falta.

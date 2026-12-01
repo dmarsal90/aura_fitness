@@ -2,7 +2,7 @@
 /** With a product, every change is saved at once. Without one, photos wait until upload(id). */
 const props = defineProps<{ productId?: string }>()
 
-type Photo = { id: string, alt: string, url: string, blob?: Blob }
+type Photo = { id: string, alt: string, url: string, thumb?: string, blob?: Blob, small?: Blob }
 
 const photos = ref<Photo[]>([])
 // Survives the move from "new product" to its edit page.
@@ -10,7 +10,13 @@ const error = useState('photo-error', () => '')
 const busy = ref(false)
 const pending = computed(() => props.productId ? 0 : photos.value.length)
 
-const send = (productId: string, blob: Blob) => $fetch(`/api/catalogo/admin/productos/${productId}/fotos`, { method: 'POST', body: blob, headers: { 'Content-Type': blob.type } })
+const post = (url: string, blob: Blob) => $fetch<{ id: string }>(url, { method: 'POST', body: blob, headers: { 'Content-Type': blob.type } })
+// The small copy is a convenience: if it fails, the cards simply use the large photo.
+async function send(productId: string, blob: Blob, small?: Blob) {
+  const { id } = await post(`/api/catalogo/admin/productos/${productId}/fotos`, blob)
+  if (small) await post(`/api/catalogo/admin/fotos/${id}/miniatura`, small).catch(() => undefined)
+  return { id }
+}
 const arrange = (productId: string, list: Photo[]) => $fetch(`/api/catalogo/admin/productos/${productId}/fotos`, { method: 'PUT', body: { images: list.map(({ id, alt }) => ({ id, alt })) } })
 const message = (failure: unknown) => (failure as { statusCode?: number }).statusCode ? adminError(failure) : (failure as Error).message
 
@@ -38,9 +44,9 @@ async function add(event: Event) {
   await run(async () => {
     if (photos.value.length + files.length > 10) throw new Error('Máximo 10 fotos por producto.')
     for (const file of files) {
-      const blob = await toWebPhoto(file)
-      if (props.productId) await send(props.productId, blob)
-      else photos.value.push({ id: crypto.randomUUID(), alt: '', url: URL.createObjectURL(blob), blob })
+      const { photo, thumb } = await toWebPhotos(file)
+      if (props.productId) await send(props.productId, photo, thumb)
+      else photos.value.push({ id: crypto.randomUUID(), alt: '', url: URL.createObjectURL(photo), blob: photo, small: thumb })
     }
   })
 }
@@ -72,7 +78,7 @@ async function upload(productId: string) {
   const sent: Photo[] = []
   for (const photo of photos.value) {
     try {
-      const { id } = await send(productId, photo.blob!)
+      const { id } = await send(productId, photo.blob!, photo.small)
       sent.push({ ...photo, id })
     }
     catch {
@@ -97,7 +103,7 @@ onBeforeUnmount(() => photos.value.forEach(photo => { if (photo.blob) URL.revoke
     <p class="text-sm text-muted">La primera es la principal. {{ productId ? 'Los cambios en las fotos se guardan al momento.' : 'Se suben al pulsar Guardar.' }}</p>
     <ul v-if="photos.length" class="grid grid-cols-2 gap-3 sm:grid-cols-3">
       <li v-for="(photo, index) in photos" :key="photo.id" class="grid min-w-0 content-start gap-2 rounded-control border border-line p-2">
-        <img class="aspect-[4/5] w-full rounded-control object-cover" :src="photo.url" :alt="photo.alt || `Foto ${index + 1}`">
+        <img class="aspect-[4/5] w-full rounded-control object-cover" :src="photo.thumb ?? photo.url" :alt="photo.alt || `Foto ${index + 1}`">
         <input v-model.trim="photo.alt" class="field text-sm" maxlength="200" placeholder="Descripción" :aria-label="`Descripción de la foto ${index + 1}`" @change="saveAlt" @keydown.enter.prevent="saveAlt">
         <p v-if="index === 0" class="flex min-h-11 items-center justify-center text-sm font-semibold">Principal</p>
         <button v-else class="min-h-11 rounded-full border border-line text-sm hover:bg-surface" type="button" :aria-label="`Usar la foto ${index + 1} como principal`" @click="makeMain(index)">Hacer principal</button>

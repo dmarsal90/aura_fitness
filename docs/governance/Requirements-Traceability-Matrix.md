@@ -20,7 +20,7 @@ Estados revisados el 2026-12-01 por inspección del código y los comandos de ab
 | FR-011 | Registro anónimo de intención best-effort | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-011 | Hecho en local; sin prueba de aceptación |
 | FR-012 | Rutas de agotado con consulta de reposición separada | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-012 | Hecho en local; sin prueba de aceptación |
 | FR-013 | PostgreSQL real como fuente catálogo/config/eventos | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-013 | Hecho en local; sin prueba de aceptación |
-| FR-014 | R2 Standard para derivados en Fase 1 | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-014 | Pendiente: fotos en `public/images`, R2 sin usar |
+| FR-014 | R2 Standard para derivados en Fase 1 | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-014 | Hecho en local con R2 emulado; falta el bucket real |
 | FR-015 | Contratos preparados para CMS futuro | Prompt v2 §§1,5–10 | [PRD.md](../PRD.md) | F1 | TASK-006..015 | TST-FR-015 | Superada: el CMS se construye en esta aplicación |
 | NFR-001 | Nuxt, Vue 3, TypeScript estricto y Nitro como stack declarado | Prompt v2 §§2,8–10 | [TRD.md](../TRD.md) | F1 | TASK-001..018 | TST-NFR-001 | Hecho en local; sin prueba de aceptación |
 | NFR-002 | Monolito modular, sin microservicios | Prompt v2 §§2,8–10 | [TRD.md](../TRD.md) | F1 | TASK-001..018 | TST-NFR-002 | Hecho en local; sin prueba de aceptación |
