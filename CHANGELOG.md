@@ -3,6 +3,9 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-02 — Primer despliegue
+- Worker desplegado en `workers.dev` con las fotos en R2 y la base en Supabase; sigue sin indexarse.
+
 ## 2026-12-01 — Cloudflare
 - Bucket R2 `aura-fitnessportwear-media` creado; `wrangler.jsonc` lo usa. Fotos de muestra fuera del repositorio.
 - `pnpm photos:upload` ahora pide la carpeta con `--from`.

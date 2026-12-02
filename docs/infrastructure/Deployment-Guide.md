@@ -13,6 +13,11 @@ Sin dominio verificado, Resend solo permite enviar con `onboarding@resend.dev` y
 ## Supabase remoto (2026-12-01)
 Proyecto `aura-fitnessportwear` en la organización del propietario, plan gratuito, región us-east-1. Se aplicaron las 13 migraciones de `supabase/migrations` con `apply_migration` y se comprobó que el esquema remoto coincide con el local: mismo resumen de columnas, restricciones, funciones, permisos, índices, políticas, triggers y seguridad por fila. Guardado el número de WhatsApp en `store_settings`. Queda pendiente, en el panel de Supabase: crear la cuenta de la administradora, desactivar el registro público, la URL del sitio, el SMTP y la plantilla de «Reset password». La aplicación solo necesita `NUXT_SUPABASE_URL` y la clave pública `NUXT_SUPABASE_KEY`; nunca la `service_role`.
 
+## Primer despliegue (2026-12-02)
+Worker `aura-fitnessportwear` desplegado con `pnpm build` y `wrangler deploy` en la dirección `workers.dev` de la cuenta del propietario (el subdominio sale de su cuenta, así que no se escribe aquí). Enlaza el bucket `MEDIA_BUCKET`, el límite de peticiones y los archivos estáticos. `NUXT_SUPABASE_URL` y `NUXT_SUPABASE_KEY` (clave pública) están como secretos del Worker, puestos con `wrangler secret put`. Comprobado en producción: la portada, el catálogo y la privacidad responden; la API lee de Supabase; cabeceras y CSP presentes; el acceso y la API del panel responden 401 sin sesión; el límite de peticiones actúa. La web lleva `noindex` hasta definir `NUXT_PUBLIC_SITE_URL`.
+- El límite de Cloudflare es aproximado: una ráfaga corta puede pasar de 10, por eso `pnpm test:hardening` envía 40.
+- Para volver a desplegar: `pnpm build && pnpm exec wrangler deploy`. Para volver atrás: `pnpm exec wrangler rollback`.
+
 ## Fotos (R2)
 - Bucket `aura-fitnessportwear-media` creado en la cuenta de Cloudflare del propietario (2026-12-01), vinculado como `MEDIA_BUCKET` en `wrangler.jsonc`. Las fotos reales las sube la dueña desde el panel; `pnpm photos:upload --from <carpeta> --remote` copia fotos ya preparadas.
 - **No desplegar con `public/images/` presente**: `nuxt build` lo copia al despliegue y esos archivos tendrían prioridad sobre `/images/**` de R2. Las fotos de muestra están desde el 2026-12-01 en `../fotos-de-muestra/`, fuera del repositorio.
