@@ -7,6 +7,11 @@
 - Rama de trabajo: `feat/cms-muestras-inventario`, sin push. No desplegar, no crear recursos remotos ni mergear sin autorización.
 - Comandos: `pnpm db:start`, `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:db`, `pnpm build`.
 
+## Última sesión (2026-12-03)
+- Rama `feat/fotos-r2`, sin push. Hecho: plantillas de avisos de seguridad, solicitudes de acceso (ADR 0016) y logs JSON. Ver `CHANGELOG.md`.
+- Bloqueado hasta autorización: migración remota, secretos en Workers, remitente verificado en Resend, plantillas en el dashboard de Supabase y despliegue.
+- Sin probar de extremo a extremo: aprobar una solicitud real (crear cuenta y recibir el enlace). Verificado: `pnpm test` (29/29), `pnpm test:db`, `pnpm typecheck`.
+
 ## Fecha y objetivo
 2026-11-29. Revisar los cambios visuales del propietario y continuar el sitio público con la ruta de catálogo.
 
