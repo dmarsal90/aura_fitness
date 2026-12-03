@@ -10,13 +10,17 @@ export default defineEventHandler(async (event) => {
   const { password } = await readInput(event, input)
 
   const { error } = await client.auth.updateUser({ password })
-  if (error) throw createError({ statusCode: error.status && error.status < 500 ? 422 : 503, data: { reason: error.code } })
+  if (error) {
+    logEvent(event, 'warn', 'password_change_failed', { reason: error.code, status: error.status })
+    throw createError({ statusCode: error.status && error.status < 500 ? 422 : 503, data: { reason: error.code } })
+  }
+  logEvent(event, 'info', 'password_changed', { stage })
   if (stage === 'ready') {
     const logged = await client.rpc('log_admin_event', { event: 'password_changed' })
-    if (logged.error) console.error('audit log failed', 'password_changed', logged.error.code)
+    if (logged.error) logEvent(event, 'error', 'audit_log_failed', { action: 'password_changed', code: logged.error.code })
   }
   // Every session ends, including any the old password opened.
   const out = await client.auth.signOut({ scope: 'global' })
-  if (out.error) console.error('sign out after password change failed', out.error.code)
+  if (out.error) logEvent(event, 'error', 'signout_after_password_failed', { code: out.error.code })
   return { ok: true }
 })

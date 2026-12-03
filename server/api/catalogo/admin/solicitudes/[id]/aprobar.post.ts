@@ -13,13 +13,13 @@ export default defineEventHandler(async (event) => {
   }
   const listed = await service.from('admin_users').insert({ user_id: data.user.id })
   if (listed.error) {
-    console.error('could not list the new admin', listed.error.code)
+    logEvent(event, 'error', 'new_admin_not_listed', { code: listed.error.code })
     await service.auth.admin.deleteUser(data.user.id)
     await undo()
     throw createError({ statusCode: 503 })
   }
-  await logDecision(service, by, 'access_approved')
+  await logDecision(event, service, by, 'access_approved')
   const { error: mailError } = await service.auth.resetPasswordForEmail(email)
-  if (mailError) console.error('welcome email failed', mailError.status)
+  if (mailError) logEvent(event, 'error', 'welcome_email_failed', { status: mailError.status })
   return { mailed: !mailError }
 })

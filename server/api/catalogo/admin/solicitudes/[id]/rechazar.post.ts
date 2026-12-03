@@ -3,6 +3,6 @@ export default defineEventHandler(async (event) => {
   const by = await approver(event)
   const service = serviceClient(event)
   await claimRequest(service, id, 'rejected', by)
-  await logDecision(service, by, 'access_rejected')
+  await logDecision(event, service, by, 'access_rejected')
   return { ok: true }
 })
