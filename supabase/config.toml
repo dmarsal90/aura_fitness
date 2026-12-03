@@ -18,3 +18,19 @@ verify_enabled = true
 [auth.email.template.recovery]
 subject = "Recuperar el acceso a AURA"
 content_path = "./supabase/templates/recovery.html"
+
+# Security notices. On the hosted project they are enabled and pasted in the dashboard.
+[auth.email.notification.mfa_factor_enrolled]
+enabled = true
+subject = "Nuevo método de verificación en AURA"
+content_path = "./supabase/templates/mfa_factor_enrolled_notification.html"
+
+[auth.email.notification.mfa_factor_unenrolled]
+enabled = true
+subject = "Método de verificación quitado en AURA"
+content_path = "./supabase/templates/mfa_factor_unenrolled_notification.html"
+
+[auth.email.notification.password_changed]
+enabled = true
+subject = "Contraseña cambiada en AURA"
+content_path = "./supabase/templates/password_changed_notification.html"
