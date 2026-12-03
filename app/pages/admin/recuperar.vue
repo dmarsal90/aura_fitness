@@ -111,11 +111,11 @@ onMounted(async () => {
         </form>
 
         <form v-else-if="step === 'password'" class="mt-6 grid gap-4" @submit.prevent="save">
-          <label class="grid gap-2 text-sm font-semibold">Contraseña nueva (mínimo 12 caracteres)
-            <input v-model="password" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+          <label class="grid gap-2 text-sm font-semibold">Contraseña nueva (mínimo 8 caracteres)
+            <input v-model="password" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
           </label>
           <label class="grid gap-2 text-sm font-semibold">Repite la contraseña
-            <input v-model="repeat" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <input v-model="repeat" class="min-h-12 rounded-control border border-control bg-bg px-4 text-base font-normal" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
           </label>
           <button class="btn-primary disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Guardando…' : 'Guardar contraseña' }}</button>
         </form>
