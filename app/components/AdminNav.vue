@@ -4,6 +4,7 @@ const links = [
   { to: '/catalogo/panel/productos', label: 'Productos' },
   { to: '/catalogo/panel/categorias', label: 'Categorías' },
   { to: '/catalogo/panel/inventario', label: 'Inventario' },
+  { to: '/catalogo/panel/solicitudes', label: 'Solicitudes' },
 ]
 const route = useRoute()
 const isActive = (to: string) => to === '/catalogo/panel' ? route.path === to : route.path.startsWith(to)

@@ -209,4 +209,18 @@ begin
 end $$;
 select public.expect_error('insert into public.interest_events (idempotency_key, kind, source) values (''clave-directa-00001'', ''interest'', ''product'')', '42501');
 
+-- Access requests: closed to the public, one open request per address.
+reset role;
+insert into public.access_requests (email, name) values ('nueva@example.com', 'Nueva');
+select public.expect_error($q$insert into public.access_requests (email, name) values ('nueva@example.com', 'Otra')$q$, '23505');
+select public.expect_error($q$insert into public.access_requests (email, name) values ('Mayus@example.com', 'X')$q$, '23514');
+set local role anon;
+select public.expect_error($q$select * from public.access_requests$q$, '42501');
+select public.expect_error($q$insert into public.access_requests (email, name) values ('a@example.com', 'A')$q$, '42501');
+reset role;
+set local request.jwt.claims = '';
+set local role authenticated;
+do $$ begin assert (select count(*) from public.access_requests) = 0, 'a non-admin reads access requests'; end $$;
+reset role;
+
 rollback;

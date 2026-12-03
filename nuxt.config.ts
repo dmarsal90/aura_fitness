@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   // Filled from NUXT_SUPABASE_URL and NUXT_SUPABASE_KEY; server side only.
   // public.siteUrl comes from NUXT_PUBLIC_SITE_URL, set once there is a domain.
-  runtimeConfig: { supabaseUrl: '', supabaseKey: '', public: { siteUrl: '' } },
+  runtimeConfig: { supabaseUrl: '', supabaseKey: '', supabaseServiceKey: '', resendKey: '', mailFrom: '', public: { siteUrl: '' } },
   routeRules: {
     // The Content-Security-Policy is added per response in server/plugins/csp.ts.
     '/**': {
@@ -22,6 +22,7 @@ export default defineNuxtConfig({
     '/catalogo/login': { ssr: false, headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } },
     // The emailed link carries a one-use token in the address.
     '/catalogo/recuperar': { ssr: false, headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/catalogo/solicitar': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     '/catalogo/panel/**': { ssr: false, headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } },
     '/api/catalogo/**': { headers: { 'Cache-Control': 'private, no-store' } },
   },

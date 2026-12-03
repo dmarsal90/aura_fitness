@@ -19,3 +19,4 @@ Estados permitidos: Proposed, Accepted, Superseded, Deprecated. Conservar histor
 - [0013 Medios en el CMS](0013-cms-media.md)
 - [0014 Inventario](0014-cms-inventory.md)
 - [0015 Notificaciones](0015-cms-notifications.md)
+- [0016 Solicitudes de acceso al panel](0016-access-requests.md)

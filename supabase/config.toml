@@ -6,7 +6,7 @@ major_version = 17
 
 [auth]
 site_url = "http://127.0.0.1:3000"
-# Admin accounts are created by hand; nobody can register.
+# Nobody signs up on their own: requests are approved by an admin, see docs/adr/0016-access-requests.md.
 enable_signup = false
 minimum_password_length = 12
 

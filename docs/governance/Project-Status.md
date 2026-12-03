@@ -4,7 +4,7 @@
 
 ## Estado actual (2026-12-01)
 - Web pública: portada, catálogo, ficha, favoritos, selección, consulta por WhatsApp y registro anónimo de clics, leyendo de la base local.
-- Panel: acceso con segundo factor, dashboard, categorías, productos, variantes, stock, inventario, fotos y campana de stock.
+- Panel: solicitudes de acceso aprobadas por un admin (ADR 0016, sin probar de extremo a extremo), acceso con segundo factor, dashboard, categorías, productos, variantes, stock, inventario, fotos y campana de stock.
 - Sin construir: colecciones, atributos, subcategorías, biblioteca multimedia, apariencia, actividad, configuración, seguridad y correos.
 - Antes de abrir la tienda: WhatsApp confirmado, recuperación de acceso, almacenamiento de fotos, datos y fotos reales (borrar los inventados), límite de peticiones, SEO, accesibilidad, legal y entorno remoto.
 - Git: PR #5, #6 y #7 abiertos; `feat/cms-muestras-inventario` sin push.
