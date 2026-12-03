@@ -7,7 +7,8 @@
 - Registro cerrado con solicitudes: formulario público, aviso por correo a los admins y aprobación en el panel con segundo factor (ADR 0016). Migración `20261203000000_aura_access_requests.sql` solo aplicada en local.
 - Plantillas en español para los avisos de seguridad de Supabase (cambio de contraseña, alta y baja de método de verificación).
 - Logs JSON de intentos de entrada y errores del servidor; `observability` activado en `wrangler.jsonc`.
-- Pendiente en remoto: migración, `NUXT_SUPABASE_SERVICE_KEY`, `NUXT_RESEND_KEY`, `NUXT_MAIL_FROM`, `NUXT_PUBLIC_SITE_URL`, plantillas pegadas en el dashboard de Supabase y despliegue.
+- Migración `aura_access_requests` aplicada en el Supabase remoto y verificada (RLS, permisos y `check` de `audit_log`). Worker desplegado (versión `8cfacd3c`).
+- Pendiente en remoto: `NUXT_SUPABASE_SERVICE_KEY`, `NUXT_RESEND_KEY`, `NUXT_MAIL_FROM`, `NUXT_PUBLIC_SITE_URL` y plantillas pegadas en el dashboard de Supabase. Hasta entonces el formulario de solicitud responde 503.
 
 ## 2026-12-02 — Primer despliegue
 - Worker desplegado en `workers.dev` con las fotos en R2 y la base en Supabase; sigue sin indexarse.

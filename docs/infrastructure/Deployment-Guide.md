@@ -18,6 +18,13 @@ Worker `aura-fitnessportwear` desplegado con `pnpm build` y `wrangler deploy` en
 - El límite de Cloudflare es aproximado: una ráfaga corta puede pasar de 10, por eso `pnpm test:hardening` envía 40.
 - Para volver a desplegar: `pnpm build && pnpm exec wrangler deploy`. Para volver atrás: `pnpm exec wrangler rollback`.
 
+## Solicitudes de acceso y logs (2026-12-03)
+- Migración `aura_access_requests` aplicada en el proyecto remoto con la herramienta de Supabase, así que su versión remota lleva la marca de tiempo del momento (no `20261203000000`). Verificado: tabla vacía, RLS activo, `anon` sin permisos, `authenticated` solo lectura limitada a admins por política y `service_role` con escritura.
+- Redespliegue con `pnpm build && pnpm exec wrangler deploy` (versión `8cfacd3c-91c0-466f-9573-a8036c60396b`; la anterior se recupera con `wrangler rollback`). Comprobado: las páginas públicas responden 200, la API de solicitudes del panel 401 sin sesión, un POST inválido 400 y `/catalogo/solicitar` lleva `noindex` y CSP. No se probó aprobar una solicitud real.
+- Secretos del Worker aún sin poner (`wrangler secret put <NOMBRE>`, los escribe el propietario): `NUXT_SUPABASE_SERVICE_KEY` (salta RLS; solo la usan las rutas de solicitudes), `NUXT_RESEND_KEY`, `NUXT_MAIL_FROM` (remitente con dominio verificado) y `NUXT_PUBLIC_SITE_URL` (el enlace del correo sale de ella; poner el valor también activa la indexación). Sin los dos primeros, el formulario responde 503; sin los dos últimos no sale el aviso.
+- Avisos de seguridad de Supabase: las plantillas de `supabase/templates/` hay que pegarlas en Authentication → Emails → Templates y activar los avisos de seguridad; el `config.toml` solo vale en local. Conviene activar también la protección contra contraseñas filtradas (Authentication → Passwords).
+- Logs: `observability` está activado en `wrangler.jsonc`; las líneas JSON (`login_failed`, `mfa_failed`, `access_requested`, `server_error`…) se filtran por campo en Workers Logs. La retención depende del plan de Cloudflare y no se comprobó.
+
 ## Fotos (R2)
 - Bucket `aura-fitnessportwear-media` creado en la cuenta de Cloudflare del propietario (2026-12-01), vinculado como `MEDIA_BUCKET` en `wrangler.jsonc`. Las fotos reales las sube la dueña desde el panel; `pnpm photos:upload --from <carpeta> --remote` copia fotos ya preparadas.
 - **No desplegar con `public/images/` presente**: `nuxt build` lo copia al despliegue y esos archivos tendrían prioridad sobre `/images/**` de R2. Las fotos de muestra están desde el 2026-12-01 en `../fotos-de-muestra/`, fuera del repositorio.
