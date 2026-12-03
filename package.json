@@ -26,6 +26,8 @@
     "test:stock": "node tests/local/stock.mjs",
     "test:hardening": "node tests/local/hardening.mjs",
     "test:access": "node tests/local/admin-reset.mjs && node tests/local/recovery.mjs",
+    "test:photos": "node tests/local/photos.mjs",
+    "photos:upload": "node scripts/upload-photos.mjs",
     "store:whatsapp": "node scripts/set-whatsapp.mjs",
     "db:demo": "docker exec -i supabase_db_aura-fitnessportwear psql -q -U postgres -v ON_ERROR_STOP=1 < supabase/seed-demo.sql"
   },

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { inspectPhoto } from '../server/utils/image.ts'
+import { inspectPhoto, MAX_THUMB_BYTES, THUMB_EDGE } from '../server/utils/image.ts'
 
 const le = (value: number, length: number) => Array.from({ length }, (_, i) => (value >> (8 * i)) & 255)
 const text = (value: string) => [...Buffer.from(value)]
@@ -22,4 +22,11 @@ test('strips EXIF from a JPEG', () => {
   const photo = inspectPhoto(jpeg)
   assert.deepEqual([photo?.type, photo?.width, photo?.height], ['image/jpeg', 30, 20])
   assert.equal(Buffer.from(photo!.bytes).includes('GPS'), false)
+})
+
+test('the small copy has its own, tighter limits', () => {
+  const limits = { bytes: MAX_THUMB_BYTES, edge: THUMB_EDGE }
+  assert.equal(inspectPhoto(webp(frame(384, 480)), limits)?.height, 480)
+  assert.equal(inspectPhoto(webp(frame(1024, 1280)), limits), null)
+  assert.equal(inspectPhoto(webp(frame(384, 480), chunk('ICCP', Array(MAX_THUMB_BYTES).fill(0))), limits), null)
 })

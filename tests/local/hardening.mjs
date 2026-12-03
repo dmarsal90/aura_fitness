@@ -18,9 +18,10 @@ assert.equal((await fetch(`${APP}/catalogo/recuperar`)).headers.get('referrer-po
 
 // An invalid link is refused before the in-memory limit matters, until the limiter answers 429.
 const statuses = []
-for (let i = 0; i < 12; i++) {
+// Cloudflare counts approximately, so a short burst can slip past the limit of 10; forty in a row cannot.
+for (let i = 0; i < 40; i++) {
   const response = await fetch(`${APP}/api/tienda/interes`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
   statuses.push(response.status)
 }
-assert.equal(statuses.at(-1), 429, `no rate limit: ${statuses}`)
+assert.ok(statuses.includes(429), `no rate limit: ${statuses}`)
 console.log('hardening test passed')

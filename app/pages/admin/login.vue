@@ -85,6 +85,7 @@ onMounted(async () => {
           </label>
           <button class="btn-primary mt-2 disabled:opacity-60" type="submit" :disabled="busy">{{ busy ? 'Entrando…' : 'Entrar' }}</button>
           <NuxtLink class="inline-flex min-h-11 items-center justify-center text-sm text-muted underline-offset-4 hover:underline" to="/catalogo/recuperar">¿Olvidaste tu contraseña?</NuxtLink>
+          <NuxtLink class="inline-flex min-h-11 items-center justify-center text-sm text-muted underline-offset-4 hover:underline" to="/catalogo/solicitar">¿Necesitas acceso? Solicítalo</NuxtLink>
         </form>
 
         <form v-else class="mt-4 grid gap-4" @submit.prevent="verify">

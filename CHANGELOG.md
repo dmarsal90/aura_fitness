@@ -3,6 +3,30 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-03 — Solicitudes de acceso y logs
+- Registro cerrado con solicitudes: formulario público, aviso por correo a los admins y aprobación en el panel con segundo factor (ADR 0016). Migración `20261203000000_aura_access_requests.sql` solo aplicada en local.
+- Plantillas en español para los avisos de seguridad de Supabase (cambio de contraseña, alta y baja de método de verificación).
+- Logs JSON de intentos de entrada y errores del servidor; `observability` activado en `wrangler.jsonc`.
+- Migración `aura_access_requests` aplicada en el Supabase remoto y verificada (RLS, permisos y `check` de `audit_log`). Worker desplegado (versión `8cfacd3c`).
+- Pendiente en remoto: `NUXT_SUPABASE_SERVICE_KEY`, `NUXT_RESEND_KEY`, `NUXT_MAIL_FROM`, `NUXT_PUBLIC_SITE_URL` y plantillas pegadas en el dashboard de Supabase. Hasta entonces el formulario de solicitud responde 503.
+
+## 2026-12-02 — Primer despliegue
+- Worker desplegado en `workers.dev` con las fotos en R2 y la base en Supabase; sigue sin indexarse.
+
+## 2026-12-01 — Cloudflare
+- Bucket R2 `aura-fitnessportwear-media` creado; `wrangler.jsonc` lo usa. Fotos de muestra fuera del repositorio.
+- `pnpm photos:upload` ahora pide la carpeta con `--from`.
+
+## 2026-12-01 — Supabase remoto
+- Proyecto creado y migraciones aplicadas; esquema remoto verificado igual que el local.
+- Migración nueva: las funciones de trigger dejan de poder llamarse por la API y una política evalúa `auth.uid()` una vez por consulta.
+
+## 2026-12-01 — Fotos en R2
+- Las fotos se guardan y se sirven desde R2 (emulado en local), no desde `public/images`; los borradores solo los ve la administradora con sesión.
+- Cada foto lleva una copia de 480 px para las tarjetas y la selección; la foto grande queda para la ficha.
+- Si una foto pesa de más, el navegador baja la calidad y luego el tamaño antes de rendirse.
+- `pnpm photos:upload [--remote]` copia las fotos locales al bucket; `pnpm test:photos` y una prueba de navegador cubren el flujo.
+
 ## 2026-12-01 — Catálogo paginado
 - El catálogo muestra 10 productos por página, con «Anterior» y «Siguiente»; buscar, filtrar u ordenar vuelve a la primera.
 

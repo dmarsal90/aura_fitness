@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
   const text = (name: string) => typeof query[name] === 'string' ? query[name] : ''
   const page = Math.max(1, Math.min(1000, Number.parseInt(text('pagina'), 10) || 1))
 
-  let request = client.from('products').select('id, name, slug, status, audience, updated_at, categories(name), product_variants(stock, price_minor, currency, active), product_images(id, sort_order, media_assets(object_key))', { count: 'exact' })
+  let request = client.from('products').select('id, name, slug, status, audience, updated_at, categories(name), product_variants(stock, price_minor, currency, active), product_images(id, sort_order, media_assets(object_key, thumb_key))', { count: 'exact' })
   if (text('q').trim()) request = request.ilike('name', likePattern(text('q')))
   if (['draft', 'published', 'archived'].includes(text('estado'))) request = request.eq('status', text('estado'))
   if (['women', 'men', 'unisex'].includes(text('publico'))) request = request.eq('audience', text('publico'))

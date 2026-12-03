@@ -5,7 +5,10 @@ import type { z } from 'zod'
 export async function requireAdmin(event: H3Event) {
   const client = supabaseFor(event)
   const { stage } = await adminSession(client)
-  if (stage !== 'ready') throw createError({ statusCode: 401 })
+  if (stage !== 'ready') {
+    logEvent(event, 'warn', 'admin_denied', { stage })
+    throw createError({ statusCode: 401 })
+  }
   return client
 }
 
@@ -31,6 +34,6 @@ export function dbError(error: { code?: string, message: string }): never {
   if (error.code === '23503') throw createError({ statusCode: 409, data: { reason: 'in-use' } })
   if (error.code === '23514') throw createError({ statusCode: 400 })
   if (error.code === '42501') throw createError({ statusCode: 403 })
-  console.error('database error', error.code, error.message)
+  console.error(JSON.stringify({ level: 'error', event: 'database_error', code: error.code, message: error.message.slice(0, 200) }))
   throw createError({ statusCode: 500 })
 }

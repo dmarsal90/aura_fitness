@@ -5,7 +5,12 @@ import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  // The dev server sometimes shows a client-rendered page late on its first compile; the built Worker did not (5 runs in a row).
+  retries: process.env.APP_URL ? 0 : 1,
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:3000', channel: 'chrome' },
-  webServer: { command: 'pnpm dev --host 127.0.0.1', url: 'http://127.0.0.1:3000', reuseExistingServer: true, timeout: 120_000 },
+  // The dev server compiles each page the first time it is asked for.
+  expect: { timeout: 15_000 },
+  use: { baseURL: process.env.APP_URL ?? 'http://127.0.0.1:3000', channel: 'chrome' },
+  // With APP_URL set (for example a running `pnpm preview`) nothing is started.
+  webServer: process.env.APP_URL ? undefined : { command: 'pnpm dev --host 127.0.0.1', url: 'http://127.0.0.1:3000', reuseExistingServer: true, timeout: 120_000 },
 })

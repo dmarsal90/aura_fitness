@@ -11,8 +11,8 @@ export default defineEventHandler(async (event) => {
   const digest = await crypto.subtle.digest('SHA-256', new Uint8Array(photo.bytes))
   const sha = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('')
   const key = `products/${sha}.${photo.ext}`
-  // shortcut: if the database refuses, the file stays on disk unused; add a cleanup job with the quota alerts.
-  await savePhoto(key, photo.bytes)
+  // shortcut: if the database refuses, the file stays in the bucket unused; add a cleanup job with the quota alerts.
+  await savePhoto(event, key, photo.bytes, photo.type)
   const { data, error } = await client.rpc('add_product_image', {
     p_product: product, p_key: key, p_sha: sha, p_type: photo.type, p_bytes: photo.bytes.length, p_width: photo.width, p_height: photo.height,
   })

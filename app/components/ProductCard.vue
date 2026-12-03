@@ -14,7 +14,7 @@ const sizes = computed(() => [...new Set(props.product.variants
 <template>
   <article class="min-w-0">
     <div class="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[18px] bg-surface md:rounded-card">
-      <img v-if="product.images[0]?.url" class="size-full object-cover" :src="product.images[0].url" :alt="product.images[0].alt || product.name" loading="lazy">
+      <img v-if="product.images[0]?.url" class="size-full object-cover" :src="product.images[0].thumb ?? product.images[0].url" :alt="product.images[0].alt || product.name" loading="lazy">
       <div v-else class="grid size-full place-content-center justify-items-center gap-3 p-6 text-center" role="img" aria-label="Fotografía de producto pendiente">
         <span class="grid size-24 place-items-center rounded-full border border-line bg-card/70 font-editorial text-4xl text-action" aria-hidden="true">A</span>
         <span class="text-xs tracking-wide text-muted">Fotografía pendiente</span>

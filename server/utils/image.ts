@@ -1,14 +1,16 @@
 export const MAX_PHOTO_BYTES = 2_000_000
 export const MAX_PHOTO_EDGE = 1280
+export const MAX_THUMB_BYTES = 300_000
+export const THUMB_EDGE = 480
 
 type Photo = { type: 'image/webp' | 'image/jpeg', ext: 'webp' | 'jpg', width: number, height: number, bytes: Uint8Array }
 
 // shortcut: checks the container, size and metadata but does not decode or re-encode (too costly for the
 // Worker). Only admins upload; revisit before anyone else can.
-export function inspectPhoto(input: Uint8Array): Photo | null {
-  if (input.length < 30 || input.length > MAX_PHOTO_BYTES) return null
+export function inspectPhoto(input: Uint8Array, limits = { bytes: MAX_PHOTO_BYTES, edge: MAX_PHOTO_EDGE }): Photo | null {
+  if (input.length < 30 || input.length > limits.bytes) return null
   const photo = inspectWebp(input) ?? inspectJpeg(input)
-  if (!photo || !photo.width || !photo.height || Math.max(photo.width, photo.height) > MAX_PHOTO_EDGE) return null
+  if (!photo || !photo.width || !photo.height || Math.max(photo.width, photo.height) > limits.edge) return null
   return photo
 }
 
