@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const input = z.strictObject({ password: z.string().min(12).max(72) })
+const input = z.strictObject({ password: z.string().min(8).max(72) })
 
 export default defineEventHandler(async (event) => {
   const client = supabaseFor(event)
