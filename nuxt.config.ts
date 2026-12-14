@@ -27,8 +27,15 @@ export default defineNuxtConfig({
     '/api/catalogo/**': { headers: { 'Cache-Control': 'private, no-store' } },
   },
   app: {
-    // Runs before first paint, so a full page load never flashes the wrong theme.
-    head: { script: [{ innerHTML: `(function(){var t;try{t=localStorage.getItem('aura-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()` }] },
+    head: {
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/pwa/icon-192.png' },
+        { rel: 'apple-touch-icon', href: '/pwa/apple-touch-icon.png' },
+      ],
+      // Runs before first paint, so a full page load never flashes the wrong theme.
+      script: [{ innerHTML: `(function(){var t;try{t=localStorage.getItem('aura-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.createElement('meta');m.name='theme-color';m.content=t==='dark'?'#141312':'#F7F1E8';document.head.appendChild(m)})()` }],
+    },
   },
   typescript: {
     strict: true,

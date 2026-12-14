@@ -3,6 +3,10 @@
 **Versión:** 0.1.6 · **Fecha:** 2026-11-29 · **Estado:** Fase 1 — catálogo en curso
 
 
+## 2026-12-14 — PWA
+- La web se puede instalar en el móvil o el ordenador: manifiesto, iconos generados del emblema y color de la barra según el tema.
+- Sin conexión, al cargar una página se muestra un aviso con «Reintentar». El service worker no guarda nada en caché: ni panel, ni sesión, ni stock.
+
 ## 2026-12-03 — Solicitudes de acceso y logs
 - Registro cerrado con solicitudes: formulario público, aviso por correo a los admins y aprobación en el panel con segundo factor (ADR 0016). Migración `20261203000000_aura_access_requests.sql` solo aplicada en local.
 - Plantillas en español para los avisos de seguridad de Supabase (cambio de contraseña, alta y baja de método de verificación).
