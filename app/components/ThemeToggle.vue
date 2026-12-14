@@ -8,6 +8,7 @@ function toggle() {
   dark.value = !dark.value
   const theme = dark.value ? 'dark' : 'light'
   document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark.value ? '#141312' : '#F7F1E8')
   localStorage.setItem('aura-theme', theme)
 }
 
